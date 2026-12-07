@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mama 29 — Terms & Privacy</title>
+<style>
+  :root{
+    --night:#140f4a;
+    --night-2:#24176e;
+    --purple:#4b2a9a;
+    --gold:#f7b51e;
+    --gold-deep:#d98a06;
+    --gold-pale:#ffe7a3;
+    --cream:#fff8e6;
+    --paper:#fbf1d8;
+    --red:#e2393f;
+    --green:#1f9a57;
+    --green-deep:#137544;
+    --ink:#2b1d55;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    font-family: 'Baloo 2','Trebuchet MS',sans-serif;
+    background:
+      radial-gradient(ellipse at top, #3b2aa0 0%, transparent 60%),
+      radial-gradient(ellipse at bottom right, #5a1f7a 0%, transparent 55%),
+      var(--night);
+    color:var(--ink);
+    min-height:100vh;
+  }
+
+  @font-face{
+    font-family:'Baloo 2';
+    src: local('Arial Rounded MT Bold');
+  }
+
+  .hero{
+    text-align:center;
+    padding: 30px 20px 6px;
+  }
+  .hero img{
+    max-width: 420px;
+    width:80%;
+    filter: drop-shadow(0 12px 22px rgba(0,0,0,0.45));
+  }
+  .hero p.tag{
+    margin:4px 0 0;
+    font-size:1.1rem;
+    color:var(--gold-pale);
+    font-weight:700;
+    letter-spacing:0.3px;
+  }
+
+  /* a row of ludo squares in the four colours */
+  .track{
+    height:18px;
+    max-width: 900px;
+    margin: 18px auto 28px;
+    border-radius: 9px;
+    background: repeating-linear-gradient(90deg,
+      var(--red) 0 36px, var(--green) 36px 72px, var(--gold) 72px 108px, #2f7fe0 108px 144px);
+    box-shadow: 0 0 0 3px var(--gold) inset, 0 6px 16px rgba(0,0,0,0.35);
+    opacity:0.95;
+  }
+
+  .tabs{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    max-width:900px;
+    margin: 0 auto 26px;
+    padding: 0 16px;
+    flex-wrap:wrap;
+  }
+  .tab-btn{
+    font-family:inherit;
+    font-weight:800;
+    font-size:1.05rem;
+    padding: 12px 28px;
+    border-radius: 999px;
+    border: 3px solid var(--gold-deep);
+    cursor:pointer;
+    background: linear-gradient(180deg, #3a2a8c, var(--night-2));
+    color: var(--gold-pale);
+    box-shadow: 0 4px 0 var(--gold-deep);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .tab-btn:hover{ transform: translateY(-2px); }
+  .tab-btn:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--gold-deep); }
+  .tab-btn.active{
+    background: linear-gradient(180deg, var(--gold), var(--gold-deep));
+    color: var(--night);
+  }
+  .tab-btn.active.privacy{
+    background: linear-gradient(180deg, #2fc07a, var(--green-deep));
+    color:#fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  }
+
+  .board{
+    max-width: 900px;
+    margin: 0 auto 60px;
+    background: linear-gradient(180deg, var(--cream), var(--paper));
+    border: 5px solid var(--gold-deep);
+    border-radius: 22px;
+    padding: 38px 40px 46px;
+    box-shadow:
+      0 0 0 6px var(--night-2),
+      0 18px 34px rgba(0,0,0,0.45);
+    position:relative;
+  }
+  .board::before{
+    content:"";
+    position:absolute;
+    inset:10px;
+    border: 2px dashed rgba(217,138,6,0.45);
+    border-radius: 14px;
+    pointer-events:none;
+  }
+
+  .board h1{
+    font-size:1.9rem;
+    color: var(--purple);
+    margin: 4px 0 4px;
+    text-align:center;
+  }
+  .board .updated{
+    text-align:center;
+    color:#7a6aa8;
+    font-weight:700;
+    margin-bottom: 26px;
+    font-size:0.95rem;
+  }
+
+  h2.section{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:1.25rem;
+    color: var(--purple);
+    margin: 34px 0 12px;
+    padding-bottom:6px;
+    border-bottom: 3px solid var(--gold);
+  }
+  h2.section.green{ border-bottom-color: var(--green); }
+  h2.section .dot{ font-size:1.15rem; }
+
+  p, li{
+    line-height:1.65;
+    font-size:1.02rem;
+    color: #34285e;
+  }
+  ul{ padding-left: 22px; }
+  li{ margin-bottom:8px; }
+  li::marker{ color: var(--gold-deep); }
+  .tab-content.privacy li::marker{ color: var(--green); }
+
+  strong{ color: var(--purple); }
+
+  a{ color: var(--green-deep); font-weight:700; text-decoration: none; border-bottom: 2px dotted var(--green-deep); }
+  a:hover{ color: var(--red); border-bottom-color: var(--red); }
+
+  .callout{
+    background: #fff3cf;
+    border: 2px solid var(--gold);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-size:0.98rem;
+  }
+  .callout.green{ border-color: var(--green); background:#e7f8ee; }
+
+  .badge-row{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin: 8px 0 20px;
+  }
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background: var(--night-2);
+    color: var(--gold-pale);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight:700;
+    font-size:0.9rem;
+  }
+
+  table.data{
+    width:100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px;
+    font-size:0.97rem;
+  }
+  table.data th, table.data td{
+    text-align:left;
+    vertical-align:top;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(75,42,154,0.18);
+    color:#34285e;
+  }
+  table.data th{
+    background: var(--night-2);
+    color: var(--gold-pale);
+  }
+  table.data tr:nth-child(even) td{ background: rgba(247,181,30,0.08); }
+
+  footer{
+    text-align:center;
+    padding: 10px 20px 50px;
+    color: var(--gold-pale);
+    font-weight:700;
+    font-size:0.9rem;
+  }
+  footer .die{ font-size:1.2rem; }
+
+  .tab-content{ display:none; }
+  .tab-content.active{ display:block; }
+
+  @media (max-width:600px){
+    .board{ padding: 26px 18px 34px; }
+    .tab-btn{ padding:10px 18px; font-size:0.95rem;}
+    table.data th, table.data td{ padding: 8px 6px; font-size:0.9rem; }
+  }
+</style>
+<body>
+
+  <div class="hero">
+    <img src="Banner.png" alt="Mama 29 logo">
+    <p class="tag">🃏 The Rules of the Table 🃏</p>
+  </div>
+
+  <div class="track"></div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="btn-terms" onclick="showTab('terms')">📜 Terms & Conditions</button>
+    <button class="tab-btn privacy" id="btn-privacy" onclick="showTab('privacy')">🔒 Privacy Policy</button>
+  </div>
+
+  <!-- ================= TERMS ================= -->
+  <div class="board tab-content active" id="terms">
+    <h1>🃏 Terms &amp; Conditions</h1>
+    <p class="updated">Last updated: December 8, 2026</p>
+    <div class="badge-row">
+      <span class="badge">🃏 Mama 29</span>
+      <span class="badge">📱 Mobile Game</span>
+      <span class="badge">🌐 Online Multiplayer</span>
+    </div>
+    <p>Welcome to the table! By downloading, installing, or playing <strong>Mama 29</strong> (the "Game"), you agree to these Terms &amp; Conditions ("Terms"). If you don't agree, please don't use the Game.</p>
+
+    <h2 class="section"><span class="dot">🔴</span> 1. Using the Game</h2>
+    <ul>
+      <li>Mama 29 is meant for players aged 18 and over. You must be old enough to legally agree to these Terms in your country.</li>
+      <li>We may update, patch, or change the Game at any time — new tables, card backs, avatars, modes, or fixes.</li>
+      <li>The Game needs an internet connection for online matches, private rooms, friends and the leaderboard. Games against the computer work offline.</li>
+    </ul>
+
+    <h2 class="section"><span class="dot">🟡</span> 2. Coins, Items &amp; In-App Purchases</h2>
+    <p>The Game uses virtual <strong>coins</strong> and virtual items (card backs, tables, avatars, throwables, chat sounds and movie clips). You earn coins by playing, from daily rewards, the fortune wheel and missions, or by watching optional reward videos. You can also buy coin packs, special offers, <strong>No Ads</strong> and a monthly <strong>VIP</strong> subscription through Google Play. Payments are handled by Google Play; we never see your card or payment details.</p>
+    <ul>
+      <li>Coins and items have no real-world value, cannot be exchanged for money, and cannot be transferred or sold.</li>
+      <li>Coins used as an entry fee for a match, and coins won from a match, are part of the game only. <strong>Mama 29 offers no real-money gambling.</strong></li>
+      <li>Items rented with a reward video last for the number of matches shown in the Game.</li>
+      <li>Purchases are for use in the Game only. Refunds follow Google Play's refund policy. If a purchase was charged but did not arrive, restart the Game while online (it is checked again automatically) or contact us with your order number.</li>
+      <li>The VIP subscription renews every month until you cancel it in Google Play (Payments &amp; subscriptions).</li>
+    </ul>
+
+    <h2 class="section"><span class="dot">🟢</span> 3. Fair Play</h2>
+    <ul>
+      <li>Do not cheat, use bots or modified versions of the Game, or exploit bugs.</li>
+      <li>Be respectful in chat. No harassment, hate or abusive names.</li>
+      <li>We may reset coins or items gained by cheating, and suspend or delete accounts that break these rules.</li>
+    </ul>
+
+    <h2 class="section"><span class="dot">🔵</span> 4. Ads</h2>
+    <p>The Game is free to play and shows ads from Google AdMob: optional reward videos (always your choice) and, now and then, a full-screen ad on the home screen after a match. Buying <strong>No Ads</strong> or <strong>VIP</strong> removes the full-screen ads and gives video rewards without watching.</p>
+
+    <h2 class="section"><span class="dot">🔴</span> 5. No Warranty</h2>
+    <p>The Game is provided "as is". We do our best to keep it running, but we cannot promise it will always be available or free of errors, and we are not liable for lost coins or items caused by outages, bugs or device problems, as far as the law allows.</p>
+
+    <h2 class="section"><span class="dot">🟡</span> 6. Contact</h2>
+    <p>Questions about these Terms? E-mail <a href="mailto:akashkushumstudio@gmail.com">akashkushumstudio@gmail.com</a>.</p>
+  </div>
+
+  <!-- ================= PRIVACY ================= -->
+  <div class="board tab-content privacy" id="privacy">
+    <h1>🔒 Privacy Policy</h1>
+    <p class="updated">Last updated: December 8, 2026</p>
+    <div class="badge-row">
+      <span class="badge">🔒 Your Data</span>
+      <span class="badge">🃏 Mama 29</span>
+    </div>
+    <p>This Privacy Policy explains what information <strong>Mama 29</strong> (the "Game") collects, why, who it is shared with, and how you can have it deleted. We collect only what the Game needs to work — saving your progress, matching you with other players, and keeping it free with ads.</p>
+
+    <h2 class="section green"><span class="dot">🟢</span> 1. Information We Collect</h2>
+    <table class="data">
+      <tr><th>What</th><th>When</th><th>Why</th></tr>
+      <tr><td><strong>Device identifier</strong></td><td>When you play as a guest</td><td>To create your guest account and log you back in on the same device.</td></tr>
+      <tr><td><strong>E-mail address</strong></td><td>When you sign up or log in with e-mail (through Google Firebase Authentication)</td><td>To create and secure your account and to send password-reset e-mails you ask for. Your password is handled by Firebase; we never see or store it.</td></tr>
+      <tr><td><strong>Google account name and e-mail</strong></td><td>When you sign in with Google (through Google Firebase Authentication)</td><td>To log you in and save your progress.</td></tr>
+      <tr><td><strong>Player profile and game data</strong></td><td>While you play</td><td>Your player name, chosen avatar, coins, owned and rented items, level and XP, games played and won, daily rewards, friends and friend requests — to save your progress and run the Game's features.</td></tr>
+      <tr><td><strong>Match data and chat</strong></td><td>During online matches</td><td>Bids, cards played and chat messages are passed between the players in the match so the game can be played. Chat messages are relayed and not stored by us.</td></tr>
+      <tr><td><strong>Advertising ID and device information</strong></td><td>When ads are loaded or shown</td><td>Collected by Google AdMob to show and measure ads (see section 3).</td></tr>
+      <tr><td><strong>Purchase records</strong></td><td>When you buy something (through Google Play)</td><td>The store's purchase token, the product and the time — checked with Google so coins and items are given once, and to stop fake purchases. Your payment details stay with Google Play.</td></tr>
+      <tr><td><strong>Notification token</strong></td><td>When you allow notifications (through Google Firebase Cloud Messaging)</td><td>So our server can tell you about friend requests, invites and rewards (see section 4).</td></tr>
+      <tr><td><strong>Crash reports</strong></td><td>When the Game crashes or hits an error</td><td>Technical details of the problem (where in the Game it happened, phone model, Android version), sent to our own server — to find and fix bugs.</td></tr>
+      <tr><td><strong>App and device check</strong></td><td>When you sign in (through Google Play Integrity)</td><td>Google tells our server whether the Game was installed from Google Play and runs on a genuine device — to stop cheating and fake purchases. It does not give us personal information.</td></tr>
+      <tr><td><strong>Google Play Games</strong></td><td>If you are signed in to Google Play Games</td><td>Achievements you earn are also unlocked on your Google Play Games profile, under Google's own privacy policy.</td></tr>
+      <tr><td><strong>Feedback you send</strong></td><td>When you write to us from the Game (Settings &rarr; Feedback)</td><td>Your message, your player ID and the Game version — so we can answer and fix the problem.</td></tr>
+      <tr><td><strong>Security records</strong></td><td>While you play</td><td>Your coin history and your IP address in our server logs — to keep accounts safe, find cheating and fix problems.</td></tr>
+    </table>
+
+    <h2 class="section green"><span class="dot">🟡</span> 2. What Other Players Can See</h2>
+    <p>Your <strong>player name, avatar, level</strong> and <strong>leaderboard position</strong> are shown to other players in matches, private rooms, friend lists and the leaderboard. Your e-mail address is never shown.</p>
+
+    <h2 class="section green"><span class="dot">🔵</span> 3. Ads</h2>
+    <p>Ads are provided by <strong>Google AdMob</strong>, which may use your advertising ID and device information to show and measure ads. Learn more and manage ad personalization at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google's Ads Policy page</a>. You can reset or delete your advertising ID in your device settings. In the European Economic Area, the UK and Switzerland the Game asks for your consent first (Google's consent form), and you can change your choice any time in Settings → Privacy Options.</p>
+
+    <h2 class="section green"><span class="dot">🔴</span> 4. Notifications</h2>
+    <p>If you allow notifications, the Game shows reminders scheduled on your phone (such as "your free spin is ready"), and our server sends notifications through Google Firebase Cloud Messaging: friend requests, invites, a friend coming online, season prizes, and at most one reminder a day (three a week) about your daily reward or the season. You can turn them off in the Game's settings or your phone's settings; turning them off in the Game also tells our server to stop.</p>
+
+    <h2 class="section green"><span class="dot">🟢</span> 5. How We Use and Store Your Data</h2>
+    <ul>
+      <li>To save your progress and run online matches, private rooms, friends and the leaderboard.</li>
+      <li>To answer your feedback and keep the Game fair and secure.</li>
+      <li>Your data is sent over an encrypted connection and stored on our own game server; sign-in data is kept by Google Firebase. We do not sell your data. Advertising ID and device information are shared with Google AdMob for ads.</li>
+    </ul>
+
+    <h2 class="section green"><span class="dot">🟡</span> 6. Deleting Your Account</h2>
+    <p><strong>In the Game:</strong> open <strong>Settings → Delete account</strong> and confirm. Your account, coins, items, statistics and friends are deleted <strong>7 days</strong> later. Until then you can open the Game and choose <strong>"Keep my account"</strong> to cancel.</p>
+    <p><strong>On the web:</strong> see <a href="delete.html">Delete your Mama 29 account</a>.</p>
+    <p><strong>By e-mail:</strong> write to <a href="mailto:akashkushumstudio@gmail.com?subject=Mama%2029%20account%20deletion">akashkushumstudio@gmail.com</a> with the subject <strong>"Mama 29 account deletion"</strong> and your player ID (Settings, at the bottom). We delete your account and linked data within <strong>15 days</strong> and confirm by e-mail.</p>
+
+    <h2 class="section green"><span class="dot">🔵</span> 7. Children</h2>
+    <p>Mama 29 is meant for players aged 18 and over and is not directed at children. We do not knowingly collect personal information from children. If you believe a child has given us personal information, contact us and we will delete it.</p>
+
+    <h2 class="section green"><span class="dot">🔴</span> 8. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. Changes are posted on this page with a new "Last updated" date.</p>
+
+    <h2 class="section green"><span class="dot">🟢</span> 9. Contact Us</h2>
+    <div class="callout green">
+      <strong>Developer:</strong> Shahariar Chowdhory, AkashKushum Studio<br>
+      <strong>Email:</strong> <a href="mailto:akashkushumstudio@gmail.com">akashkushumstudio@gmail.com</a><br>
+      <strong>Google Play Developer Page:</strong> <a href="https://play.google.com/store/apps/dev?id=7177646858487969160&hl=en" target="_blank" rel="noopener">View on Google Play</a>
+    </div>
+  </div>
+
+  <footer>
+    <span class="die">🃏</span> Mama 29 &copy; 2026 AkashKushum Studio. All rights reserved. <span class="die">🃏</span>
+  </footer>
+
+<script>
+function showTab(name){
+  document.querySelectorAll('.tab-content').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el=>el.classList.remove('active'));
+  document.getElementById(name).classList.add('active');
+  document.getElementById('btn-'+name).classList.add('active');
+}
+// a link straight to the privacy part: privacy_policy.html#privacy
+if (location.hash === '#privacy') showTab('privacy');
+</script>
+
+</body>
+</html>
