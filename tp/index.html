@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join my Teen Patti table</title>
+<!-- Invite page for Mama Teen Patti. Publish at https://pritomx.github.io/tp/ ; links look like ?c=123456 -->
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #2a0f3d; color: #fff3d6; font-family: system-ui, sans-serif; text-align: center; }
+  .card { max-width: 420px; padding: 32px 24px; border: 3px solid #e9b949; border-radius: 24px; background: #3d1658; }
+  h1 { color: #ffd35a; font-size: 28px; margin: 0 0 8px; }
+  .code { font-size: 44px; letter-spacing: 6px; color: #ffd35a; margin: 16px 0; font-weight: bold; }
+  a.btn { display: block; margin: 14px 0; padding: 16px; border-radius: 40px; font-size: 20px; font-weight: bold;
+          text-decoration: none; color: #fff; background: #1f9d55; }
+  a.store { background: #e8772e; }
+  p { line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Join my Teen Patti table!</h1>
+  <p>Table code</p>
+  <div class="code" id="code">------</div>
+  <a class="btn" id="open" href="#">OPEN MAMA TEEN PATTI</a>
+  <a class="btn store" href="https://play.google.com/store/apps/details?id=com.akashkushum.mamateenpatti">GET IT ON GOOGLE PLAY</a>
+  <p>No app yet? Install it, open PRIVATE TABLE and type the code.<br>Play money only: coins can never be cashed out.</p>
+</div>
+<script>
+  var c = (location.search.match(/[?&]c=(\d{6})/) || [])[1];
+  if (c) {
+    document.getElementById("code").textContent = c;
+    var app = "mamateenpatti://join?c=" + c;
+    document.getElementById("open").href = app;
+    location.href = app;   // opens the game straight away when it is installed
+  }
+</script>
+</body>
+</html>
