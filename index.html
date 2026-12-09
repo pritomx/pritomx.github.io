@@ -66,7 +66,8 @@ nav a.l:hover{background:var(--sun)}
 .btn .die{width:30px;height:30px}
 .btn.rolling .die{animation:spin .6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.flower{position:relative;z-index:2;justify-self:center;width:min(500px,90%);animation:sway 6s ease-in-out infinite;transform-origin:50% 90%;cursor:pointer;filter:drop-shadow(0 18px 18px rgba(27,37,89,.18))}
+.flower-wrap{position:relative;z-index:2;justify-self:center;width:min(470px,84%);aspect-ratio:820/743}
+.flower{position:relative;z-index:2;width:100%;animation:sway 6s ease-in-out infinite;transform-origin:50% 90%;cursor:pointer;filter:drop-shadow(0 18px 18px rgba(27,37,89,.18))}
 .flower img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
 @keyframes sway{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-14px)}}
 .flower.boing{animation:boing .7s var(--pop)}
@@ -187,10 +188,71 @@ footer{background:var(--ink);color:#c4cbf2;padding:30px max(20px,6vw) 50px;borde
 
 .fx{position:fixed;z-index:60;pointer-events:none;top:0;left:0}
 
+/* things orbiting the shapla */
+.orb{position:absolute;left:0;top:0;width:var(--s,78px);padding:0;border:0;background:none;cursor:pointer;will-change:transform;filter:drop-shadow(0 6px 5px rgba(27,37,89,.22))}
+.orb img{width:100%;height:auto;display:block;pointer-events:none;transition:transform .6s var(--pop)}
+.orb.spin img{transform:rotate(360deg) scale(1.3)}
+.orb:focus-visible{outline:3px solid var(--ink);border-radius:14px}
+.bubble{position:absolute;z-index:6;left:0;top:0;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px 14px;box-shadow:0 5px 0 var(--ink);
+  font-weight:800;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-100%) scale(.6);transition:opacity .2s,transform .3s var(--pop);text-align:center;line-height:1.25}
+.bubble b{display:block;font:700 21px "Hind Siliguri",sans-serif;color:var(--red)}
+.bubble small{font-size:13px;color:var(--ink2)}
+.bubble.show{opacity:1;transform:translate(-50%,-100%) scale(1)}
+
+/* the sun (poke it) and the night */
+.sunbtn{position:absolute;top:96px;right:5%;z-index:4;width:62px;height:62px;border-radius:50%;border:0;padding:0;cursor:pointer;isolation:isolate;
+  background:radial-gradient(circle at 38% 35%,#fff7b0,#ffd23c 55%,#ffb300);box-shadow:0 0 0 8px rgba(255,210,60,.25),0 0 46px 12px rgba(255,220,100,.55);transition:background .8s,box-shadow .8s}
+.sunbtn::before{content:"";position:absolute;inset:-18px;border-radius:50%;z-index:-1;animation:spin 20s linear infinite;transition:opacity .6s;
+  background:repeating-conic-gradient(rgba(255,196,40,.75) 0 9deg,transparent 9deg 30deg);
+  -webkit-mask:radial-gradient(circle,transparent 54%,#000 55%,#000 72%,transparent 73%);mask:radial-gradient(circle,transparent 54%,#000 55%,#000 72%,transparent 73%)}
+.sunbtn.poke{animation:boing .5s var(--pop)}
+body.night .sunbtn{background:radial-gradient(circle at 40% 40%,#fffdf0,#ece6c2 70%);box-shadow:inset -15px -6px 0 #cfc8a2,0 0 46px 10px rgba(255,255,220,.35)}
+body.night .sunbtn::before{opacity:0}
+.nightsky{position:absolute;inset:0;background:linear-gradient(180deg,#0b1440,#2b3277 75%,var(--cream));opacity:0;transition:opacity 1.2s;pointer-events:none}
+.nightsky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.2}}
+body.night .nightsky{opacity:1}
+body.night .hero h1{color:#fff}
+body.night .lede{color:#dfe3ff}
+body.night .cloud{opacity:.16}
+body.night .hint{background:rgba(255,255,255,.14);color:#fff}
+.ff{position:absolute;left:0;top:0;width:8px;height:8px;border-radius:50%;background:#fff59a;box-shadow:0 0 12px 5px rgba(255,240,120,.75);z-index:4;pointer-events:none;opacity:0;transition:opacity 1.2s}
+body.night .ff{opacity:1}
+nav .brand img.spin{animation:spin .9s var(--pop)}
+
+/* festival ribbon */
+.fest{position:absolute;top:84px;left:50%;transform:translateX(-50%) rotate(-1.5deg);z-index:5;background:#006a4e;color:#fff;border:3px solid var(--ink);border-radius:16px;
+  padding:6px 16px 6px 12px;box-shadow:0 5px 0 var(--ink);font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.fest::before{content:"";width:22px;height:22px;border-radius:50%;background:#f42a41;flex:none}
+.fest b{font:700 20px "Hind Siliguri",sans-serif}
+
+/* secrets */
+.secrets{position:fixed;left:14px;bottom:14px;z-index:45;font:700 15px var(--disp);background:var(--ink);color:var(--sun);border:3px solid var(--sun);border-radius:999px;
+  padding:8px 14px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.3);display:none}
+.secrets.on{display:block;animation:boing .6s var(--pop)}
+.spanel{position:fixed;left:14px;bottom:66px;z-index:46;width:min(360px,calc(100vw - 28px));background:#fff;border:3px solid var(--ink);border-radius:22px;
+  box-shadow:0 8px 0 var(--ink);padding:16px 18px;display:none;max-height:70vh;overflow:auto}
+.spanel.open{display:block}
+.spanel h4{font:700 21px var(--disp);margin:0 0 8px}
+.spanel ul{padding:0;margin:0}
+.spanel li{list-style:none;margin:7px 0;font-weight:700;font-size:15px;line-height:1.35}
+.spanel li.no{color:#8a90b8}
+.spanel p{font-size:13px;color:var(--ink2);margin:10px 0 0;font-weight:700}
+.toast{position:fixed;left:50%;top:86px;z-index:70;transform:translate(-50%,-30px) scale(.7);opacity:0;background:var(--sun);color:var(--ink);border:3px solid var(--ink);
+  border-radius:20px;box-shadow:0 6px 0 var(--ink);padding:12px 20px;font:700 18px var(--disp);text-align:center;transition:transform .4s var(--pop),opacity .3s;pointer-events:none;max-width:calc(100vw - 28px)}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.egg{cursor:pointer;user-select:none}
+
+/* ask mama */
+.mama{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.advice{font:700 22px/1.3 var(--disp);color:#fff;margin:0;flex:1 1 260px;min-height:1.3em}
+
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;text-align:center;padding-top:96px}
   .hero .ctas{justify-content:center}.lede{margin-inline:auto}
-  .flower{width:min(320px,78%);order:-1}
+  .flower-wrap{width:min(290px,68%);order:-1;margin:14px auto 46px}
+  .sunbtn{top:84px;width:48px;height:48px}
+  .mama{justify-content:center}
   .table{grid-template-columns:1fr}
   .studio-grid{grid-template-columns:1fr;justify-items:center;text-align:center}
   .stat,.cha{text-align:center}
@@ -222,6 +284,8 @@ footer{background:var(--ink);color:#c4cbf2;padding:30px max(20px,6vw) 50px;borde
 </nav>
 
 <header class="hero" id="top">
+  <div class="nightsky" id="nightsky" aria-hidden="true"></div>
+  <button class="sunbtn" id="sun" type="button" aria-label="The sun. It gets sleepy if you poke it enough."></button>
   <div class="cloud" style="width:180px;height:46px;top:16%;animation-duration:70s;animation-delay:-20s"></div>
   <div class="cloud" style="width:120px;height:32px;top:38%;animation-duration:55s;animation-delay:-40s"></div>
   <div class="cloud" style="width:220px;height:54px;top:72%;animation-duration:90s;animation-delay:-5s"></div>
@@ -236,7 +300,10 @@ footer{background:var(--ink);color:#c4cbf2;padding:30px max(20px,6vw) 50px;borde
     </div>
   </div>
 
-  <div class="flower" id="flower" title="Boop!"><img src="img/skyflower.webp" alt="A flower floating in the sky, its eight petals shaped like ludo tokens with white stars, a dice resting in its golden centre" width="819" height="820"></div>
+  <div class="flower-wrap" id="fwrap">
+    <div class="flower" id="flower" title="Boop!"><img src="img/skyflower.webp" alt="A pink shapla, the water lily of Bangladesh, floating in the sky with a dice in its golden centre and a ludo token on a lily pad" width="820" height="743"></div>
+    <div class="bubble" id="bubble" aria-live="polite"></div>
+  </div>
 
   <div class="piece tok" style="background:var(--red)" aria-hidden="true"></div>
   <div class="piece tok" style="background:var(--green)" aria-hidden="true"></div>
@@ -245,7 +312,7 @@ footer{background:var(--ink);color:#c4cbf2;padding:30px max(20px,6vw) 50px;borde
   <div class="piece dice" aria-hidden="true"><i></i><i style="visibility:hidden"></i><i></i><i style="visibility:hidden"></i><i></i><i style="visibility:hidden"></i><i></i><i style="visibility:hidden"></i><i></i></div>
   <div class="piece cardp" aria-hidden="true">A♥</div>
   <div class="piece coin" aria-hidden="true"></div>
-  <p class="hint">psst: grab a piece and fling it ✦</p>
+  <p class="hint">psst: grab a piece and fling it ✦ this page hides 9 secrets</p>
 </header>
 
 <div class="band" aria-hidden="true"><div id="band"></div></div>
@@ -329,6 +396,7 @@ footer{background:var(--ink);color:#c4cbf2;padding:30px max(20px,6vw) 50px;borde
         <div class="stat"><b>1</b><span>human doing everything</span></div>
         <button class="stat cha" id="cha" type="button"><b id="chaN">∞</b><span>cups of cha (tap to brew)</span></button>
       </div>
+      <div class="mama"><button class="btn" id="askmama" type="button">🔮 Ask Mama for advice</button><p class="advice" id="advice" aria-live="polite"></p></div>
     </div>
   </div>
 </section>
@@ -350,8 +418,12 @@ footer{background:var(--ink);color:#c4cbf2;padding:30px max(20px,6vw) 50px;borde
     <a href="mama29/privacy_policy.html">Mama 29 privacy</a>
     <a href="mamateenpatti/privacy_policy.html">Mama Teen Patti privacy</a>
   </div>
-  <p class="egg">psst… ↑ ↑ ↓ ↓ ← → ← → B A</p>
+  <p class="egg" id="egg">psst… ↑ ↑ ↓ ↓ ← → ← → B A</p>
 </footer>
+
+<button class="secrets" id="secrets" type="button" aria-controls="spanel">🔑 Secrets 0/9</button>
+<div class="spanel" id="spanel" role="dialog" aria-label="Secrets found"><h4>🔑 Secrets found</h4><ul id="slist"></ul><p>Saved on this device. Hints are in grey.</p></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 (function(){
@@ -365,12 +437,12 @@ footer{background:var(--ink);color:#c4cbf2;padding:30px max(20px,6vw) 50px;borde
   document.getElementById('band').innerHTML = s + s;
 
   // a burst of little tokens
-  function burst(x, y, n){
+  function burst(x, y, n, cols){
     if (still) return;
     for (var i = 0; i < (n || 14); i++){
       var p = document.createElement('i'), a = Math.random()*Math.PI*2, d = 50 + Math.random()*90, sz = 10 + rnd(10);
       p.className = 'fx';
-      p.style.cssText = 'width:'+sz+'px;height:'+sz+'px;border-radius:50%;border:2px solid #1b2559;background:'+COLORS[i%COLORS.length]+
+      p.style.cssText = 'width:'+sz+'px;height:'+sz+'px;border-radius:50%;border:2px solid #1b2559;background:'+(cols||COLORS)[i%(cols||COLORS).length]+
         ';transform:translate('+(x-sz/2)+'px,'+(y-sz/2)+'px);transition:transform .7s cubic-bezier(.2,.8,.3,1),opacity .7s';
       document.body.appendChild(p);
       (function(p,a,d,sz){ requestAnimationFrame(function(){ requestAnimationFrame(function(){
@@ -379,11 +451,188 @@ footer{background:var(--ink);color:#c4cbf2;padding:30px max(20px,6vw) 50px;borde
     }
   }
 
+  var heroEl = document.querySelector('.hero');
+  // ---- secrets: found ones are kept on this device ----
+  var SECRETS = [
+    ['konami', 'The cheat code: it rains tokens', 'Old-school gamers know a code… (on a phone, tap the tiny "psst" at the very bottom 10 times)'],
+    ['cha',    'You typed “cha”', 'What do you type when you need a break?'],
+    ['night',  'Night adda: you put the sun to sleep', 'The sun gets sleepy if you poke it enough'],
+    ['sixes',  'Three sixes in a row', 'Ludu has a famous rule about too many sixes'],
+    ['queen',  'Pocketed the queen', 'Carrom’s most precious coin'],
+    ['seq',    'A Teen Patti sequence (or better!)', 'Teen Patti: three in a row'],
+    ['tour',   'Said hi to all 8 things around the shapla', 'Everything flying around the flower has something to say'],
+    ['logo',   'Spun the studio logo', 'The little logo in the menu is ticklish'],
+    ['kettle', 'Brewed 10 cups of cha', 'The studio kettle works hard']
+  ];
+  var got = {};
+  try { got = JSON.parse(localStorage.getItem('ak_secrets') || '{}') || {}; } catch (_) {}
+  var pill = document.getElementById('secrets'), panel = document.getElementById('spanel'), toastEl = document.getElementById('toast'), toastT;
+  function count(){ return SECRETS.filter(function(x){ return got[x[0]]; }).length; }
+  function drawSecrets(){
+    var n = count();
+    pill.textContent = '🔑 Secrets ' + n + '/' + SECRETS.length;
+    if (n) pill.classList.add('on');
+    document.getElementById('slist').innerHTML = SECRETS.map(function(x){
+      return got[x[0]] ? '<li>✅ ' + x[1] + '</li>' : '<li class="no">🔒 ' + x[2] + '</li>'; }).join('');
+  }
+  function toast(html, ms){
+    toastEl.innerHTML = html; toastEl.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(function(){ toastEl.classList.remove('show'); }, ms || 2600);
+  }
+  function found(id){
+    if (got[id]) return;
+    got[id] = 1; try { localStorage.setItem('ak_secrets', JSON.stringify(got)); } catch (_) {}
+    var x = SECRETS.filter(function(s){ return s[0] === id; })[0], n = count();
+    pill.classList.remove('on'); void pill.offsetWidth; drawSecrets();
+    if (n === SECRETS.length){ toast('🏆 All ' + n + ' secrets! You are officially Mama’s favourite.', 5000); rain(90); }
+    else { toast('🔑 Secret found! ' + x[1] + ' <small>(' + n + '/' + SECRETS.length + ')</small>'); burst(innerWidth / 2, 110, 20); }
+  }
+  pill.addEventListener('click', function(){ panel.classList.toggle('open'); });
+  document.addEventListener('click', function(e){ if (!panel.contains(e.target) && e.target !== pill) panel.classList.remove('open'); });
+  drawSecrets();
+  function rain(n, colors){
+    for (var i = 0; i < n; i++) (function(i){ setTimeout(function(){ burst(Math.random()*innerWidth, Math.random()*innerHeight*.6, 10, colors); }, i * 40); })(i);
+  }
+
+  // ---- things orbiting the shapla; each one says something when tapped ----
+  var THINGS = [
+    ['rickshaw', 'মামা, যাবেন?', 'Mama, will you go? 🛺', 'Rickshaw'],
+    ['cha', 'এক কাপ চা হবে?', 'One cup of cha? ☕', 'Cup of cha'],
+    ['kite', 'ভোকাট্টা!', 'Bhokatta! Kite cut ✂️', 'Kite'],
+    ['ilish', 'মাছে ভাতে বাঙালি', 'Fish and rice make a Bangali 🐟', 'Hilsa fish'],
+    ['fuchka', 'টক বেশি দিয়েন!', 'Extra tok, please! 🌶️', 'Fuchka'],
+    ['nouka', 'নৌকা বাইচ!', 'Boat race! 🚣', 'River boat'],
+    ['aam', 'রাজশাহীর আম!', 'Rajshahi mango, the best 🥭', 'Mango'],
+    ['bagh', 'হালুম!', 'Halum! (that’s a roar) 🐯', 'Tiger cub']
+  ];
+  var fwrap = document.getElementById('fwrap'), bubble = document.getElementById('bubble'), orbs = [], spin = 0, boost = 0, slow = false, seen = {}, bubT, bubOrb = null;
+  THINGS.forEach(function(t, i){
+    var b = document.createElement('button');
+    b.className = 'orb'; b.type = 'button'; b.setAttribute('aria-label', t[3] + ': ' + t[2]);
+    b.innerHTML = '<img src="img/o_' + t[0] + '.webp" alt="">';
+    fwrap.appendChild(b);
+    var o = { el:b, i:i, x:0, y:0 };
+    orbs.push(o);
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin');
+      setTimeout(function(){ b.classList.remove('spin'); }, 650);
+      bubble.innerHTML = '<b>' + t[1] + '</b><small>' + t[2] + '</small>';
+      bubOrb = o; bubble.classList.add('show');
+      clearTimeout(bubT); bubT = setTimeout(function(){ bubble.classList.remove('show'); bubOrb = null; }, 2400);
+      seen[t[0]] = 1;
+      if (Object.keys(seen).length === THINGS.length) found('tour');
+    });
+  });
+  fwrap.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') slow = true; });
+  fwrap.addEventListener('pointerleave', function(){ slow = false; });
+  function orbit(){
+    var W = fwrap.clientWidth, H = fwrap.clientHeight, r = fwrap.getBoundingClientRect();
+    var size = Math.max(46, Math.min(84, W * .17));
+    // keep the ring on screen: no wider than the room left on either side of the flower
+    var room = Math.min(r.left + W / 2, innerWidth - r.left - W / 2) - size / 2 - 6;
+    var Rx = Math.min(W * .66, room), Ry = H * .34;
+    spin += (slow ? .0012 : .0042) + boost; boost *= .96;
+    orbs.forEach(function(o){
+      var a = spin + o.i * Math.PI * 2 / orbs.length, depth = Math.sin(a);
+      var s = .72 + .28 * (depth + 1) / 2;
+      o.x = W / 2 + Math.cos(a) * Rx; o.y = H * .46 + depth * Ry + Math.sin(spin * 3 + o.i) * 6;
+      o.el.style.setProperty('--s', size + 'px');
+      o.el.style.zIndex = depth > 0 ? 3 : 1;
+      o.el.style.transform = 'translate(' + (o.x - size / 2) + 'px,' + (o.y - size / 2) + 'px) scale(' + s.toFixed(3) + ') rotate(' + (Math.cos(a) * 10).toFixed(1) + 'deg)';
+    });
+    if (bubOrb){
+      var bx = Math.max(110 - r.left, Math.min(bubOrb.x, innerWidth - r.left - 110));
+      bubble.style.left = bx + 'px'; bubble.style.top = (bubOrb.y - size / 2) + 'px';
+    }
+  }
+
+  // ---- the sun: poke it 5 times and it's night (and the fireflies come out) ----
+  var sun = document.getElementById('sun'), pokes = 0, sky = document.getElementById('nightsky'), flies = [], mouse = null;
+  for (var k = 0; k < 70; k++){
+    var st = document.createElement('i');
+    st.style.cssText = 'left:' + (Math.random() * 100) + '%;top:' + (Math.random() * 70) + '%;animation-delay:' + (-Math.random() * 3) + 's;opacity:' + (.4 + Math.random() * .6);
+    sky.appendChild(st);
+  }
+  sun.addEventListener('click', function(e){
+    sun.classList.remove('poke'); void sun.offsetWidth; sun.classList.add('poke');
+    burst(e.clientX, e.clientY, 6, ['#ffd23c', '#ffb300', '#fff7b0']);
+    if (++pokes < 5) return;
+    pokes = 0;
+    var night = document.body.classList.toggle('night');
+    if (night){ toast('🌙 রাতের আড্ডা · late-night adda mode. Move around: the jonaki follow you.', 3200); found('night'); }
+    else toast('☀️ Good morning! Cha?');
+  });
+  sun.addEventListener('animationend', function(){ sun.classList.remove('poke'); });
+  for (var k2 = 0; k2 < 14; k2++){
+    var f = document.createElement('i'); f.className = 'ff'; f.setAttribute('aria-hidden', 'true');
+    heroEl.appendChild(f);
+    flies.push({ el:f, x:Math.random() * innerWidth, y:200 + Math.random() * 300, k:.02 + Math.random() * .05, a:Math.random() * 6.28, r:20 + Math.random() * 70 });
+  }
+  heroEl.addEventListener('pointermove', function(e){ var r = heroEl.getBoundingClientRect(); mouse = { x:e.clientX - r.left, y:e.clientY - r.top }; });
+  function fireflies(){
+    if (!document.body.classList.contains('night')) return;
+    var W = heroEl.clientWidth, H = heroEl.clientHeight;
+    flies.forEach(function(f, i){
+      f.a += .02 + i * .002;
+      var tx = (mouse ? mouse.x : W * (.3 + .4 * Math.sin(f.a * .3 + i))) + Math.cos(f.a) * f.r, ty = (mouse ? mouse.y : H * .5) + Math.sin(f.a * 1.3) * f.r;
+      f.x += (tx - f.x) * f.k; f.y += (ty - f.y) * f.k;
+      f.el.style.transform = 'translate(' + f.x + 'px,' + f.y + 'px)';
+    });
+  }
+
+  // ---- the logo in the menu is ticklish ----
+  var logoTaps = 0, logoT, logo = document.querySelector('nav .brand img');
+  document.querySelector('nav .brand').addEventListener('click', function(){
+    clearTimeout(logoT); logoT = setTimeout(function(){ logoTaps = 0; }, 1500);
+    if (++logoTaps < 5) return;
+    logoTaps = 0; logo.classList.remove('spin'); void logo.offsetWidth; logo.classList.add('spin'); found('logo');
+  });
+  logo.addEventListener('animationend', function(){ logo.classList.remove('spin'); });
+
+  // ---- typed words ----
+  var typed = '';
+  addEventListener('keydown', function(e){
+    if (e.key.length !== 1) return;
+    typed = (typed + e.key.toLowerCase()).slice(-8);
+    if (/cha$/.test(typed)){ toast('☕ চা খাবেন? Here, have one. Extra sugar, like Mama makes it.'); found('cha'); }
+    if (/ludu$/.test(typed)) rain(25);
+  });
+
+  // ---- festival days (Bangladesh): a ribbon and, on happy days, red and green confetti ----
+  (function(){
+    var d = new Date(), md = new URLSearchParams(location.search).get('day') || ((d.getMonth() + 1) + '-' + d.getDate());
+    var FEST = { '12-16':['শুভ বিজয় দিবস', 'Happy Victory Day!', 1], '3-26':['শুভ স্বাধীনতা দিবস', 'Happy Independence Day!', 1],
+                 '4-14':['শুভ নববর্ষ', 'Happy Pohela Boishakh! 🌸', 1], '2-21':['অমর একুশে', 'Remembering the Language Martyrs 🌺', 0] };
+    var f = FEST[md]; if (!f) return;
+    var el = document.createElement('div'); el.className = 'fest'; el.innerHTML = '<b>' + f[0] + '</b>' + f[1];
+    heroEl.appendChild(el);
+    if (f[2]) setTimeout(function(){ rain(40, ['#006a4e', '#f42a41', '#ffffff']); }, 800);
+  })();
+
+  // ---- ask Mama ----
+  var ADVICE = [
+    'Never trust a cousin who says “just one more game”.', 'Cha first. Ludu later. Always.', 'Cut someone’s token? Look surprised.',
+    'Carrom powder is not a snack. We checked.', 'In 29 the Jack is king. At home, Ammu is.', 'Bluff in Teen Patti, never in front of your Nani.',
+    'Rolled a six? Don’t look so smug.', 'Load-shedding is just a free pause button.', 'The rickshaw mama always knows a shortcut.',
+    'An adda ends when the cha runs out. The cha never runs out.', 'Lose gracefully. Then demand a rematch.', 'Fuchka with extra tok fixes most problems.',
+    'Ludu with your family? Forgive, but never forget.', 'Fly your kite high and keep your manja sharp.'
+  ];
+  var lastAdvice = -1;
+  document.getElementById('askmama').addEventListener('click', function(e){
+    var i; do { i = rnd(ADVICE.length); } while (i === lastAdvice); lastAdvice = i;
+    document.getElementById('advice').textContent = '“' + ADVICE[i] + '”'; burst(e.clientX, e.clientY, 8);
+  });
+
+  // ---- for anyone who opens the console ----
+  console.log('%c🌸 আকাশকুসুম', 'font:700 28px sans-serif;color:#ff4f5e');
+  console.log('Hello, curious one! Made by hand in Dhaka. Psst: there are 9 secrets on this page. Try typing "ludu" too.');
+
   // the flower says boop
   var flower = document.getElementById('flower');
   flower.addEventListener('click', function(e){
     flower.classList.remove('boing'); void flower.offsetWidth; flower.classList.add('boing');
-    burst(e.clientX, e.clientY, 18);
+    burst(e.clientX, e.clientY, 18); boost = .09;
   });
   flower.addEventListener('animationend', function(e){ if (e.animationName === 'boing') flower.classList.remove('boing'); });
 
@@ -419,6 +668,7 @@ footer{background:var(--ink);color:#c4cbf2;padding:30px max(20px,6vw) 50px;borde
       }
       place(o);
     });
+    orbit(); fireflies();
     if (!still) requestAnimationFrame(tick);
   }
   tick();
@@ -438,17 +688,19 @@ footer{background:var(--ink);color:#c4cbf2;padding:30px max(20px,6vw) 50px;borde
   });
 
   // Mama Ludu: roll and hop along a little track
-  var pos = 0, die = document.getElementById('ludu-die'), tk = document.querySelector('#ludu-track .tk'), lsay = document.getElementById('ludu-say'), busy = false;
+  var pos = 0, die = document.getElementById('ludu-die'), tk = document.querySelector('#ludu-track .tk'), lsay = document.getElementById('ludu-say'), busy = false, sixes = 0, lastSix = false;
   var step = function(){ var b = document.querySelectorAll('#ludu-track b'); return b[1].offsetLeft - b[0].offsetLeft; };
   function ludu(e){
     if (busy) return; busy = true;
     die.classList.remove('shake'); void die.offsetWidth; die.classList.add('shake');
-    var faces = ['⚀','⚁','⚂','⚃','⚄','⚅'], n = 1 + rnd(6), k = 0;
+    var faces = ['⚀','⚁','⚂','⚃','⚄','⚅'], n = (lastSix && Math.random() < .5) ? 6 : 1 + rnd(6), k = 0;
     var spin = setInterval(function(){ die.textContent = faces[rnd(6)]; if (++k > 6){ clearInterval(spin); die.textContent = faces[n-1]; hop(n); } }, 70);
     function hop(left){
       if (left === 0){
         busy = false;
-        lsay.textContent = n === 6 ? 'SIX! Roll again 🎉' : (pos === 2 ? 'Safe on the star ⭐' : 'Moved ' + n + '. Roll on!');
+        sixes = n === 6 ? sixes + 1 : 0; lastSix = n === 6;
+        lsay.textContent = sixes >= 3 ? 'THREE SIXES! In real Ludu that cancels your turn 😂' : n === 6 ? 'SIX! Roll again 🎉' : (pos === 2 ? 'Safe on the star ⭐' : 'Moved ' + n + '. Roll on!');
+        if (sixes >= 3){ sixes = 0; lastSix = false; found('sixes'); }
         if (n === 6) burst(e.clientX, e.clientY);
         return;
       }
@@ -470,7 +722,7 @@ footer{background:var(--ink);color:#c4cbf2;padding:30px max(20px,6vw) 50px;borde
       pocketed++;
       var q = c.classList.contains('q');
       csay.textContent = (q ? 'The QUEEN! 👑 ' : 'Clack! ') + 'Pocketed: ' + pocketed;
-      if (q) burst(e.clientX, e.clientY);
+      if (q){ burst(e.clientX, e.clientY); found('queen'); }
       c.style.transition = 'none'; c.style.transform = ''; void c.offsetWidth; c.style.transition = ''; c.style.opacity = 1;
       delete st.dataset.busy;
     }, 950);
@@ -520,7 +772,7 @@ footer{background:var(--ink);color:#c4cbf2;padding:30px max(20px,6vw) 50px;borde
                (v[0] === v[1] || v[1] === v[2]) ? 'A pair. Keep calm.' : 'High card… time to bluff 😏';
     deal(htp, cards, function(){
       document.getElementById('saytp').textContent = name;
-      if (v[0] === v[2] || run) burst(e.clientX, e.clientY, 22);
+      if (v[0] === v[2] || run){ burst(e.clientX, e.clientY, 22); found('seq'); }
     });
   }
   var toys = { ludu:ludu, carrom:carrom, '29':twentynine, tp:teenpatti };
@@ -528,7 +780,7 @@ footer{background:var(--ink);color:#c4cbf2;padding:30px max(20px,6vw) 50px;borde
 
   // cha counter
   var cups = 0;
-  document.getElementById('cha').addEventListener('click', function(e){ cups++; document.getElementById('chaN').textContent = cups + ' ☕'; burst(e.clientX, e.clientY, 8); });
+  document.getElementById('cha').addEventListener('click', function(e){ cups++; document.getElementById('chaN').textContent = cups + ' ☕'; burst(e.clientX, e.clientY, 8); if (cups >= 10) found('kettle'); });
 
   // ↑↑↓↓←→←→BA: it rains tokens
   var seq = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'], at = 0;
@@ -536,9 +788,10 @@ footer{background:var(--ink);color:#c4cbf2;padding:30px max(20px,6vw) 50px;borde
     var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     at = k === seq[at] ? at + 1 : (k === seq[0] ? 1 : 0);
     if (at < seq.length) return;
-    at = 0;
-    for (var i = 0; i < 60; i++) (function(i){ setTimeout(function(){ burst(Math.random()*innerWidth, Math.random()*innerHeight*.6, 10); }, i * 40); })(i);
+    at = 0; rain(60); found('konami');
   });
+  var eggTaps = 0;
+  document.getElementById('egg').addEventListener('click', function(){ if (++eggTaps >= 10){ eggTaps = 0; rain(60); found('konami'); } });
 })();
 </script>
 </body>
