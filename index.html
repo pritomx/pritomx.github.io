@@ -208,6 +208,52 @@ body.night .hint{background:rgba(255,255,255,.14);color:#fff}
 body.night .ff{opacity:1}
 nav .brand img.spin{animation:spin .9s var(--pop)}
 
+/* day / night theme */
+body{transition:background-color .8s,color .8s}
+body.night{--cream:#10173d;color:#eef0ff}
+body.night nav{background:rgba(22,30,78,.9);color:#fff}
+body.night nav a.l:hover{color:var(--ink)}
+body.night h2{color:#fff}
+body.night .sub,body.night .game p.d,body.night .also p,body.night .small,body.night .small a,body.night .toy .say,body.night .game h3 .bn{color:#aab3e6}
+body.night .game,body.night .also{background:#1c2552;border-color:#050920;box-shadow:0 8px 0 #050920}
+body.night .toy{background:color-mix(in srgb,var(--c) 20%,#1c2552)}
+body.night .track b{background:#2b356e;border-color:rgba(255,255,255,.12)}
+body.night .track b.star{background:#3a4480}
+body.night .btn.ghost{background:#2b356e;color:#fff}
+body.night .chip,body.night .mini{color:var(--ink)}
+body.night .studio,body.night footer{background:#080d2a}
+.mode{width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:#fff4c2;cursor:pointer;padding:5px;display:grid;place-items:center;transition:transform .4s var(--pop),background .6s}
+.mode img{width:100%;height:100%;object-fit:contain}
+.mode:hover{transform:rotate(-15deg) scale(1.1)}
+body.night .mode{background:#2b356e}
+
+/* stickers that come and go with the time of day */
+.stk{position:absolute;z-index:2;pointer-events:none;transition:opacity .9s,translate .9s var(--pop)}
+.stk img{display:block;width:100%;height:auto}
+.stk.d{opacity:1}.stk.n{opacity:0;translate:0 40px}
+body.night .stk.d{opacity:0;translate:0 -40px}body.night .stk.n{opacity:1;translate:0 0}
+.kite{width:64px;left:44%;top:17%}.kite img{animation:kite 4s ease-in-out infinite;transform-origin:50% 0}
+@keyframes kite{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(9deg) translate(6px,-8px)}}
+.bird{width:52px;top:30%;left:0}.bird img{animation:fly 22s linear infinite}
+@keyframes fly{0%{transform:translateX(-10vw) translateY(0)}25%{transform:translateX(25vw) translateY(-20px)}50%{transform:translateX(55vw) translateY(10px)}75%{transform:translateX(80vw) translateY(-15px)}100%{transform:translateX(110vw) translateY(0)}}
+.lant{width:44px}.lant img{animation:rise 7s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(255,170,60,.8))}
+.lant.l1{left:40%;top:30%}.lant.l2{left:56%;top:14%;width:34px}.lant.l2 img{animation-delay:-3s}
+@keyframes rise{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-22px) rotate(4deg)}}
+.tw{width:30px}.tw img{animation:tws 2.4s ease-in-out infinite}
+.tw.t1{left:30%;top:12%}.tw.t2{left:8%;top:28%;width:22px}.tw.t2 img{animation-delay:-1.2s}
+@keyframes tws{50%{transform:scale(.6) rotate(20deg);opacity:.5}}
+.studio .stk{width:56px;right:6%;top:30px}
+.studio .stk img{animation:rise 5s ease-in-out infinite}
+
+/* pointer: the sticker sits on the mouse, a short trail drags behind */
+body.hidecur,body.hidecur *{cursor:none!important}
+.ptr{position:fixed;left:0;top:0;z-index:200;pointer-events:none;width:30px;height:30px;margin:-15px 0 0 -15px;opacity:0;transition:opacity .3s}
+.ptr.on{opacity:1}
+.ptr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s,transform .25s var(--pop)}
+.ptr .n{opacity:0}body.night .ptr .n{opacity:1}body.night .ptr .d{opacity:0}
+.ptr.hot img{transform:scale(1.35)}
+.ptr.t{width:16px;height:16px;margin:-8px 0 0 -8px;transition:none}
+
 /* festival ribbon */
 .fest{position:absolute;top:84px;left:50%;transform:translateX(-50%) rotate(-1.5deg);z-index:5;background:#006a4e;color:#fff;border:3px solid var(--ink);border-radius:16px;
   padding:6px 16px 6px 12px;box-shadow:0 5px 0 var(--ink);font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:10px}
@@ -257,6 +303,7 @@ nav .brand img.spin{animation:spin .9s var(--pop)}
   nav .brand span{display:none}
 }
 @media (prefers-reduced-motion:reduce){
+  .ptr{display:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
@@ -269,6 +316,7 @@ nav .brand img.spin{animation:spin .9s var(--pop)}
   <a class="l" href="#games">Games</a>
   <a class="l hide" href="#studio">Studio</a>
   <a class="l" href="#hello">Say hi</a>
+  <button class="mode" id="mode" type="button" aria-label="Switch to night"><img src="img/ui_moon.webp" alt=""></button>
 </nav>
 
 <header class="hero" id="top">
@@ -277,6 +325,13 @@ nav .brand img.spin{animation:spin .9s var(--pop)}
   <div class="cloud" style="width:180px;height:46px;top:16%;animation-duration:70s;animation-delay:-20s"></div>
   <div class="cloud" style="width:120px;height:32px;top:38%;animation-duration:55s;animation-delay:-40s"></div>
   <div class="cloud" style="width:220px;height:54px;top:72%;animation-duration:90s;animation-delay:-5s"></div>
+
+  <div class="stk d kite" aria-hidden="true"><img src="img/ui_kite.webp" alt=""></div>
+  <div class="stk d bird" aria-hidden="true"><img src="img/ui_bird.webp" alt=""></div>
+  <div class="stk n lant l1" aria-hidden="true"><img src="img/ui_lantern.webp" alt=""></div>
+  <div class="stk n lant l2" aria-hidden="true"><img src="img/ui_lantern.webp" alt=""></div>
+  <div class="stk n tw t1" aria-hidden="true"><img src="img/ui_star.webp" alt=""></div>
+  <div class="stk n tw t2" aria-hidden="true"><img src="img/ui_star.webp" alt=""></div>
 
   <div class="copy">
     <div class="word"><span class="bn">আকাশকুসুম</span><small>(n.) a flower in the sky:<br>a daydream too wild to be real</small></div>
@@ -366,6 +421,8 @@ nav .brand img.spin{animation:spin .9s var(--pop)}
 </section>
 
 <section class="studio" id="studio">
+  <div class="stk d" aria-hidden="true"><img src="img/ui_lily.webp" alt=""></div>
+  <div class="stk n" aria-hidden="true"><img src="img/ui_firefly.webp" alt=""></div>
   <div class="studio-grid">
     <div class="sun"><img src="img/logo.webp" alt="AkashKushum Studio logo: a smiling sun in the clouds" width="300" height="300"></div>
     <div>
@@ -432,6 +489,48 @@ nav .brand img.spin{animation:spin .9s var(--pop)}
   }
 
   var heroEl = document.querySelector('.hero');
+
+  // ---- day and night: follows the visitor's clock unless they pick one ----
+  var modeBtn = document.getElementById('mode'), themeMeta = document.querySelector('meta[name=theme-color]');
+  function setNight(on, save){
+    document.body.classList.toggle('night', on);
+    modeBtn.firstChild.src = on ? 'img/ui_sun.webp' : 'img/ui_moon.webp';
+    modeBtn.setAttribute('aria-label', on ? 'Switch to day' : 'Switch to night');
+    themeMeta.content = on ? '#10173d' : '#7cc8ff';
+    if (save) try { localStorage.setItem('ak_theme', on ? 'night' : 'day'); } catch (_) {}
+    return on;
+  }
+  var pref = null; try { pref = localStorage.getItem('ak_theme'); } catch (_) {}
+  var hr = new Date().getHours();
+  setNight(pref ? pref === 'night' : (hr < 6 || hr >= 18), false);
+  modeBtn.addEventListener('click', function(){ setNight(!document.body.classList.contains('night'), true); });
+
+  // ---- pointer: lily by day, firefly by night; four little ones drag behind (mouse and pen only) ----
+  if (!still && matchMedia('(pointer: fine)').matches){
+    var mk = function(cls, d, n){ var el = document.createElement('div'); el.className = cls; el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = '<img class="d" src="img/' + d + '" alt=""><img class="n" src="img/' + n + '" alt="">'; document.body.appendChild(el); return el; };
+    var tail = [], pm = { x:-99, y:-99 }, moving = false;
+    for (var ti = 0; ti < 4; ti++){ var te = mk('ptr t', 'ui_lily.webp', 'ui_star.webp'); te.style.scale = (1 - ti * .18).toFixed(2); tail.push({ el:te, x:-99, y:-99 }); }
+    var head = mk('ptr', 'ui_lily.webp', 'ui_firefly.webp');
+    document.body.classList.add('hidecur');
+    function step(){
+      var px = pm.x, py = pm.y, rest = true;
+      tail.forEach(function(t){ t.x += (px - t.x) * .3; t.y += (py - t.y) * .3;
+        if (Math.abs(px - t.x) + Math.abs(py - t.y) > .5) rest = false;
+        t.el.style.transform = 'translate(' + t.x.toFixed(1) + 'px,' + t.y.toFixed(1) + 'px)'; px = t.x; py = t.y; });
+      if (rest){ moving = false; return; }   // stops when the trail has caught up
+      requestAnimationFrame(step);
+    }
+    addEventListener('pointermove', function(e){
+      if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      pm.x = e.clientX; pm.y = e.clientY;
+      head.style.transform = 'translate(' + pm.x + 'px,' + pm.y + 'px)';
+      head.classList.add('on'); tail.forEach(function(t){ t.el.classList.add('on'); });
+      head.classList.toggle('hot', !!(e.target.closest && e.target.closest('a,button,.flower,.orb,[data-toy]')));
+      if (!moving){ moving = true; requestAnimationFrame(step); }
+    }, { passive:true });
+    document.addEventListener('pointerleave', function(){ head.classList.remove('on'); tail.forEach(function(t){ t.el.classList.remove('on'); }); });
+  }
   // ---- secrets: found ones are kept on this device ----
   var SECRETS = [
     ['konami', 'The cheat code: it rains tokens', 'Old-school gamers know a code… (on a phone, tap the tiny "psst" at the very bottom 10 times)'],
@@ -535,7 +634,7 @@ nav .brand img.spin{animation:spin .9s var(--pop)}
     burst(e.clientX, e.clientY, 6, ['#ffd23c', '#ffb300', '#fff7b0']);
     if (++pokes < 5) return;
     pokes = 0;
-    var night = document.body.classList.toggle('night');
+    var night = setNight(!document.body.classList.contains('night'), true);
     if (night){ toast('🌙 রাতের আড্ডা · late-night adda mode. Move around: the jonaki follow you.', 3200); found('night'); }
     else toast('☀️ Good morning! Cha?');
   });
