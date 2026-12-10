@@ -22,7 +22,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;font-family:var(--body);color:var(--ink);background:var(--cream);font-size:18px;line-height:1.55;overflow-x:clip}
+body{transition:background-color .9s,color .9s;margin:0;font-family:var(--body);color:var(--ink);background:var(--cream);font-size:18px;line-height:1.55;overflow-x:clip}
 a{color:inherit}
 .bn{font-family:"Hind Siliguri",sans-serif}
 img{max-width:100%}
@@ -77,7 +77,9 @@ nav a.l:hover{background:var(--sun)}
 
 /* painted sky behind the hero (parallax) */
 .paint{position:absolute;inset:-6% 0 0 0;background:url(img/hero.webp) center bottom/cover no-repeat;will-change:transform;z-index:0}
-@media (max-width:900px){.paint{background-image:url(img/hero_s.webp);background-position:70% bottom}}
+.paint.n{background-image:url(img/hero_night.webp);opacity:0;transition:opacity 1.2s}
+body.night .paint.n{opacity:1}
+@media (max-width:900px){.paint{background-image:url(img/hero_s.webp);background-position:70% bottom}.paint.n{background-image:url(img/hero_night_s.webp)}}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(180deg,rgba(255,248,236,0),var(--cream));z-index:1;pointer-events:none}
 .petal{position:absolute;top:-40px;z-index:2;width:16px;height:12px;border-radius:70% 0 70% 0;background:#ffb3c4;opacity:.85;pointer-events:none;animation:fall linear infinite}
 .petal:nth-child(3n){background:#ffd27a}.petal:nth-child(4n){background:#ff9aa8;width:12px;height:9px}
@@ -111,7 +113,9 @@ body.ready .in.d1{transition-delay:.1s}body.ready .in.d2{transition-delay:.25s}b
 .roof{padding-top:20px}
 .roof figure{margin:0;position:relative;border:4px solid var(--ink);border-radius:36px;overflow:hidden;box-shadow:0 10px 0 var(--ink);aspect-ratio:16/9;max-height:78vh;width:100%}
 .roof figure img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;will-change:transform}
-.roof figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 28px 24px;background:linear-gradient(180deg,rgba(27,37,89,0),rgba(27,37,89,.82));color:#fff}
+.roof figure img.n{opacity:0;transition:opacity 1.2s}
+body.night .roof figure img.n{opacity:1}
+.roof figcaption{z-index:2;position:absolute;left:0;right:0;bottom:0;padding:60px 28px 24px;background:linear-gradient(180deg,rgba(27,37,89,0),rgba(27,37,89,.82));color:#fff}
 .roof figcaption b{display:block;font:700 clamp(26px,3.6vw,46px)/1.05 var(--disp)}
 .roof figcaption span{font-weight:700;color:#e4e7ff;font-size:clamp(15px,1.5vw,19px)}
 .roof .glow{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff3a6;box-shadow:0 0 18px 7px rgba(255,230,120,.7);animation:twinkle 2.2s ease-in-out infinite;pointer-events:none}
@@ -237,7 +241,7 @@ footer{background:var(--ink);color:#c4cbf2;padding:30px max(20px,6vw) 50px;borde
 .sunbtn.poke{animation:boing .5s var(--pop)}
 body.night .sunbtn{background:radial-gradient(circle at 40% 40%,#fffdf0,#ece6c2 70%);box-shadow:inset -15px -6px 0 #cfc8a2,0 0 46px 10px rgba(255,255,220,.35)}
 body.night .sunbtn::before{opacity:0}
-.nightsky{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0b1440,#2b3277 75%,var(--cream));opacity:0;transition:opacity 1.2s;pointer-events:none}
+.nightsky{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity 1.2s;pointer-events:none}
 .nightsky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:twinkle 2.4s ease-in-out infinite}
 @keyframes twinkle{50%{opacity:.2}}
 body.night .nightsky{opacity:1}
@@ -248,6 +252,25 @@ body.night .hint{background:rgba(255,255,255,.14);color:#fff}
 .ff{position:absolute;left:0;top:0;width:8px;height:8px;border-radius:50%;background:#fff59a;box-shadow:0 0 12px 5px rgba(255,240,120,.75);z-index:4;pointer-events:none;opacity:0;transition:opacity 1.2s}
 body.night .ff{opacity:1}
 nav .brand img.spin{animation:spin .9s var(--pop)}
+
+/* night theme for the whole page */
+body.night{--cream:#10173d;color:#eef0ff}
+body.night nav{background:rgba(22,30,78,.88);color:#fff}
+body.night nav a.l:hover{color:var(--ink)}
+body.night h2{color:#fff}
+body.night .sub,body.night .game p.d,body.night .also p,body.night .small,body.night .small a,body.night .toy .say,body.night .game h3 .bn{color:#aab3e6}
+body.night .game,body.night .also{background:#1c2552;border-color:#050920;box-shadow:0 8px 0 #050920}
+body.night .toy{background:color-mix(in srgb,var(--c) 20%,#1c2552)}
+body.night .track b{background:#2b356e;border-color:rgba(255,255,255,.12)}
+body.night .track b.star{background:#3a4480}
+body.night .btn.ghost{background:#2b356e;color:#fff}
+body.night .chip,body.night .mini{color:var(--ink)}
+body.night .sunbtn{opacity:0;pointer-events:none}
+body.night .studio,body.night footer{background:#080d2a}
+body.night .roof figure{border-color:#050920;box-shadow:0 10px 0 #050920}
+.mode{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:#fff4c2;cursor:pointer;font-size:20px;line-height:1;display:grid;place-items:center;padding:0;transition:transform .4s var(--pop),background .6s}
+.mode:hover{transform:rotate(-20deg) scale(1.08)}
+body.night .mode{background:#2b356e}
 
 /* festival ribbon */
 .fest{position:absolute;top:84px;left:50%;transform:translateX(-50%) rotate(-1.5deg);z-index:5;background:#006a4e;color:#fff;border:3px solid var(--ink);border-radius:16px;
@@ -319,10 +342,12 @@ nav .brand img.spin{animation:spin .9s var(--pop)}
   <a class="l" href="#games">Games</a>
   <a class="l hide" href="#studio">Studio</a>
   <a class="l" href="#hello">Say hi</a>
+  <button class="mode" id="mode" type="button" aria-label="Switch to night">🌙</button>
 </nav>
 
 <header class="hero" id="top">
   <div class="paint" id="paint" aria-hidden="true"></div>
+  <div class="paint n" id="paintN" aria-hidden="true"></div>
   <div class="nightsky" id="nightsky" aria-hidden="true"></div>
   <button class="sunbtn" id="sun" type="button" aria-label="The sun. It gets sleepy if you poke it enough."></button>
   <div class="cloud" style="width:180px;height:46px;top:16%;animation-duration:70s;animation-delay:-20s"></div>
@@ -419,6 +444,7 @@ nav .brand img.spin{animation:spin .9s var(--pop)}
 <section class="roof">
   <figure class="rv" id="roof">
     <img src="img/adda.webp" srcset="img/adda_s.webp 960w, img/adda.webp 1600w" sizes="(max-width:900px) 100vw, 88vw" alt="A Dhaka rooftop at dusk set for game night: a Ludu board, a carrom board, cards, cha and kites" loading="lazy" width="1600" height="900">
+    <img class="n" src="img/adda_night.webp" srcset="img/adda_night_s.webp 960w, img/adda_night.webp 1600w" sizes="(max-width:900px) 100vw, 88vw" alt="" loading="lazy" width="1600" height="900">
     <figcaption><b>Every game here starts on a rooftop like this.</b><span>Cha on the table, kites on the railing, and one more round before the lights come on.</span></figcaption>
   </figure>
 </section>
@@ -491,6 +517,24 @@ nav .brand img.spin{animation:spin .9s var(--pop)}
 
   var heroEl = document.querySelector('.hero');
 
+  // ---- day and night: follows the visitor's clock unless they pick one ----
+  var modeBtn = document.getElementById('mode'), themeMeta = document.querySelector('meta[name=theme-color]');
+  function setNight(on, save){
+    document.body.classList.toggle('night', on);
+    modeBtn.textContent = on ? '☀️' : '🌙';
+    modeBtn.setAttribute('aria-label', on ? 'Switch to day' : 'Switch to night');
+    themeMeta.content = on ? '#10173d' : '#7cc8ff';
+    if (save) try { localStorage.setItem('ak_theme', on ? 'night' : 'day'); } catch (_) {}
+    return on;
+  }
+  var pref = null; try { pref = localStorage.getItem('ak_theme'); } catch (_) {}
+  var hr = new Date().getHours();
+  setNight(pref ? pref === 'night' : (hr < 6 || hr >= 18), false);
+  modeBtn.addEventListener('click', function(e){
+    var on = setNight(!document.body.classList.contains('night'), true);
+    burst(e.clientX, e.clientY, 10, on ? ['#fff59a', '#c9d3ff', '#ffffff'] : ['#ffd23c', '#ffb300', '#fff7b0']);
+  });
+
   // ---- opening: once per visit; tap to skip ----
   (function(){
     var intro = document.getElementById('intro');
@@ -518,12 +562,12 @@ nav .brand img.spin{animation:spin .9s var(--pop)}
       pt.style.left = (Math.random() * 100) + '%'; pt.style.animationDuration = (9 + Math.random() * 9) + 's'; pt.style.animationDelay = (-Math.random() * 16) + 's';
       heroEl.appendChild(pt);
     }
-    var paint = document.getElementById('paint'), roofImg = document.querySelector('#roof img'), roofFig = document.getElementById('roof');
+    var paints = document.querySelectorAll('.paint'), roofImgs = document.querySelectorAll('#roof img'), roofFig = document.getElementById('roof');
     addEventListener('scroll', function(){
       var y = scrollY;
-      if (y < innerHeight * 1.2) paint.style.transform = 'translateY(' + (y * .35) + 'px)';
+      if (y < innerHeight * 1.2) paints.forEach(function(el){ el.style.transform = 'translateY(' + (y * .35) + 'px)'; });
       var r = roofFig.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < innerHeight) roofImg.style.transform = 'translateY(' + ((r.top + r.height / 2 - innerHeight / 2) * -.08) + 'px)';
+      if (r.bottom > 0 && r.top < innerHeight) roofImgs.forEach(function(el){ el.style.transform = 'translateY(' + ((r.top + r.height / 2 - innerHeight / 2) * -.08) + 'px)'; });
     }, { passive:true });
     // fairy lights on the rooftop picture
     [[3,4],[16,8],[29,6],[50,4],[62,5],[75,3],[86,3]].forEach(function(xy, i){
@@ -646,7 +690,7 @@ nav .brand img.spin{animation:spin .9s var(--pop)}
     burst(e.clientX, e.clientY, 6, ['#ffd23c', '#ffb300', '#fff7b0']);
     if (++pokes < 5) return;
     pokes = 0;
-    var night = document.body.classList.toggle('night');
+    var night = setNight(!document.body.classList.contains('night'), true);
     if (night){ toast('🌙 রাতের আড্ডা · late-night adda mode. Move around: the jonaki follow you.', 3200); found('night'); }
     else toast('☀️ Good morning! Cha?');
   });
