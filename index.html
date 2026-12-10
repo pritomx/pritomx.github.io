@@ -272,32 +272,15 @@ body.night .roof figure{border-color:#050920;box-shadow:0 10px 0 #050920}
 .mode:hover{transform:rotate(-20deg) scale(1.08)}
 body.night .mode{background:#2b356e}
 
-/* the pointer: a little flower by day, a moon spark with fireflies by night; built from small moving pieces */
+/* sparkle pointer and the floating motes: one canvas over the page */
 body.hidecur,body.hidecur *{cursor:none!important}
-.cur{position:fixed;left:0;top:0;z-index:200;pointer-events:none;width:0;height:0;opacity:0;transition:opacity .3s}
-.cur.on{opacity:1}
-.cur .sc{position:absolute;left:0;top:0}
-.cur .sz{position:absolute;left:0;top:0;transition:transform .3s var(--pop)}
-.cur.hot .sz{transform:scale(1.6)}
-.cur.down .sz{transform:scale(.7)}
-.cur .core{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;z-index:2;
-  background:radial-gradient(circle at 35% 35%,#fff7b0,#ffc93c 60%,#ff9d00);box-shadow:0 0 0 2px rgba(27,37,89,.55),0 0 10px 3px rgba(255,200,60,.55);transition:background .6s,box-shadow .6s}
-.cur .ring{position:absolute;left:0;top:0;animation:spin 4s linear infinite}
-.cur .ring i{position:absolute;left:-3px;top:-15px;width:6px;height:9px;border-radius:50%/60% 60% 40% 40%;transform-origin:3px 15px;
-  background:#ff8fab;box-shadow:0 0 0 1px rgba(27,37,89,.35);animation:petal 1.6s ease-in-out infinite;transition:background .6s,border-radius .6s}
-.cur .ring i:nth-child(even){background:#ffb84d}
-@keyframes petal{50%{height:12px;top:-17px}}
-.cur .ring2{position:absolute;left:0;top:0;animation:spin 7s linear infinite reverse;opacity:0;transition:opacity .6s}
-.cur .ring2 b{position:absolute;left:-1.5px;top:-23px;width:3px;height:3px;border-radius:50%;background:#fff;transform-origin:1.5px 23px;animation:twinkle 1.2s ease-in-out infinite}
-.cur .tr{position:absolute;left:0;top:0;width:8px;height:6px;margin:-3px 0 0 -4px;border-radius:70% 0 70% 0;background:#ff9fb4;will-change:transform;transition:background .6s,border-radius .6s,box-shadow .6s}
-.cur .tr:nth-child(3n){background:#ffd27a}.cur .tr:nth-child(4n){background:#9fe0a8}
-body.night .cur .core{background:radial-gradient(circle at 40% 40%,#ffffff,#dfe8ff 55%,#9fb6ff);box-shadow:0 0 12px 5px rgba(190,210,255,.75)}
-body.night .cur .ring{animation-duration:6s}
-body.night .cur .ring i{width:5px;height:5px;left:-2.5px;top:-14px;transform-origin:2.5px 14px;border-radius:0;background:#fff59a;box-shadow:0 0 6px 2px rgba(255,240,140,.8);
-  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 1.4s ease-in-out infinite}
-body.night .cur .ring2{opacity:1}
-body.night .cur .tr{border-radius:50%;width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff59a;box-shadow:0 0 10px 4px rgba(255,240,120,.6)}
-body.night .cur .tr:nth-child(3n){background:#cfe0ff;box-shadow:0 0 10px 4px rgba(170,200,255,.6)}
+#spark{position:fixed;inset:0;width:100vw;height:100vh;z-index:200;pointer-events:none}
+.game{--mx:50%;--my:50%}
+.game .shine{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;border-radius:inherit;
+  background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.55),rgba(255,255,255,0) 45%)}
+.game:hover .shine{opacity:1}
+body.night .game .shine{background:radial-gradient(circle at var(--mx) var(--my),rgba(170,200,255,.22),rgba(170,200,255,0) 45%)}
+.mag{transition:transform .25s var(--pop)}
 
 /* festival ribbon */
 .fest{position:absolute;top:84px;left:50%;transform:translateX(-50%) rotate(-1.5deg);z-index:5;background:#006a4e;color:#fff;border:3px solid var(--ink);border-radius:16px;
@@ -603,38 +586,118 @@ body.night .cur .tr:nth-child(3n){background:#cfe0ff;box-shadow:0 0 10px 4px rgb
     });
   }
 
-  // ---- the pointer (mouse and pen only; phones keep their own touch) ----
-  if (!still && matchMedia('(pointer: fine)').matches){
-    var cur = document.createElement('div'), N = 14, tr = [], petals = '', sparks = '';
-    for (var ci = 0; ci < 6; ci++) petals += '<i style="transform:rotate(' + ci * 60 + 'deg);animation-delay:' + (-ci * .27) + 's"></i>';
-    for (var cj = 0; cj < 5; cj++) sparks += '<b style="transform:rotate(' + cj * 72 + 'deg);animation-delay:' + (-cj * .24) + 's"></b>';
-    cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true');
-    for (var ck = 0; ck < N; ck++) cur.innerHTML += '<i class="tr"></i>';
-    cur.innerHTML += '<div class="sc"><div class="sz"><div class="ring2">' + sparks + '</div><div class="ring">' + petals + '</div><div class="core"></div></div></div>';
-    document.body.appendChild(cur); document.body.classList.add('hidecur');
-    var sc = cur.querySelector('.sc'), mx = -100, my = -100;
-    cur.querySelectorAll('.tr').forEach(function(el, i){ tr.push({ el:el, x:-100, y:-100, r:Math.random() * 360, s:1 - i / N }); });
+  // ---- sparkles: pointer trail, click fireworks and motes that dodge the pointer (one canvas) ----
+  if (!still){
+    var cv = document.createElement('canvas'); cv.id = 'spark'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+    var cx = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), W2, H2;
+    function size(){ W2 = innerWidth; H2 = innerHeight; cv.width = W2 * dpr; cv.height = H2 * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); addEventListener('resize', size);
+    var fine = matchMedia('(pointer: fine)').matches, P = { x:-999, y:-999, px:-999, py:-999, on:false, hot:false, down:false }, parts = [], motes = [], ang = 0;
+    if (fine) document.body.classList.add('hidecur');
+    var DAY = ['#ff5e7e','#ffb800','#3bc4ff','#7cdb6a','#b57bff','#ff8a3d'], NIGHT = ['#fff59a','#ffffff','#bcd3ff','#ffd56b','#a6f0ff'];
+    function night(){ return document.body.classList.contains('night'); }
+    function pal(){ var c = night() ? NIGHT : DAY; return c[rnd(c.length)]; }
+    function spawn(x, y, n, speed, life){
+      for (var i = 0; i < n && parts.length < 320; i++){
+        var a = Math.random() * 6.283, v = Math.random() * speed;
+        parts.push({ x:x, y:y, vx:Math.cos(a) * v, vy:Math.sin(a) * v - speed * .2, l:0, L:life * (.6 + Math.random() * .6),
+          r:1.5 + Math.random() * 3.2, c:pal(), star:Math.random() < .55, rot:Math.random() * 6, vr:(Math.random() - .5) * .3 });
+      }
+    }
+    // the floating motes: pollen by day, fireflies and stars by night; they flee the pointer and link up near it
+    for (var mi = 0; mi < (innerWidth < 700 ? 22 : 46); mi++)
+      motes.push({ x:Math.random() * innerWidth, y:Math.random() * innerHeight, vx:(Math.random() - .5) * .3, vy:(Math.random() - .5) * .3, r:1.2 + Math.random() * 2.4, t:Math.random() * 6, c:mi });
+    function star(x, y, r, rot){
+      cx.beginPath();
+      for (var k = 0; k < 8; k++){ var rr = k % 2 ? r * .38 : r, aa = rot + k * Math.PI / 4; cx.lineTo(x + Math.cos(aa) * rr, y + Math.sin(aa) * rr); }
+      cx.closePath(); cx.fill();
+    }
     addEventListener('pointermove', function(e){
-      if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
-      mx = e.clientX; my = e.clientY; cur.classList.add('on');
-      cur.classList.toggle('hot', !!(e.target.closest && e.target.closest('a,button,.flower,.orb,[data-toy]')));
+      P.x = e.clientX; P.y = e.clientY; P.on = true;
+      P.hot = !!(e.target.closest && e.target.closest('a,button,.flower,.orb,[data-toy]'));
+      var d = Math.hypot(P.x - P.px, P.y - P.py);
+      if (P.px > -999){ var steps = Math.min(6, Math.ceil(d / 10));
+        for (var i = 1; i <= steps; i++) spawn(P.px + (P.x - P.px) * i / steps, P.py + (P.y - P.py) * i / steps, 2 + (d > 30 ? 1 : 0), .8 + d * .02, 65); }
+      P.px = P.x; P.py = P.y;
     }, { passive:true });
-    document.addEventListener('pointerleave', function(){ cur.classList.remove('on'); });
-    addEventListener('pointerdown', function(e){ if (e.pointerType === 'mouse' || e.pointerType === 'pen') cur.classList.add('down'); });
-    addEventListener('pointerup', function(){ cur.classList.remove('down'); });
-    (function follow(){
-      sc.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
-      var px = mx, py = my, t = performance.now() / 1000;
-      tr.forEach(function(p, i){
-        // each piece trails the one before it, like a little rope
-        p.x += (px - p.x) * .42; p.y += (py - p.y) * .42;
-        var dx = px - p.x, dy = py - p.y, sway = Math.sin(t * 6 + i) * 2;
-        p.r += 4 + i * .6;
-        p.el.style.transform = 'translate(' + (p.x + sway) + 'px,' + (p.y - sway) + 'px) rotate(' + (p.r + Math.atan2(dy, dx) * 57.3) + 'deg) scale(' + (p.s * (Math.min(1, Math.hypot(dx, dy) / 4) * .7 + .3)).toFixed(2) + ')';
-        px = p.x; py = p.y;
+    document.addEventListener('pointerleave', function(){ P.on = false; P.px = P.py = -999; });
+    addEventListener('pointerdown', function(e){ P.down = true; spawn(e.clientX, e.clientY, 34, 5.5, 70);
+      motes.forEach(function(m){ var dx = m.x - e.clientX, dy = m.y - e.clientY, d = Math.hypot(dx, dy) || 1; if (d < 240){ m.vx += dx / d * 5 * (1 - d / 240); m.vy += dy / d * 5 * (1 - d / 240); } }); });
+    addEventListener('pointerup', function(){ P.down = false; });
+    (function frame(t){
+      var nt = night(); cx.clearRect(0, 0, W2, H2); ang += .04;
+      // motes
+      cx.globalCompositeOperation = nt ? 'lighter' : 'source-over';
+      motes.forEach(function(m){
+        m.t += .03;
+        var dx = m.x - P.x, dy = m.y - P.y, d = Math.hypot(dx, dy) || 1;
+        if (P.on && d < 150){ var f = (1 - d / 150) * .6; m.vx += dx / d * f; m.vy += dy / d * f; }
+        m.vx += Math.sin(m.t * .7 + m.c) * .01; m.vy += Math.cos(m.t * .5 + m.c) * .01 - (nt ? 0 : .004);
+        m.vx *= .96; m.vy *= .96; m.x += m.vx + (nt ? 0 : .15); m.y += m.vy;
+        if (m.x < -10) m.x = W2 + 10; if (m.x > W2 + 10) m.x = -10; if (m.y < -10) m.y = H2 + 10; if (m.y > H2 + 10) m.y = -10;
+        var tw = .55 + .45 * Math.sin(m.t * 2.2 + m.c);
+        cx.globalAlpha = nt ? tw : .55 + .3 * tw;
+        cx.fillStyle = nt ? (m.c % 3 ? '#fff3a0' : '#cfe0ff') : DAY[m.c % DAY.length];
+        if (nt){ cx.shadowBlur = 12; cx.shadowColor = cx.fillStyle; }
+        if (m.c % 4 === 0) star(m.x, m.y, m.r * 2.2, m.t * .5); else { cx.beginPath(); cx.arc(m.x, m.y, m.r, 0, 6.283); cx.fill(); }
+        cx.shadowBlur = 0;
+        // threads to the pointer when close (a little constellation)
+        if (P.on && d < 130){ cx.globalAlpha = (1 - d / 130) * .5; cx.strokeStyle = nt ? '#cfe0ff' : '#1b2559'; cx.lineWidth = .8;
+          cx.beginPath(); cx.moveTo(m.x, m.y); cx.lineTo(P.x, P.y); cx.stroke(); }
       });
-      requestAnimationFrame(follow);
+      // trail sparks
+      for (var i = parts.length - 1; i >= 0; i--){
+        var q = parts[i]; q.l++;
+        if (q.l > q.L){ parts.splice(i, 1); continue; }
+        q.vy += .05; q.vx *= .97; q.vy *= .97; q.x += q.vx; q.y += q.vy; q.rot += q.vr;
+        var k = 1 - q.l / q.L, flick = .6 + .4 * Math.sin(q.l * .9 + i);
+        cx.globalAlpha = k * flick; cx.fillStyle = q.c;
+        cx.shadowBlur = nt ? 10 : 6; cx.shadowColor = nt ? q.c : '#ffffff';
+        if (q.star) star(q.x, q.y, q.r * 1.7 * (.4 + k), q.rot); else { cx.beginPath(); cx.arc(q.x, q.y, q.r * k, 0, 6.283); cx.fill(); }
+        cx.shadowBlur = 0;
+      }
+      // the pointer head: a twinkling four-point sparkle with a soft halo, bigger over things you can press
+      if (fine && P.on){
+        var R = (P.hot ? 13 : 9) * (P.down ? .7 : 1) * (1 + .12 * Math.sin(ang * 3));
+        cx.globalAlpha = .35; cx.fillStyle = nt ? '#bcd3ff' : '#ffd23c';
+        cx.beginPath(); cx.arc(P.x, P.y, R * 1.25, 0, 6.283); cx.fill();
+        cx.globalAlpha = 1; cx.fillStyle = nt ? '#ffffff' : '#ffffff'; cx.shadowBlur = 14; cx.shadowColor = nt ? '#cfe0ff' : '#ffb800';
+        cx.beginPath();
+        for (var s4 = 0; s4 < 8; s4++){ var rr = s4 % 2 ? R * .28 : R * 1.15, aa = ang + s4 * Math.PI / 4; cx.lineTo(P.x + Math.cos(aa) * rr, P.y + Math.sin(aa) * rr); }
+        cx.closePath(); cx.fill(); cx.shadowBlur = 0;
+        cx.strokeStyle = nt ? 'rgba(255,255,255,.7)' : 'rgba(27,37,89,.75)'; cx.lineWidth = 1.4; cx.stroke();
+        if (P.hot){ cx.globalAlpha = .7; cx.strokeStyle = nt ? '#fff59a' : '#ff5e7e'; cx.lineWidth = 2;
+          cx.beginPath(); cx.arc(P.x, P.y, R * 1.9, ang, ang + 4.2); cx.stroke(); }
+      }
+      cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over';
+      requestAnimationFrame(frame);
     })();
+
+    if (fine){
+      // magnetic buttons
+      document.querySelectorAll('.btn,.go,.mode,nav a.l').forEach(function(el){
+        el.classList.add('mag');
+        el.addEventListener('pointermove', function(e){ var r = el.getBoundingClientRect();
+          el.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .25).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * .3).toFixed(1) + 'px)'; });
+        el.addEventListener('pointerleave', function(){ el.style.transform = ''; });
+      });
+      // game cards tilt toward the pointer with a moving shine
+      document.querySelectorAll('.game').forEach(function(g){
+        var sh = document.createElement('i'); sh.className = 'shine'; g.appendChild(sh);
+        g.addEventListener('pointermove', function(e){ if (g.classList.contains('rv')) return; var r = g.getBoundingClientRect(), u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
+          g.style.setProperty('--mx', u * 100 + '%'); g.style.setProperty('--my', v * 100 + '%');
+          g.style.transform = 'perspective(900px) rotateX(' + ((.5 - v) * 7).toFixed(2) + 'deg) rotateY(' + ((u - .5) * 9).toFixed(2) + 'deg) translateY(-6px)'; });
+        g.addEventListener('pointerleave', function(){ g.style.transform = ''; });
+      });
+      // the hero leans with the mouse: clouds, logo ring and words move at different depths
+      var layers = [[document.getElementById('fwrap'), 22], [document.querySelector('.copy'), -10]];
+      document.querySelectorAll('.cloud').forEach(function(c, i){ layers.push([c, 30 + i * 15]); });
+      heroEl.addEventListener('pointermove', function(e){
+        var u = e.clientX / innerWidth - .5, v = e.clientY / innerHeight - .5;
+        layers.forEach(function(L){ if (L[0]) L[0].style.translate = (u * L[1]).toFixed(1) + 'px ' + (v * L[1]).toFixed(1) + 'px'; });
+        document.querySelectorAll('.petal').forEach(function(pt, i){ pt.style.translate = (u * (20 + i * 4)).toFixed(1) + 'px 0'; });
+      });
+    }
   }
 
   // ---- reveal things as they scroll in ----
