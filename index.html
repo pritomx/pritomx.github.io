@@ -272,6 +272,33 @@ body.night .roof figure{border-color:#050920;box-shadow:0 10px 0 #050920}
 .mode:hover{transform:rotate(-20deg) scale(1.08)}
 body.night .mode{background:#2b356e}
 
+/* the pointer: a little flower by day, a moon spark with fireflies by night; built from small moving pieces */
+body.hidecur,body.hidecur *{cursor:none!important}
+.cur{position:fixed;left:0;top:0;z-index:200;pointer-events:none;width:0;height:0;opacity:0;transition:opacity .3s}
+.cur.on{opacity:1}
+.cur .sc{position:absolute;left:0;top:0}
+.cur .sz{position:absolute;left:0;top:0;transition:transform .3s var(--pop)}
+.cur.hot .sz{transform:scale(1.6)}
+.cur.down .sz{transform:scale(.7)}
+.cur .core{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 35% 35%,#fff7b0,#ffc93c 60%,#ff9d00);box-shadow:0 0 0 2px rgba(27,37,89,.55),0 0 10px 3px rgba(255,200,60,.55);transition:background .6s,box-shadow .6s}
+.cur .ring{position:absolute;left:0;top:0;animation:spin 4s linear infinite}
+.cur .ring i{position:absolute;left:-3px;top:-15px;width:6px;height:9px;border-radius:50%/60% 60% 40% 40%;transform-origin:3px 15px;
+  background:#ff8fab;box-shadow:0 0 0 1px rgba(27,37,89,.35);animation:petal 1.6s ease-in-out infinite;transition:background .6s,border-radius .6s}
+.cur .ring i:nth-child(even){background:#ffb84d}
+@keyframes petal{50%{height:12px;top:-17px}}
+.cur .ring2{position:absolute;left:0;top:0;animation:spin 7s linear infinite reverse;opacity:0;transition:opacity .6s}
+.cur .ring2 b{position:absolute;left:-1.5px;top:-23px;width:3px;height:3px;border-radius:50%;background:#fff;transform-origin:1.5px 23px;animation:twinkle 1.2s ease-in-out infinite}
+.cur .tr{position:absolute;left:0;top:0;width:8px;height:6px;margin:-3px 0 0 -4px;border-radius:70% 0 70% 0;background:#ff9fb4;will-change:transform;transition:background .6s,border-radius .6s,box-shadow .6s}
+.cur .tr:nth-child(3n){background:#ffd27a}.cur .tr:nth-child(4n){background:#9fe0a8}
+body.night .cur .core{background:radial-gradient(circle at 40% 40%,#ffffff,#dfe8ff 55%,#9fb6ff);box-shadow:0 0 12px 5px rgba(190,210,255,.75)}
+body.night .cur .ring{animation-duration:6s}
+body.night .cur .ring i{width:5px;height:5px;left:-2.5px;top:-14px;transform-origin:2.5px 14px;border-radius:0;background:#fff59a;box-shadow:0 0 6px 2px rgba(255,240,140,.8);
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 1.4s ease-in-out infinite}
+body.night .cur .ring2{opacity:1}
+body.night .cur .tr{border-radius:50%;width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff59a;box-shadow:0 0 10px 4px rgba(255,240,120,.6)}
+body.night .cur .tr:nth-child(3n){background:#cfe0ff;box-shadow:0 0 10px 4px rgba(170,200,255,.6)}
+
 /* festival ribbon */
 .fest{position:absolute;top:84px;left:50%;transform:translateX(-50%) rotate(-1.5deg);z-index:5;background:#006a4e;color:#fff;border:3px solid var(--ink);border-radius:16px;
   padding:6px 16px 6px 12px;box-shadow:0 5px 0 var(--ink);font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:10px}
@@ -574,6 +601,40 @@ body.night .mode{background:#2b356e}
       var g = document.createElement('i'); g.className = 'glow'; g.style.left = xy[0] + '%'; g.style.top = xy[1] + '%'; g.style.animationDelay = (-i * .4) + 's';
       roofFig.appendChild(g);
     });
+  }
+
+  // ---- the pointer (mouse and pen only; phones keep their own touch) ----
+  if (!still && matchMedia('(pointer: fine)').matches){
+    var cur = document.createElement('div'), N = 14, tr = [], petals = '', sparks = '';
+    for (var ci = 0; ci < 6; ci++) petals += '<i style="transform:rotate(' + ci * 60 + 'deg);animation-delay:' + (-ci * .27) + 's"></i>';
+    for (var cj = 0; cj < 5; cj++) sparks += '<b style="transform:rotate(' + cj * 72 + 'deg);animation-delay:' + (-cj * .24) + 's"></b>';
+    cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true');
+    for (var ck = 0; ck < N; ck++) cur.innerHTML += '<i class="tr"></i>';
+    cur.innerHTML += '<div class="sc"><div class="sz"><div class="ring2">' + sparks + '</div><div class="ring">' + petals + '</div><div class="core"></div></div></div>';
+    document.body.appendChild(cur); document.body.classList.add('hidecur');
+    var sc = cur.querySelector('.sc'), mx = -100, my = -100;
+    cur.querySelectorAll('.tr').forEach(function(el, i){ tr.push({ el:el, x:-100, y:-100, r:Math.random() * 360, s:1 - i / N }); });
+    addEventListener('pointermove', function(e){
+      if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      mx = e.clientX; my = e.clientY; cur.classList.add('on');
+      cur.classList.toggle('hot', !!(e.target.closest && e.target.closest('a,button,.flower,.orb,[data-toy]')));
+    }, { passive:true });
+    document.addEventListener('pointerleave', function(){ cur.classList.remove('on'); });
+    addEventListener('pointerdown', function(e){ if (e.pointerType === 'mouse' || e.pointerType === 'pen') cur.classList.add('down'); });
+    addEventListener('pointerup', function(){ cur.classList.remove('down'); });
+    (function follow(){
+      sc.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+      var px = mx, py = my, t = performance.now() / 1000;
+      tr.forEach(function(p, i){
+        // each piece trails the one before it, like a little rope
+        p.x += (px - p.x) * .42; p.y += (py - p.y) * .42;
+        var dx = px - p.x, dy = py - p.y, sway = Math.sin(t * 6 + i) * 2;
+        p.r += 4 + i * .6;
+        p.el.style.transform = 'translate(' + (p.x + sway) + 'px,' + (p.y - sway) + 'px) rotate(' + (p.r + Math.atan2(dy, dx) * 57.3) + 'deg) scale(' + (p.s * (Math.min(1, Math.hypot(dx, dy) / 4) * .7 + .3)).toFixed(2) + ')';
+        px = p.x; py = p.y;
+      });
+      requestAnimationFrame(follow);
+    })();
   }
 
   // ---- reveal things as they scroll in ----
