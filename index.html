@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AkashKushum Studio · daydreams you can play</title>
-<meta name="description" content="AkashKushum Studio: a tiny game studio from Dhaka, Bangladesh, making the games we play at adda: Ludu, Carrom, 29 and Teen Patti.">
+<meta name="description" content="AkashKushum Studio: a tiny game studio from Dhaka, Bangladesh, making the games I grew up playing at adda: Ludu, Carrom, 29 and Teen Patti.">
 <meta property="og:title" content="AkashKushum Studio · daydreams you can play">
 <meta property="og:description" content="Ludu, Carrom, 29 and Teen Patti, made with love (and a lot of cha) in Dhaka.">
 <meta property="og:image" content="https://pritomx.github.io/img/skyflower.webp">
@@ -133,9 +133,9 @@ h2{font:700 clamp(36px,5vw,64px)/1 var(--disp);margin:8px 0 14px;letter-spacing:
 .hand{display:flex;gap:8px;perspective:600px}
 .pc{width:54px;height:76px;position:relative;transform-style:preserve-3d;transition:transform .5s var(--pop)}
 .pc .f,.pc .b{position:absolute;inset:0;border:3px solid var(--ink);border-radius:9px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;font:700 22px/1 var(--disp)}
-.pc .b{background:var(--c);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 6px rgba(0,0,0,.12)}
-.pc .b::after{content:"✦";color:rgba(255,255,255,.9);font-size:20px}
-.pc .f{background:#fff;transform:rotateY(180deg)}
+.pc .b{background:url(img/card_back_29.webp) center/cover}
+#htp .pc .b{background-image:url(img/card_back_tp.webp)}
+.pc .f{background:url(img/card_face.webp) center/cover;transform:rotateY(180deg);font-size:21px;line-height:1.05;text-align:center}
 .pc .f.r{color:var(--red)}
 .pc.up{transform:rotateY(180deg)}
 .fan .pc:nth-child(1){transform:rotate(-12deg) translateY(6px)}.fan .pc:nth-child(4){transform:rotate(12deg) translateY(6px)}
@@ -281,7 +281,7 @@ nav .brand img.spin{animation:spin .9s var(--pop)}
   <div class="copy">
     <div class="word"><span class="bn">আকাশকুসুম</span><small>(n.) a flower in the sky:<br>a daydream too wild to be real</small></div>
     <h1><span class="w">Daydreams</span> <span class="w">you can</span> <span class="w hl">play.</span></h1>
-    <p class="lede">We're a tiny studio in Dhaka making the games we grew up playing at adda: Ludu, Carrom, 29 and Teen Patti. Shiny, friendly and made for one more round.</p>
+    <p class="lede">AkashKushum is my tiny studio in Dhaka. I make the games I grew up playing at adda: Ludu, Carrom, 29 and Teen Patti. Shiny, friendly and made for one more round.</p>
     <div class="ctas">
       <button class="btn" id="roll" type="button"><svg class="die" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="7" fill="#fff" stroke="#1b2559" stroke-width="3"/><circle cx="10" cy="10" r="2.6" fill="#1b2559"/><circle cx="20" cy="20" r="2.6" fill="#1b2559"/><circle cx="15" cy="15" r="2.6" fill="#1b2559"/></svg>Roll for a game</button>
       <a class="btn ghost" href="#games">See the games ↓</a>
@@ -370,11 +370,11 @@ nav .brand img.spin{animation:spin .9s var(--pop)}
     <div class="sun"><img src="img/logo.webp" alt="AkashKushum Studio logo: a smiling sun in the clouds" width="300" height="300"></div>
     <div>
       <div class="kicker">The studio</div>
-      <h2>One person. Many cups of cha.</h2>
-      <p class="sub">AkashKushum is a one-person studio in Dhaka, Bangladesh. Idea, code, art, sound and the late-night bug hunts, all done with one laptop and a very patient kettle. Our games are made for players aged 13 and up.</p>
+      <h2>Just me. Many cups of cha.</h2>
+      <p class="sub">I run AkashKushum from Dhaka, Bangladesh. The ideas, the code, the sound and the late-night bug hunts are all mine, with one laptop and a very patient kettle. My games are made for players aged 13 and up.</p>
       <div class="stats">
         <div class="stat"><b>4</b><span>adda games on the table</span></div>
-        <div class="stat"><b>1</b><span>human doing everything</span></div>
+        <div class="stat"><b>Me</b><span>behind every game</span></div>
         <button class="stat cha" id="cha" type="button"><b id="chaN">∞</b><span>cups of cha (tap to brew)</span></button>
       </div>
       <div class="mama"><button class="btn" id="askmama" type="button">🔮 Ask Mama for advice</button><p class="advice" id="advice" aria-live="polite"></p></div>
@@ -590,7 +590,7 @@ nav .brand img.spin{animation:spin .9s var(--pop)}
   // ---- ask Mama ----
   var ADVICE = [
     'Never trust a cousin who says “just one more game”.', 'Cha first. Ludu later. Always.', 'Cut someone’s token? Look surprised.',
-    'Carrom powder is not a snack. We checked.', 'In 29 the Jack is king. At home, Ammu is.', 'Bluff in Teen Patti, never in front of your Nani.',
+    'Carrom powder is not a snack. I checked.', 'In 29 the Jack is king. At home, Ammu is.', 'Bluff in Teen Patti, never in front of your Nani.',
     'Rolled a six? Don’t look so smug.', 'Load-shedding is just a free pause button.', 'The rickshaw mama always knows a shortcut.',
     'An adda ends when the cha runs out. The cha never runs out.', 'Lose gracefully. Then demand a rematch.', 'Fuchka with extra tok fixes most problems.',
     'Ludu with your family? Forgive, but never forget.', 'Fly your kite high and keep your manja sharp.'
@@ -690,7 +690,7 @@ nav .brand img.spin{animation:spin .9s var(--pop)}
     setTimeout(function(){
       pcs.forEach(function(p, i){
         var f = p.querySelector('.f'), c = cards[i];
-        f.textContent = c.r + c.s[0]; f.className = 'f' + (c.s[1] ? ' r' : '');
+        f.innerHTML = c.r + '<br>' + c.s[0]; f.className = 'f' + (c.s[1] ? ' r' : '');
         setTimeout(function(){ p.classList.add('up'); }, i * 140);
       });
       setTimeout(function(){ delete el.dataset.busy; done(); }, pcs.length * 140 + 300);
