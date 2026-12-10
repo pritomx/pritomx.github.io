@@ -66,8 +66,8 @@ nav a.l:hover{background:var(--sun)}
 .btn .die{width:30px;height:30px}
 .btn.rolling .die{animation:spin .6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.flower-wrap{position:relative;z-index:2;justify-self:center;width:min(470px,84%);aspect-ratio:820/743}
-.flower{position:relative;z-index:2;width:100%;animation:sway 6s ease-in-out infinite;transform-origin:50% 90%;cursor:pointer;filter:drop-shadow(0 18px 18px rgba(27,37,89,.18))}
+.flower-wrap{position:relative;z-index:2;justify-self:center;width:min(470px,84%);aspect-ratio:1}
+.flower{position:relative;z-index:2;width:64%;margin:18% auto 0;animation:sway 6s ease-in-out infinite;transform-origin:50% 90%;cursor:pointer;filter:drop-shadow(0 18px 18px rgba(27,37,89,.18))}
 .flower img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
 @keyframes sway{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-14px)}}
 .flower.boing{animation:boing .7s var(--pop)}
@@ -188,7 +188,7 @@ footer{background:var(--ink);color:#c4cbf2;padding:30px max(20px,6vw) 50px;borde
 
 .fx{position:fixed;z-index:60;pointer-events:none;top:0;left:0}
 
-/* things orbiting the shapla */
+/* the four games orbiting the logo */
 .orb{position:absolute;left:0;top:0;width:var(--s,78px);padding:0;border:0;background:none;cursor:pointer;will-change:transform;filter:drop-shadow(0 6px 5px rgba(27,37,89,.22))}
 .orb img{width:100%;height:auto;display:block;pointer-events:none;transition:transform .6s var(--pop)}
 .orb.spin img{transform:rotate(360deg) scale(1.3)}
@@ -301,7 +301,7 @@ nav .brand img.spin{animation:spin .9s var(--pop)}
   </div>
 
   <div class="flower-wrap" id="fwrap">
-    <div class="flower" id="flower" title="Boop!"><img src="img/skyflower.webp" alt="A pink shapla, the water lily of Bangladesh, floating in the sky with a dice in its golden centre and a ludo token on a lily pad" width="820" height="743"></div>
+    <div class="flower" id="flower" title="Boop!"><img src="img/akashkushum.webp" alt="AkashKushum Studio logo: a smiling sun peeking over the clouds" width="560" height="560"></div>
     <div class="bubble" id="bubble" aria-live="polite"></div>
   </div>
 
@@ -460,7 +460,7 @@ nav .brand img.spin{animation:spin .9s var(--pop)}
     ['sixes',  'Three sixes in a row', 'Ludu has a famous rule about too many sixes'],
     ['queen',  'Pocketed the queen', 'Carrom’s most precious coin'],
     ['seq',    'A Teen Patti sequence (or better!)', 'Teen Patti: three in a row'],
-    ['tour',   'Said hi to all 8 things around the shapla', 'Everything flying around the flower has something to say'],
+    ['tour',   'Said hi to all 4 games around the logo', 'Everything flying around the logo has something to say'],
     ['logo',   'Spun the studio logo', 'The little logo in the menu is ticklish'],
     ['kettle', 'Brewed 10 cups of cha', 'The studio kettle works hard']
   ];
@@ -494,22 +494,18 @@ nav .brand img.spin{animation:spin .9s var(--pop)}
     for (var i = 0; i < n; i++) (function(i){ setTimeout(function(){ burst(Math.random()*innerWidth, Math.random()*innerHeight*.6, 10, colors); }, i * 40); })(i);
   }
 
-  // ---- things orbiting the shapla; each one says something when tapped ----
+  // ---- the four games orbiting the logo; each one says something when tapped ----
   var THINGS = [
-    ['rickshaw', 'মামা, যাবেন?', 'Mama, will you go? 🛺', 'Rickshaw'],
-    ['cha', 'এক কাপ চা হবে?', 'One cup of cha? ☕', 'Cup of cha'],
-    ['kite', 'ভোকাট্টা!', 'Bhokatta! Kite cut ✂️', 'Kite'],
-    ['ilish', 'মাছে ভাতে বাঙালি', 'Fish and rice make a Bangali 🐟', 'Hilsa fish'],
-    ['fuchka', 'টক বেশি দিয়েন!', 'Extra tok, please! 🌶️', 'Fuchka'],
-    ['nouka', 'নৌকা বাইচ!', 'Boat race! 🚣', 'River boat'],
-    ['aam', 'রাজশাহীর আম!', 'Rajshahi mango, the best 🥭', 'Mango'],
-    ['bagh', 'হালুম!', 'Halum! (that’s a roar) 🐯', 'Tiger cub']
+    ['g_ludu', 'ছক্কা!', 'Six! Roll again 🎲', 'Mama Ludu'],
+    ['g_carrom', 'রানি পকেটে!', 'Queen pocketed, now cover it! 🎯', 'Mama Carrom'],
+    ['g_29', 'টুয়েন্টি নাইন', 'Jack is 3 points, nine is 2 ♠️', 'Mama 29'],
+    ['g_tp', 'তিন পাত্তি', 'A trail beats everything 🃏', 'Mama Teen Patti']
   ];
   var fwrap = document.getElementById('fwrap'), bubble = document.getElementById('bubble'), orbs = [], spin = 0, boost = 0, slow = false, seen = {}, bubT, bubOrb = null;
   THINGS.forEach(function(t, i){
     var b = document.createElement('button');
     b.className = 'orb'; b.type = 'button'; b.setAttribute('aria-label', t[3] + ': ' + t[2]);
-    b.innerHTML = '<img src="img/o_' + t[0] + '.webp" alt="">';
+    b.innerHTML = '<img src="img/' + t[0] + '.webp" alt="">';
     fwrap.appendChild(b);
     var o = { el:b, i:i, x:0, y:0 };
     orbs.push(o);
@@ -528,15 +524,15 @@ nav .brand img.spin{animation:spin .9s var(--pop)}
   fwrap.addEventListener('pointerleave', function(){ slow = false; });
   function orbit(){
     var W = fwrap.clientWidth, H = fwrap.clientHeight, r = fwrap.getBoundingClientRect();
-    var size = Math.max(46, Math.min(84, W * .17));
+    var size = Math.max(70, Math.min(150, W * .32));
     // keep the ring on screen: no wider than the room left on either side of the flower
     var room = Math.min(r.left + W / 2, innerWidth - r.left - W / 2) - size / 2 - 6;
-    var Rx = Math.min(W * .66, room), Ry = H * .34;
+    var Rx = Math.min(W * .66, room), Ry = H * .36;
     spin += (slow ? .0012 : .0042) + boost; boost *= .96;
     orbs.forEach(function(o){
       var a = spin + o.i * Math.PI * 2 / orbs.length, depth = Math.sin(a);
       var s = .72 + .28 * (depth + 1) / 2;
-      o.x = W / 2 + Math.cos(a) * Rx; o.y = H * .46 + depth * Ry + Math.sin(spin * 3 + o.i) * 6;
+      o.x = W / 2 + Math.cos(a) * Rx; o.y = H * .52 + depth * Ry + Math.sin(spin * 3 + o.i) * 6;
       o.el.style.setProperty('--s', size + 'px');
       o.el.style.zIndex = depth > 0 ? 3 : 1;
       o.el.style.transform = 'translate(' + (o.x - size / 2) + 'px,' + (o.y - size / 2) + 'px) scale(' + s.toFixed(3) + ') rotate(' + (Math.cos(a) * 10).toFixed(1) + 'deg)';
