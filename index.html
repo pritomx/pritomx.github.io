@@ -75,18 +75,6 @@ nav a.l:hover{background:var(--sun)}
 .hint{position:absolute;left:50%;bottom:46px;transform:translateX(-50%);font-weight:800;font-size:14px;color:var(--ink2);background:rgba(255,255,255,.75);
   padding:6px 14px;border-radius:999px;white-space:nowrap;margin:0}
 
-/* fling-able pieces */
-.piece{position:absolute;left:0;top:0;z-index:1;touch-action:none;cursor:grab;user-select:none;will-change:transform}
-.piece:active{cursor:grabbing}
-.tok{width:54px;height:54px;border-radius:50%;border:3px solid var(--ink);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 4px 0 var(--ink);display:grid;place-items:center}
-.tok::after{content:"★";color:#fff;font-size:28px;line-height:1}
-.dice{width:58px;height:58px;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:inset 0 -6px 0 #e3e7f5,0 4px 0 var(--ink);
-  display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:7px;gap:1px}
-.dice i{background:var(--ink);border-radius:50%;width:9px;height:9px;place-self:center}
-.cardp{width:52px;height:72px;background:#fff;border:3px solid var(--ink);border-radius:10px;box-shadow:0 4px 0 var(--ink);
-  font:700 22px/1 var(--disp);color:var(--red);padding:6px}
-.coin{width:46px;height:46px;border-radius:50%;background:#f1d6a6;border:3px solid var(--ink);box-shadow:inset 0 0 0 6px #e0b874,inset 0 0 0 9px #f1d6a6,inset 0 0 0 11px #c48a3a,0 4px 0 var(--ink)}
-
 /* marquee */
 .band{background:var(--ink);color:#fff;transform:rotate(-2deg);margin:-30px -20px 0;position:relative;z-index:6;overflow:hidden;border-block:4px solid var(--sun)}
 .band div{display:flex;width:max-content;animation:scroll 26s linear infinite;font:700 26px var(--disp);padding:14px 0}
@@ -116,7 +104,7 @@ h2{font:700 clamp(36px,5vw,64px)/1 var(--disp);margin:8px 0 14px;letter-spacing:
 .chip::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:7px;animation:pulse 1.2s infinite}
 @keyframes pulse{50%{opacity:.2}}
 .game p.d{grid-column:1/-1;margin:12px 0 4px;color:var(--ink2);font-weight:700}
-.toy{grid-column:1/-1;background:var(--cream);border:3px dashed rgba(27,37,89,.25);border-radius:20px;padding:16px;display:flex;align-items:center;gap:14px 16px;min-height:120px;flex-wrap:wrap}
+.toy{grid-column:1/-1;background:color-mix(in srgb,var(--c) 8%,#fff);border:0;border-radius:20px;padding:16px;display:flex;align-items:center;gap:14px 16px;min-height:120px;flex-wrap:wrap}
 .toy .go{font:700 17px var(--disp);background:var(--c);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:9px 20px;box-shadow:0 4px 0 var(--ink);cursor:pointer}
 .toy .go:active{transform:translateY(4px);box-shadow:none}
 .toy .say{font-weight:800;font-size:15px;color:var(--ink2);min-height:1.4em;flex:1 1 140px}
@@ -125,7 +113,7 @@ h2{font:700 clamp(36px,5vw,64px)/1 var(--disp);margin:8px 0 14px;letter-spacing:
 
 /* ludu toy */
 .track{display:flex;gap:6px;position:relative}
-.track b{width:34px;height:34px;border-radius:9px;background:#fff;border:2px solid rgba(27,37,89,.25)}
+.track b{width:34px;height:34px;border-radius:9px;background:#fff;border:2px solid rgba(27,37,89,.12)}
 .track b:first-child{background:var(--red);border-color:var(--ink)}
 .track b.star{background:#e4e6ef;display:grid;place-items:center;color:var(--yellow);font-size:20px}
 .track .tk{position:absolute;top:2px;left:2px;width:30px;height:30px;border-radius:50%;background:var(--red);border:3px solid #fff;outline:2px solid var(--ink);
@@ -146,7 +134,8 @@ h2{font:700 clamp(36px,5vw,64px)/1 var(--disp);margin:8px 0 14px;letter-spacing:
 .hand{display:flex;gap:8px;perspective:600px}
 .pc{width:54px;height:76px;position:relative;transform-style:preserve-3d;transition:transform .5s var(--pop)}
 .pc .f,.pc .b{position:absolute;inset:0;border:3px solid var(--ink);border-radius:9px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;font:700 22px/1 var(--disp)}
-.pc .b{background:repeating-linear-gradient(45deg,var(--c) 0 6px,#fff 6px 9px)}
+.pc .b{background:var(--c);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 6px rgba(0,0,0,.12)}
+.pc .b::after{content:"✦";color:rgba(255,255,255,.9);font-size:20px}
 .pc .f{background:#fff;transform:rotateY(180deg)}
 .pc .f.r{color:var(--red)}
 .pc.up{transform:rotateY(180deg)}
@@ -305,14 +294,7 @@ nav .brand img.spin{animation:spin .9s var(--pop)}
     <div class="bubble" id="bubble" aria-live="polite"></div>
   </div>
 
-  <div class="piece tok" style="background:var(--red)" aria-hidden="true"></div>
-  <div class="piece tok" style="background:var(--green)" aria-hidden="true"></div>
-  <div class="piece tok" style="background:var(--yellow)" aria-hidden="true"></div>
-  <div class="piece tok" style="background:var(--blue)" aria-hidden="true"></div>
-  <div class="piece dice" aria-hidden="true"><i></i><i style="visibility:hidden"></i><i></i><i style="visibility:hidden"></i><i></i><i style="visibility:hidden"></i><i></i><i style="visibility:hidden"></i><i></i></div>
-  <div class="piece cardp" aria-hidden="true">A♥</div>
-  <div class="piece coin" aria-hidden="true"></div>
-  <p class="hint">psst: grab a piece and fling it ✦ this page hides 9 secrets</p>
+  <p class="hint">✦ this page hides 9 secrets ✦</p>
 </header>
 
 <div class="band" aria-hidden="true"><div id="band"></div></div>
@@ -632,38 +614,7 @@ nav .brand img.spin{animation:spin .9s var(--pop)}
   });
   flower.addEventListener('animationend', function(e){ if (e.animationName === 'boing') flower.classList.remove('boing'); });
 
-  // fling-able pieces: they drift, bounce off the hero's edges, and can be thrown
-  var hero = document.querySelector('.hero'), pieces = [];
-  document.querySelectorAll('.piece').forEach(function(el){
-    var W = hero.clientWidth, H = hero.clientHeight;
-    var o = { el:el, x: 20 + Math.random()*(W-100), y: 90 + Math.random()*(H-200), vx:(Math.random()-.5)*1.2, vy:(Math.random()-.5)*1.2, r:rnd(360), vr:(Math.random()-.5)*1.5, drag:false };
-    pieces.push(o);
-    var lx, ly, lt;
-    el.addEventListener('pointerdown', function(e){ o.drag = true; el.setPointerCapture(e.pointerId); lx = e.clientX; ly = e.clientY; lt = performance.now(); o.vx = o.vy = 0; });
-    el.addEventListener('pointermove', function(e){
-      if (!o.drag) return;
-      var t = performance.now(), dt = Math.max(16, t - lt);
-      o.x += e.clientX - lx; o.y += e.clientY - ly;
-      o.vx = (e.clientX - lx) / dt * 16; o.vy = (e.clientY - ly) / dt * 16;
-      lx = e.clientX; ly = e.clientY; lt = t;
-      if (still) place(o);
-    });
-    function up(){ if (!o.drag) return; o.drag = false; o.vr = o.vx * 1.5; var sp = Math.hypot(o.vx, o.vy); if (sp > 25){ o.vx *= 25/sp; o.vy *= 25/sp; } }
-    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
-  });
-  function place(o){ o.el.style.transform = 'translate(' + o.x + 'px,' + o.y + 'px) rotate(' + o.r + 'deg)'; }
   function tick(){
-    var W = hero.clientWidth, H = hero.clientHeight;
-    pieces.forEach(function(o){
-      var w = o.el.offsetWidth, h = o.el.offsetHeight;
-      if (!o.drag){
-        o.x += o.vx; o.y += o.vy; o.r += o.vr;
-        if (Math.hypot(o.vx, o.vy) > .6){ o.vx *= .985; o.vy *= .985; o.vr *= .985; }   // a throw slows down to a lazy drift
-        if (o.x < 0){ o.x = 0; o.vx = Math.abs(o.vx); } if (o.x > W - w){ o.x = W - w; o.vx = -Math.abs(o.vx); }
-        if (o.y < 70){ o.y = 70; o.vy = Math.abs(o.vy); } if (o.y > H - h){ o.y = H - h; o.vy = -Math.abs(o.vy); }
-      }
-      place(o);
-    });
     orbit(); fireflies();
     if (!still) requestAnimationFrame(tick);
   }
