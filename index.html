@@ -264,6 +264,7 @@ body.night .game::after{background-image:url(img/u_corner_n.webp)}
 body.night .chip::before{background-image:url(img/u_badge_n.webp)}
 .stat b{display:flex;align-items:center;gap:10px}
 .stat .ico{width:44px;height:44px}
+.stat b span{font:inherit;color:inherit}
 .bunt{position:absolute;left:0;right:0;top:-6px;height:clamp(50px,9vw,120px);pointer-events:none;z-index:3}
 .bunt img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transform-origin:50% 0;animation:flutter 5s ease-in-out infinite;transition:opacity .8s}
 .bunt img.n,body.night .bunt img.d{opacity:0}
@@ -278,6 +279,30 @@ footer{position:relative;padding-top:clamp(90px,10vw,140px)}
 @keyframes lrise{0%{transform:translateY(0);opacity:0}8%{opacity:1}85%{opacity:1}100%{transform:translateY(-118vh);opacity:0}}
 @keyframes lsway{0%{transform:translateX(-22px) rotate(-6deg)}100%{transform:translateX(22px) rotate(6deg)}}
 body:not(.night) .lant span,body:not(.night) .lant img{animation-play-state:paused}
+
+/* language switch */
+.lang{height:42px;min-width:46px;border-radius:999px;border:2px solid var(--ink);background:#fff;cursor:pointer;font:700 15px var(--disp);color:var(--ink);padding:0 10px;transition:transform .3s var(--pop),background .6s}
+.lang:hover{transform:scale(1.08)}
+body.night .lang{background:#2b356e;color:#fff}
+html[lang=bn] .hero h1{line-height:1.12}
+html[lang=bn] .kicker{letter-spacing:0}
+/* decorations scale with the screen so they stay small on phones */
+.hero .cloud{width:clamp(70px,11vw,200px)!important}
+.hero .cloud.s{width:clamp(48px,7vw,130px)!important}
+.sunbtn,body.night .sunbtn{width:clamp(46px,5.4vw,84px);height:clamp(46px,5.4vw,84px)}
+.kite{width:clamp(32px,4.2vw,68px)}
+.bird{width:clamp(28px,3.4vw,56px)}
+.lant{width:calc(var(--s,1) * clamp(22px,3vw,46px))!important}
+.tw{width:clamp(16px,2.1vw,30px)}.tw.t2{width:clamp(12px,1.5vw,22px)}
+.studio .stk{width:clamp(32px,3.8vw,58px)}
+.game::after{width:clamp(46px,6.4vw,86px);height:clamp(46px,6.4vw,86px)}
+@media (max-width:600px){.stk,.cloud{opacity:.75}body.night .stk.n{opacity:.85}.lant:nth-of-type(n+4){display:none}}
+/* bunting: copies of the garland at their real shape, swinging gently */
+.bunt{height:clamp(44px,6vw,92px);top:0;background:url(img/u_bunting_d.webp) left top/auto 100% repeat-x;background-repeat:round no-repeat;transform-origin:50% 0;animation:swing 6s ease-in-out infinite;transition:filter .6s}
+body.night .bunt{background-image:url(img/u_bunting_n.webp);filter:drop-shadow(0 0 8px rgba(255,220,120,.35))}
+.bunt img{display:none}
+.bunt::after{content:"";position:absolute;inset:0;background:inherit;background-position:50% 0;opacity:.45;transform:translateY(38%) scale(.8);transform-origin:50% 0;animation:swing 7s ease-in-out -2s infinite reverse;filter:saturate(.8)}
+@keyframes swing{0%,100%{transform:rotate(-.5deg) translateY(0)}50%{transform:rotate(.5deg) translateY(3px)}}
 
 /* pointer: the sticker sits on the mouse, a short trail drags behind */
 body.hidecur,body.hidecur *{cursor:none!important}
@@ -338,8 +363,7 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
   nav a.l.hide{display:none}
 }
 @media (max-width:900px){
-  .sunbtn,body.night .sunbtn{width:54px;height:54px}
-  .kite{left:4%;top:13%;width:46px}
+  .kite{left:4%;top:13%}
 }
 @media (max-width:520px){
   body{font-size:17px}
@@ -362,9 +386,10 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
 
 <nav aria-label="Main">
   <a class="brand" href="#top"><img src="img/logo.webp" alt=""><span>AkashKushum</span></a>
-  <a class="l" href="#games">Games</a>
-  <a class="l hide" href="#studio">Studio</a>
-  <a class="l" href="#hello">Say hi</a>
+  <a class="l" href="#games" data-bn="গেমস">Games</a>
+  <a class="l hide" href="#studio" data-bn="স্টুডিও">Studio</a>
+  <a class="l" href="#hello" data-bn="হাই বলুন">Say hi</a>
+  <button class="lang" id="lang" type="button" aria-label="বাংলা / English">বাং</button>
   <button class="mode" id="mode" type="button" aria-label="Switch to night"><img src="img/ui_moon.webp" alt=""></button>
 </nav>
 
@@ -377,21 +402,21 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
 
   <div class="stk d kite" aria-hidden="true"><img src="img/ui_kite.webp" alt=""></div>
   <div class="stk d bird" aria-hidden="true"><img src="img/ui_bird.webp" alt=""></div>
-  <div class="stk n lant" style="left:38%;width:46px;--d:17s;--w:0s" aria-hidden="true"><span><img src="img/ui_lantern.webp" alt=""></span></div>
-  <div class="stk n lant" style="left:52%;width:34px;--d:21s;--w:-6s" aria-hidden="true"><span><img src="img/ui_lantern.webp" alt=""></span></div>
-  <div class="stk n lant" style="left:64%;width:40px;--d:15s;--w:-11s" aria-hidden="true"><span><img src="img/ui_lantern.webp" alt=""></span></div>
-  <div class="stk n lant" style="left:24%;width:30px;--d:23s;--w:-15s" aria-hidden="true"><span><img src="img/ui_lantern.webp" alt=""></span></div>
-  <div class="stk n lant" style="left:80%;width:38px;--d:19s;--w:-3s" aria-hidden="true"><span><img src="img/ui_lantern.webp" alt=""></span></div>
+  <div class="stk n lant" style="left:38%;--s:1.00;--d:17s;--w:0s" aria-hidden="true"><span><img src="img/ui_lantern.webp" alt=""></span></div>
+  <div class="stk n lant" style="left:52%;--s:0.74;--d:21s;--w:-6s" aria-hidden="true"><span><img src="img/ui_lantern.webp" alt=""></span></div>
+  <div class="stk n lant" style="left:64%;--s:0.87;--d:15s;--w:-11s" aria-hidden="true"><span><img src="img/ui_lantern.webp" alt=""></span></div>
+  <div class="stk n lant" style="left:24%;--s:0.65;--d:23s;--w:-15s" aria-hidden="true"><span><img src="img/ui_lantern.webp" alt=""></span></div>
+  <div class="stk n lant" style="left:80%;--s:0.83;--d:19s;--w:-3s" aria-hidden="true"><span><img src="img/ui_lantern.webp" alt=""></span></div>
   <div class="stk n tw t1" aria-hidden="true"><img src="img/ui_star.webp" alt=""></div>
   <div class="stk n tw t2" aria-hidden="true"><img src="img/ui_star.webp" alt=""></div>
 
   <div class="copy">
-    <div class="word"><span class="bn">আকাশকুসুম</span><small>(n.) a flower in the sky:<br>a daydream too wild to be real</small></div>
-    <h1><span class="w">Daydreams</span> <span class="w">you can</span> <span class="w hl">play.</span></h1>
-    <p class="lede">AkashKushum is a tiny studio in Dhaka making the games of every adda: Ludu, Carrom, 29 and Teen Patti. Shiny, friendly and made for one more round.</p>
+    <div class="word"><span class="bn">আকাশকুসুম</span><small data-bn="(বি.) আকাশের ফুল:<br>এমন স্বপ্ন, যা সত্যি হওয়ার নয়">(n.) a flower in the sky:<br>a daydream too wild to be real</small></div>
+    <h1 data-bn="<span class=&quot;w&quot;>স্বপ্ন,</span> <span class=&quot;w&quot;>যা খেলা</span> <span class=&quot;w hl&quot;>যায়।</span>"><span class="w">Daydreams</span> <span class="w">you can</span> <span class="w hl">play.</span></h1>
+    <p class="lede" data-bn="আকাশকুসুম ঢাকার ছোট্ট একটি স্টুডিও। আমরা বানাই প্রতিটি আড্ডার খেলা: লুডু, ক্যারম, টুয়েন্টি নাইন আর তিন পাত্তি। ঝকঝকে, আপন, আর &quot;আরেক দান&quot; খেলার জন্যই তৈরি।">AkashKushum is a tiny studio in Dhaka making the games of every adda: Ludu, Carrom, 29 and Teen Patti. Shiny, friendly and made for one more round.</p>
     <div class="ctas">
-      <button class="btn" id="roll" type="button"><img class="ico die d" src="img/u_dice_d.webp" alt=""><img class="ico die n" src="img/u_dice_n.webp" alt="">Roll for a game</button>
-      <a class="btn ghost" href="#games">See the games ↓</a>
+      <button class="btn" id="roll" type="button"><img class="ico die d" src="img/u_dice_d.webp" alt=""><img class="ico die n" src="img/u_dice_n.webp" alt=""><span data-bn="খেলা বেছে দিন">Roll for a game</span></button>
+      <a class="btn ghost" href="#games" data-bn="খেলাগুলো দেখুন ↓">See the games ↓</a>
     </div>
   </div>
 
@@ -400,76 +425,76 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
     <div class="bubble" id="bubble" aria-live="polite"></div>
   </div>
 
-  <p class="hint">✦ this page hides 9 secrets ✦</p>
+  <p class="hint" data-bn="✦ এই পাতায় ৯টি গোপন মজা লুকানো ✦">✦ this page hides 9 secrets ✦</p>
 </header>
 
 <div class="band" aria-hidden="true"><div id="band"></div></div>
 
 <section id="games">
   <div class="bunt" aria-hidden="true"><img class="d" src="img/u_bunting_d.webp" alt=""><img class="n" src="img/u_bunting_n.webp" alt=""></div>
-  <div class="kicker">The game-night table</div>
-  <h2>Pull up a chair.</h2>
-  <p class="sub">Four classics from every Bangladeshi rooftop, tea stall and family wedding, rebuilt for your phone. Each card has a little toy. Go on, poke it.</p>
+  <div class="kicker" data-bn="খেলার আসর">The game-night table</div>
+  <h2 data-bn="একটা চেয়ার টেনে বসুন।">Pull up a chair.</h2>
+  <p class="sub" data-bn="বাংলাদেশের ছাদ, চায়ের দোকান আর বিয়েবাড়ির চারটি চিরচেনা খেলা, এখন আপনার ফোনে। প্রতিটি কার্ডে একটা ছোট্ট খেলনা আছে। ছুঁয়ে দেখুন!">Four classics from every Bangladeshi rooftop, tea stall and family wedding, rebuilt for your phone. Each card has a little toy. Go on, poke it.</p>
 
   <div class="table">
     <article class="game" id="g-ludu" style="--c:var(--red)">
       <img class="icon" src="img/ludu.webp" alt="Mama Ludu icon" width="110" height="110">
       <h3>Mama Ludu <span class="bn">মামা লুডু</span></h3>
-      <span class="chip">Almost here · in review on Google Play</span>
-      <p class="d">Classic Ludu the Bangla way. Play online, open a private room for your cousins, cut tokens and win coins.</p>
+      <span class="chip" data-bn="প্রায় চলে এসেছে · Google Play-তে রিভিউ চলছে">Almost here · in review on Google Play</span>
+      <p class="d" data-bn="বাংলা ধাঁচের চিরচেনা লুডু। অনলাইনে খেলুন, কাজিনদের জন্য প্রাইভেট রুম খুলুন, গুটি কাটুন আর কয়েন জিতুন।">Classic Ludu the Bangla way. Play online, open a private room for your cousins, cut tokens and win coins.</p>
       <div class="toy">
-        <button class="go" type="button" data-toy="ludu">Roll!</button>
+        <button class="go" type="button" data-toy="ludu" data-bn="চালুন!">Roll!</button>
         <div class="mini" id="ludu-die">⚀</div>
         <div class="track" id="ludu-track"><b></b><b></b><b class="star">★</b><b></b><b></b><b></b><b></b><b></b><span class="tk">★</span></div>
-        <span class="say" id="ludu-say">Six gets you another roll.</span>
+        <span class="say" id="ludu-say" data-bn="ছক্কা পড়লে আরেকবার চাল।">Six gets you another roll.</span>
       </div>
-      <div class="small"><a href="mamaludu/privacy_policy.html">Privacy &amp; terms</a> · <a href="chokka-delete/">Delete my account</a></div>
+      <div class="small"><a href="mamaludu/privacy_policy.html" data-bn="গোপনীয়তা ও শর্তাবলি">Privacy &amp; terms</a> · <a href="chokka-delete/" data-bn="আমার অ্যাকাউন্ট মুছুন">Delete my account</a></div>
     </article>
 
     <article class="game" id="g-carrom" style="--c:#15a37c">
       <img class="icon" src="img/carrom.webp" alt="Mama Carrom icon" width="110" height="110">
       <h3>Mama Carrom <span class="bn">মামা ক্যারম</span></h3>
-      <span class="chip">Coming soon</span>
-      <p class="d">The wooden board, the powder, the satisfying clack. Flick, pocket the queen, then cover her.</p>
+      <span class="chip" data-bn="শিগগিরই আসছে">Coming soon</span>
+      <p class="d" data-bn="কাঠের বোর্ড, পাউডার আর সেই খট্ শব্দ। স্ট্রাইকার মারুন, রানি পকেটে ফেলুন, তারপর কভার করুন।">The wooden board, the powder, the satisfying clack. Flick, pocket the queen, then cover her.</p>
       <div class="toy">
-        <button class="go" type="button" data-toy="carrom">Flick!</button>
+        <button class="go" type="button" data-toy="carrom" data-bn="মারুন!">Flick!</button>
         <div class="board" id="carrom-board"><span class="cn"></span><span class="cn q"></span><span class="st"></span></div>
         <span class="say" id="carrom-say">Pocketed: 0</span>
       </div>
-      <div class="small"><a href="mamacarrom/privacy_policy.html">Privacy &amp; terms</a> · <a href="mamacarrom/delete.html">Delete my account</a></div>
+      <div class="small"><a href="mamacarrom/privacy_policy.html" data-bn="গোপনীয়তা ও শর্তাবলি">Privacy &amp; terms</a> · <a href="mamacarrom/delete.html" data-bn="আমার অ্যাকাউন্ট মুছুন">Delete my account</a></div>
     </article>
 
     <article class="game" id="g-29" style="--c:#1e8f3a">
       <img class="icon" src="img/29.webp" alt="Mama 29 icon" width="110" height="110">
       <h3>Mama 29 <span class="bn">টুয়েন্টি নাইন</span></h3>
-      <span class="chip">Coming soon</span>
-      <p class="d">The card game of every hostel night. Bid high, call trumps, and remember: the Jack beats the Ace.</p>
+      <span class="chip" data-bn="শিগগিরই আসছে">Coming soon</span>
+      <p class="d" data-bn="হোস্টেলের প্রতিটি রাতের তাসের খেলা। বড় ডাক দিন, রং ঠিক করুন, আর মনে রাখুন: গোলাম টেক্কাকেও হারায়।">The card game of every hostel night. Bid high, call trumps, and remember: the Jack beats the Ace.</p>
       <div class="toy">
-        <button class="go" type="button" data-toy="29">Deal</button>
+        <button class="go" type="button" data-toy="29" data-bn="বাঁটুন">Deal</button>
         <div class="hand fan" id="h29" style="--c:#1e8f3a"></div>
-        <span class="say" id="say29">J = 3, 9 = 2, A and 10 = 1 point.</span>
+        <span class="say" id="say29" data-bn="গোলাম = ৩, নয় = ২, টেক্কা আর দশ = ১ পয়েন্ট।">J = 3, 9 = 2, A and 10 = 1 point.</span>
       </div>
-      <div class="small"><a href="mama29/privacy_policy.html">Privacy &amp; terms</a> · <a href="mama29/delete.html">Delete my account</a></div>
+      <div class="small"><a href="mama29/privacy_policy.html" data-bn="গোপনীয়তা ও শর্তাবলি">Privacy &amp; terms</a> · <a href="mama29/delete.html" data-bn="আমার অ্যাকাউন্ট মুছুন">Delete my account</a></div>
     </article>
 
     <article class="game" id="g-tp" style="--c:#7a3cc8">
       <img class="icon" src="img/teenpatti.webp" alt="Mama Teen Patti icon" width="110" height="110">
       <h3>Mama Teen Patti <span class="bn">তিন পাত্তি</span></h3>
-      <span class="chip">Coming soon</span>
-      <p class="d">Three cards, big nerves. Play blind, see your hand, and bluff your friends at the private table. For fun coins only.</p>
+      <span class="chip" data-bn="শিগগিরই আসছে">Coming soon</span>
+      <p class="d" data-bn="তিনটি তাস, বুকে ধুকপুক। ব্লাইন্ড খেলুন, হাত দেখুন, প্রাইভেট টেবিলে বন্ধুদের ধোঁকা দিন। শুধুই মজার কয়েনে।">Three cards, big nerves. Play blind, see your hand, and bluff your friends at the private table. For fun coins only.</p>
       <div class="toy">
-        <button class="go" type="button" data-toy="tp">Deal</button>
+        <button class="go" type="button" data-toy="tp" data-bn="বাঁটুন">Deal</button>
         <div class="hand" id="htp" style="--c:#7a3cc8"></div>
-        <span class="say" id="saytp">Three of a kind is a trail!</span>
+        <span class="say" id="saytp" data-bn="একই রকম তিনটা মানে ট্রেইল!">Three of a kind is a trail!</span>
       </div>
-      <div class="small"><a href="mamateenpatti/privacy_policy.html">Privacy &amp; terms</a> · <a href="mamateenpatti/delete.html">Delete my account</a></div>
+      <div class="small"><a href="mamateenpatti/privacy_policy.html" data-bn="গোপনীয়তা ও শর্তাবলি">Privacy &amp; terms</a> · <a href="mamateenpatti/delete.html" data-bn="আমার অ্যাকাউন্ট মুছুন">Delete my account</a></div>
     </article>
   </div>
 
   <div class="also">
     <img src="img/chakma.webp" alt="Learn Chakma With Me icon" width="74" height="74">
-    <div><h4>Learn Chakma With Me</h4><p>Also grown here: learn the Chakma script and words, one friendly lesson at a time.</p></div>
-    <a class="btn" href="https://play.google.com/store/apps/details?id=com.AutomataStudios.LearnChakmaWithMe">Get it on Play</a>
+    <div><h4>Learn Chakma With Me</h4><p data-bn="এখানেই তৈরি: চাকমা লিপি আর শব্দ শিখুন, একটি করে সহজ পাঠে।">Also grown here: learn the Chakma script and words, one friendly lesson at a time.</p></div>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.AutomataStudios.LearnChakmaWithMe" data-bn="Play থেকে নিন">Get it on Play</a>
   </div>
 </section>
 
@@ -479,15 +504,15 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
   <div class="studio-grid">
     <div class="sun"><img src="img/logo.webp" alt="AkashKushum Studio logo: a smiling sun in the clouds" width="300" height="300"></div>
     <div>
-      <div class="kicker">The studio</div>
-      <h2>Made with many cups of cha.</h2>
-      <p class="sub">AkashKushum Studio makes games in Dhaka, Bangladesh, fuelled by late-night bug hunts and a very patient kettle. The games are made for players aged 13 and up.</p>
+      <div class="kicker" data-bn="স্টুডিও">The studio</div>
+      <h2 data-bn="অনেক কাপ চায়ে তৈরি।">Made with many cups of cha.</h2>
+      <p class="sub" data-bn="আকাশকুসুম স্টুডিও ঢাকায় গেম বানায়, রাত জেগে বাগ খোঁজা আর এক ধৈর্যশীল কেটলির জোরে। গেমগুলো ১৩ বছর ও তার বেশি বয়সীদের জন্য।">AkashKushum Studio makes games in Dhaka, Bangladesh, fuelled by late-night bug hunts and a very patient kettle. The games are made for players aged 13 and up.</p>
       <div class="stats">
-        <div class="stat"><b><img class="ico d" src="img/u_badge_d.webp" alt=""><img class="ico n" src="img/u_badge_n.webp" alt="">4</b><span>adda games on the table</span></div>
+        <div class="stat"><b><img class="ico d" src="img/u_badge_d.webp" alt=""><img class="ico n" src="img/u_badge_n.webp" alt="">4</b><span data-bn="আড্ডার খেলা টেবিলে">adda games on the table</span></div>
         
-        <button class="stat cha" id="cha" type="button"><b><img class="ico d" src="img/u_cha_d.webp" alt=""><img class="ico n" src="img/u_cha_n.webp" alt=""><span id="chaN">∞</span></b><span>cups of cha (tap to brew)</span></button>
+        <button class="stat cha" id="cha" type="button"><b><img class="ico d" src="img/u_cha_d.webp" alt=""><img class="ico n" src="img/u_cha_n.webp" alt=""><span id="chaN">∞</span></b><span data-bn="কাপ চা (ছুঁয়ে বানান)">cups of cha (tap to brew)</span></button>
       </div>
-      <div class="mama"><button class="btn" id="askmama" type="button">🔮 Ask Mama for advice</button><p class="advice" id="advice" aria-live="polite"></p></div>
+      <div class="mama"><button class="btn" id="askmama" type="button" data-bn="🔮 মামার পরামর্শ নিন">🔮 Ask Mama for advice</button><p class="advice" id="advice" aria-live="polite"></p></div>
     </div>
   </div>
 </section>
@@ -495,19 +520,19 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
 <footer id="hello">
   <div class="bunt" style="top:-4px" aria-hidden="true"><img class="d" src="img/u_bunting_d.webp" alt=""><img class="n" src="img/u_bunting_n.webp" alt=""></div>
   <div class="hello">
-    <h2>Say hi! 👋</h2>
+    <h2 data-bn="হাই বলুন! 👋">Say hi! 👋</h2>
     <div class="links">
       <a class="btn" href="mailto:support@akashkushum.com"><img class="ico d" src="img/u_mail_d.webp" alt=""><img class="ico n" src="img/u_mail_n.webp" alt="">support@akashkushum.com</a>
       <a class="btn ghost" href="https://play.google.com/store/apps/dev?id=7177646858487969160"><img class="ico d" src="img/u_pad_d.webp" alt=""><img class="ico n" src="img/u_pad_n.webp" alt="">Google Play</a>
     </div>
   </div>
   <div class="legal">
-    <span>© 2026 AkashKushum Studio · Dhaka, Bangladesh</span>
+    <span data-bn="© ২০২৬ আকাশকুসুম স্টুডিও · ঢাকা, বাংলাদেশ">© 2026 AkashKushum Studio · Dhaka, Bangladesh</span>
     <span>Instagram: shahariar.chowdhory</span>
-    <a href="mamaludu/privacy_policy.html">Mama Ludu privacy</a>
-    <a href="mamacarrom/privacy_policy.html">Mama Carrom privacy</a>
-    <a href="mama29/privacy_policy.html">Mama 29 privacy</a>
-    <a href="mamateenpatti/privacy_policy.html">Mama Teen Patti privacy</a>
+    <a href="mamaludu/privacy_policy.html" data-bn="মামা লুডু গোপনীয়তা">Mama Ludu privacy</a>
+    <a href="mamacarrom/privacy_policy.html" data-bn="মামা ক্যারম গোপনীয়তা">Mama Carrom privacy</a>
+    <a href="mama29/privacy_policy.html" data-bn="মামা টুয়েন্টি নাইন গোপনীয়তা">Mama 29 privacy</a>
+    <a href="mamateenpatti/privacy_policy.html" data-bn="মামা তিন পাত্তি গোপনীয়তা">Mama Teen Patti privacy</a>
   </div>
   <p class="egg" id="egg">psst… ↑ ↑ ↓ ↓ ← → ← → B A</p>
 </footer>
@@ -543,6 +568,24 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
   }
 
   var heroEl = document.querySelector('.hero');
+
+  // ---- language: Bangla for visitors in Bangladesh (or with Bangla set), English otherwise; the switch is remembered ----
+  var langBtn = document.getElementById('lang'), lang = 'en';
+  document.querySelectorAll('[data-bn]').forEach(function(el){ el.dataset.en = el.innerHTML; });
+  function L(en, b){ return lang === 'bn' ? b : en; }
+  function num(n){ return lang === 'bn' ? String(n).replace(/[0-9]/g, function(d){ return '০১২৩৪৫৬৭৮৯'[d]; }) : String(n); }
+  function setLang(l, save){
+    lang = l; document.documentElement.lang = l;
+    document.querySelectorAll('[data-bn]').forEach(function(el){ el.innerHTML = l === 'bn' ? el.dataset.bn : el.dataset.en; });
+    langBtn.textContent = l === 'bn' ? 'EN' : 'বাং';
+    langBtn.setAttribute('aria-label', l === 'bn' ? 'Switch to English' : 'বাংলায় দেখুন');
+    var cs = document.getElementById('carrom-say'); if (cs) cs.textContent = L('Pocketed: ', 'পকেটে: ') + num(typeof pocketed === 'number' ? pocketed : 0);
+    if (save) try { localStorage.setItem('ak_lang', l); } catch (_) {}
+  }
+  var lpref = null; try { lpref = localStorage.getItem('ak_lang'); } catch (_) {}
+  var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) {}
+  var inBD = tz === 'Asia/Dhaka' || (navigator.languages || [navigator.language]).some(function(x){ return /^bn/i.test(x || ''); });
+  langBtn.addEventListener('click', function(){ setLang(lang === 'bn' ? 'en' : 'bn', true); });
 
   // ---- day and night: follows the visitor's clock unless they pick one ----
   var modeBtn = document.getElementById('mode'), themeMeta = document.querySelector('meta[name=theme-color]');
@@ -587,13 +630,14 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
     }
     addEventListener('pointermove', function(e){
       if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      if (pm.x < -50) tail.forEach(function(t){ t.x = e.clientX; t.y = e.clientY; });   // first move: start the trail here, not in the corner
       pm.x = e.clientX; pm.y = e.clientY;
       head.style.transform = 'translate(' + pm.x + 'px,' + pm.y + 'px)';
       head.classList.add('on'); tail.forEach(function(t){ t.el.classList.add('on'); });
       head.classList.toggle('hot', !!(e.target.closest && e.target.closest('a,button,.flower,.orb,[data-toy]')));
       if (!moving){ moving = true; requestAnimationFrame(step); }
     }, { passive:true });
-    document.addEventListener('pointerleave', function(){ head.classList.remove('on'); tail.forEach(function(t){ t.el.classList.remove('on'); }); });
+    document.addEventListener('pointerleave', function(){ pm.x = pm.y = -99; head.classList.remove('on'); tail.forEach(function(t){ t.el.classList.remove('on'); }); });
   }
   // ---- secrets: found ones are kept on this device ----
   var SECRETS = [
@@ -757,10 +801,17 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
     'An adda ends when the cha runs out. The cha never runs out.', 'Lose gracefully. Then demand a rematch.', 'Fuchka with extra tok fixes most problems.',
     'Ludu with your family? Forgive, but never forget.', 'Fly your kite high and keep your manja sharp.'
   ];
+  var ADVICE_BN = [
+    'যে কাজিন বলে "শুধু আর এক দান", তাকে কখনো বিশ্বাস করবেন না।', 'আগে চা, পরে লুডু। সবসময়।', 'কারও গুটি কেটে দিলে অবাক হওয়ার ভান করুন।',
+    'ক্যারমের পাউডার খাবার জিনিস না।', 'টুয়েন্টি নাইনে গোলামই রাজা। বাসায় রাজা আম্মু।', 'তিন পাত্তিতে ধোঁকা দিন, নানুর সামনে কখনো না।',
+    'ছক্কা পড়েছে? এত ভাব নেবেন না।', 'লোডশেডিং মানে বিনা পয়সার পজ বাটন।', 'রিকশাওয়ালা মামা সবসময় শর্টকাট জানেন।',
+    'চা ফুরোলে আড্ডা শেষ। চা কখনো ফুরোয় না।', 'হারুন মাথা উঁচু রেখে। তারপর আবার খেলার দাবি করুন।', 'বেশি টক দিয়ে ফুচকা খেলে বেশিরভাগ সমস্যা মিটে যায়।',
+    'পরিবারের সাথে লুডু? ক্ষমা করুন, কিন্তু ভুলবেন না।', 'ঘুড়ি উঁচুতে ওড়ান, মাঞ্জা রাখুন ধারালো।'
+  ];
   var lastAdvice = -1;
   document.getElementById('askmama').addEventListener('click', function(e){
     var i; do { i = rnd(ADVICE.length); } while (i === lastAdvice); lastAdvice = i;
-    document.getElementById('advice').textContent = '“' + ADVICE[i] + '”'; burst(e.clientX, e.clientY, 8);
+    document.getElementById('advice').textContent = '“' + (lang === 'bn' ? ADVICE_BN[i] : ADVICE[i]) + '”'; burst(e.clientX, e.clientY, 8);
   });
 
   // ---- for anyone who opens the console ----
@@ -807,7 +858,7 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
       if (left === 0){
         busy = false;
         sixes = n === 6 ? sixes + 1 : 0; lastSix = n === 6;
-        lsay.textContent = sixes >= 3 ? 'THREE SIXES! In real Ludu that cancels your turn 😂' : n === 6 ? 'SIX! Roll again 🎉' : (pos === 2 ? 'Safe on the star ⭐' : 'Moved ' + n + '. Roll on!');
+        lsay.textContent = sixes >= 3 ? L('THREE SIXES! In real Ludu that cancels your turn 😂', 'তিন ছক্কা! আসল লুডুতে এতে চাল বাতিল 😂') : n === 6 ? L('SIX! Roll again 🎉', 'ছক্কা! আবার চালুন 🎉') : (pos === 2 ? L('Safe on the star ⭐', 'তারায় নিরাপদ ⭐') : L('Moved ' + n + '. Roll on!', num(n) + ' ঘর এগোল। চালিয়ে যান!'));
         if (sixes >= 3){ sixes = 0; lastSix = false; found('sixes'); }
         if (n === 6) burst(e.clientX, e.clientY);
         return;
@@ -830,7 +881,7 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
     setTimeout(function(){
       pocketed++;
       var q = c.classList.contains('q');
-      csay.textContent = (q ? 'The QUEEN! 👑 ' : 'Clack! ') + 'Pocketed: ' + pocketed;
+      csay.textContent = (q ? L('The QUEEN! 👑 ', 'রানি! 👑 ') : L('Clack! ', 'খট্! ')) + L('Pocketed: ', 'পকেটে: ') + num(pocketed);
       if (q){ burst(e.clientX, e.clientY); found('queen'); }
       c.style.transition = 'none'; c.style.transform = ''; void c.offsetWidth; c.style.transition = ''; c.style.opacity = 1;
       delete st.dataset.busy;
@@ -868,7 +919,7 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
     var cards = draw(['J','9','A','10','K','Q','8','7'], 4), pts = { J:3, '9':2, A:1, '10':1 }, sum = 0;
     cards.forEach(function(c){ sum += pts[c.r] || 0; });
     deal(h29, cards, function(){
-      document.getElementById('say29').textContent = sum + ' point' + (sum === 1 ? '' : 's') + (sum >= 6 ? '. Bid big! 🔥' : sum >= 3 ? '. Not bad!' : '. Pass, maybe? 😅');
+      document.getElementById('say29').textContent = L(sum + ' point' + (sum === 1 ? '' : 's'), num(sum) + ' পয়েন্ট') + (sum >= 6 ? L('. Bid big! 🔥', '। বড় ডাক দিন! 🔥') : sum >= 3 ? L('. Not bad!', '। মন্দ না!') : L('. Pass, maybe? 😅', '। পাস দেবেন নাকি? 😅'));
       if (sum >= 6) burst(e.clientX, e.clientY);
     });
   }
@@ -877,8 +928,8 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
     var cards = draw(ORDER, 3), v = cards.map(function(c){ return ORDER.indexOf(c.r); }).sort(function(a,b){ return a-b; });
     var flush = cards[0].s === cards[1].s && cards[1].s === cards[2].s;
     var run = (v[1] === v[0] + 1 && v[2] === v[1] + 1) || (v[0] === 0 && v[1] === 1 && v[2] === 12);
-    var name = v[0] === v[2] ? 'TRAIL! Three of a kind 🎉' : run && flush ? 'Pure sequence! 🔥' : run ? 'Sequence!' : flush ? 'Colour!' :
-               (v[0] === v[1] || v[1] === v[2]) ? 'A pair. Keep calm.' : 'High card… time to bluff 😏';
+    var name = v[0] === v[2] ? L('TRAIL! Three of a kind 🎉', 'ট্রেইল! একই তিনটা 🎉') : run && flush ? L('Pure sequence! 🔥', 'খাঁটি সিকোয়েন্স! 🔥') : run ? L('Sequence!', 'সিকোয়েন্স!') : flush ? L('Colour!', 'কালার!') :
+               (v[0] === v[1] || v[1] === v[2]) ? L('A pair. Keep calm.', 'একটা জোড়া। মাথা ঠান্ডা।') : L('High card… time to bluff 😏', 'হাই কার্ড… এবার ধোঁকা দিন 😏');
     deal(htp, cards, function(){
       document.getElementById('saytp').textContent = name;
       if (v[0] === v[2] || run){ burst(e.clientX, e.clientY, 22); found('seq'); }
@@ -889,7 +940,7 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
 
   // cha counter
   var cups = 0;
-  document.getElementById('cha').addEventListener('click', function(e){ cups++; document.getElementById('chaN').textContent = cups + ' ☕'; burst(e.clientX, e.clientY, 8); if (cups >= 10) found('kettle'); });
+  document.getElementById('cha').addEventListener('click', function(e){ cups++; document.getElementById('chaN').textContent = num(cups); burst(e.clientX, e.clientY, 8); if (cups >= 10) found('kettle'); });
 
   // ↑↑↓↓←→←→BA: it rains tokens
   var seq = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'], at = 0;
@@ -901,6 +952,7 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
   });
   var eggTaps = 0;
   document.getElementById('egg').addEventListener('click', function(){ if (++eggTaps >= 10){ eggTaps = 0; rain(60); found('konami'); } });
+  setLang(lpref || (inBD ? 'bn' : 'en'), false);
 })();
 </script>
 </body>
