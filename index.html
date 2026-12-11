@@ -249,10 +249,21 @@ body.night .stk.d{opacity:0;translate:0 -40px}body.night .stk.n{opacity:1;transl
 body.hidecur,body.hidecur *{cursor:none!important}
 .ptr{position:fixed;left:0;top:0;z-index:200;pointer-events:none;width:30px;height:30px;margin:-15px 0 0 -15px;opacity:0;transition:opacity .3s}
 .ptr.on{opacity:1}
-.ptr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s,transform .25s var(--pop)}
+.ptr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .4s}
 .ptr .n{opacity:0}body.night .ptr .n{opacity:1}body.night .ptr .d{opacity:0}
-.ptr.hot img{transform:scale(1.35)}
-.ptr.t{width:16px;height:16px;margin:-8px 0 0 -8px;transition:none}
+.ptr.t{width:14px;height:14px;margin:-7px 0 0 -7px;transition:none}
+/* the head: a cartoon arrow, a pointing hand over things you can press; its tip sits exactly on the mouse */
+.ptr.hd{width:0;height:0;margin:0}
+.ptr.hd .tilt{position:absolute;left:0;top:0;transition:scale .2s var(--pop)}
+.ptr.hd.down .tilt{scale:.82}
+.ptr.hd img{inset:auto;max-width:none;transition:opacity .25s}
+.ptr.hd .ar{width:29px;height:32px;left:-1.5px;top:-1px}
+.ptr.hd .hn{width:26px;height:34px;left:-9px;top:-1px;opacity:0}
+.ptr.hd.hot .ar{opacity:0!important}
+.ptr.hd.hot .hn.d{opacity:1}
+body.night .ptr.hd .hn,body.night .ptr.hd.hot .hn.d{opacity:0}
+body.night .ptr.hd.hot .hn.n{opacity:1}
+body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
 
 /* festival ribbon */
 .fest{position:absolute;top:84px;left:50%;transform:translateX(-50%) rotate(-1.5deg);z-index:5;background:#006a4e;color:#fff;border:3px solid var(--ink);border-radius:16px;
@@ -511,14 +522,24 @@ body.hidecur,body.hidecur *{cursor:none!important}
       el.innerHTML = '<img class="d" src="img/' + d + '" alt=""><img class="n" src="img/' + n + '" alt="">'; document.body.appendChild(el); return el; };
     var tail = [], pm = { x:-99, y:-99 }, moving = false;
     for (var ti = 0; ti < 4; ti++){ var te = mk('ptr t', 'ui_lily.webp', 'ui_star.webp'); te.style.scale = (1 - ti * .18).toFixed(2); tail.push({ el:te, x:-99, y:-99 }); }
-    var head = mk('ptr', 'ui_lily.webp', 'ui_firefly.webp');
+    var head = document.createElement('div'); head.className = 'ptr hd'; head.setAttribute('aria-hidden', 'true');
+    head.innerHTML = '<div class="tilt"><img class="ar d" src="img/cur_arrow_d.webp" alt=""><img class="ar n" src="img/cur_arrow_n.webp" alt="">' +
+      '<img class="hn d" src="img/cur_hand_d.webp" alt=""><img class="hn n" src="img/cur_hand_n.webp" alt=""></div>';
+    document.body.appendChild(head);
+    var tilt = head.firstChild, rot = 0, lastX = -99;
+    addEventListener('pointerdown', function(){ head.classList.add('down'); });
+    addEventListener('pointerup', function(){ head.classList.remove('down'); });
     document.body.classList.add('hidecur');
     function step(){
       var px = pm.x, py = pm.y, rest = true;
       tail.forEach(function(t){ t.x += (px - t.x) * .3; t.y += (py - t.y) * .3;
         if (Math.abs(px - t.x) + Math.abs(py - t.y) > .5) rest = false;
         t.el.style.transform = 'translate(' + t.x.toFixed(1) + 'px,' + t.y.toFixed(1) + 'px)'; px = t.x; py = t.y; });
-      if (rest){ moving = false; return; }   // stops when the trail has caught up
+      // the pointer leans into the movement and swings back, like it is being dragged
+      var want = Math.max(-28, Math.min(28, (pm.x - lastX) * 1.6)); lastX = pm.x;
+      rot += (want - rot) * .18; tilt.style.rotate = rot.toFixed(1) + 'deg';
+      if (Math.abs(rot) > .3) rest = false;
+      if (rest){ moving = false; tilt.style.rotate = '0deg'; return; }   // stops when the trail has caught up
       requestAnimationFrame(step);
     }
     addEventListener('pointermove', function(e){
