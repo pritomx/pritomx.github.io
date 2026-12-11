@@ -305,7 +305,7 @@ body.night .sw img.n{display:block}
 @keyframes bob{0%,100%{transform:translate(0,0) rotate(-3deg)}50%{transform:translate(-14px,-22px) rotate(3deg)}}
 /* the rickshaw rides along the top of the text band; its wheels turn as it goes */
 .road{position:relative;height:0;z-index:7;transform:rotate(-2deg);margin:0 -20px;pointer-events:none}
-.rick{position:absolute;left:0;top:calc(var(--rk) * -0.5 + 4px);--rk:clamp(46px,4.6vw,66px);width:calc(var(--rk) * 1.226);animation:ride 34s linear infinite}
+.rick{position:absolute;left:0;top:calc(var(--rk) * -1 + 7px);--rk:clamp(46px,4.6vw,66px);width:calc(var(--rk) * 1.226);animation:ride 34s linear infinite}
 .rkb{position:relative;aspect-ratio:440/359;animation:bump .45s ease-in-out infinite alternate}
 .rkb img{position:absolute;inset:0;width:100%;height:100%}
 .rkb img.n,body.night .rkb img.d{display:none}
@@ -344,6 +344,54 @@ body.night .open{background:linear-gradient(180deg,#0b1440,#2b3277)}
 body.ready .pop{opacity:1;transform:none;transition:opacity .6s ease,transform .7s var(--pop)}
 body.ready .pop.p1{transition-delay:.05s}body.ready .pop.p2{transition-delay:.15s}body.ready .pop.p3{transition-delay:.25s}body.ready .pop.p4{transition-delay:.35s}body.ready .pop.p5{transition-delay:.45s}
 nav.pop{transform:translate(-50%,-40px)}body.ready nav.pop{transform:translateX(-50%)}
+
+/* folk borders and fun doodles (Muse art, one picture by day, one by night) */
+.kb{position:absolute;left:0;right:0;top:-11px;height:clamp(16px,1.8vw,24px);background:url(img/u4_kantha_d.webp) repeat-x center/auto 100%;z-index:3;pointer-events:none}
+body.night .kb{background-image:url(img/u4_kantha_n.webp)}
+.kb img{position:absolute;left:50%;top:50%;width:clamp(80px,10vw,150px);translate:-50% -52%}
+.kb img.n,body.night .kb img.d{display:none}body.night .kb img.n{display:block}
+.kb-b{top:auto;bottom:clamp(30px,4vw,56px)}
+footer{border-top:0;padding-bottom:90px!important}
+.gar{top:0;width:clamp(20px,2.4vw,36px);transform-origin:50% 0;animation:gsway 4s ease-in-out infinite alternate;z-index:2}
+.gar.g1{left:2.5%}.gar.g2{right:2.5%;animation-delay:-2s}
+@keyframes gsway{from{rotate:-5deg}to{rotate:5deg}}
+.balloon{right:8%!important}
+.boat{width:clamp(60px,7vw,110px);bottom:clamp(44px,5.4vw,78px);left:0;z-index:2}
+.boat img{animation:sail 60s linear infinite}
+@keyframes sail{0%{transform:translateX(-15vw) rotate(-3deg)}25%{transform:translateX(22vw) rotate(3deg)}50%{transform:translateX(52vw) rotate(-3deg)}75%{transform:translateX(82vw) rotate(3deg)}100%{transform:translateX(112vw) rotate(-3deg)}}
+.dhol{width:clamp(44px,5vw,80px);right:3%;top:clamp(150px,16vw,230px)}
+.dhol img{animation:thump 2.4s ease-in-out infinite}
+@keyframes thump{0%,70%,100%{transform:none}75%{transform:scale(1.12) rotate(-6deg)}82%{transform:scale(.95) rotate(4deg)}90%{transform:scale(1.06)}}
+.table{position:relative}
+.cat{width:clamp(56px,6vw,92px);top:calc(-1 * clamp(40px,4.3vw,66px));left:72%;z-index:3;pointer-events:auto;cursor:pointer}
+.cat img{transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.03,.96)}}
+.cat:hover img{animation:purr .25s linear infinite}
+@keyframes purr{0%,100%{transform:translateX(0)}50%{transform:translateX(1.5px)}}
+.studio .acn{top:10px;width:clamp(54px,7vw,110px);opacity:.85}.acn.l{left:10px}.acn.r{right:10px;transform:scaleX(-1)}
+.sun{position:relative;isolation:isolate;overflow:visible!important}
+.sun>img{border-radius:50%}
+.studio .medal{position:absolute;inset:-14%;width:128%;z-index:-1;opacity:.35;animation:turn 60s linear infinite}
+.sun img{position:relative}
+@keyframes turn{to{rotate:360deg}}
+.studio .mango{width:clamp(36px,4vw,64px);right:16%;top:auto;bottom:30px}
+.mango img{animation:bob 5s ease-in-out infinite}
+.rooster{width:clamp(40px,4.6vw,72px);left:7%;top:calc(-1 * clamp(52px,5.8vw,90px));z-index:4}
+.rooster img{transform-origin:50% 100%;animation:crow 7s ease-in-out infinite}
+@keyframes crow{0%,80%,100%{transform:none}84%{transform:rotate(-10deg) scale(1.08)}88%{transform:rotate(6deg)}92%{transform:rotate(-4deg)}}
+.ffish{width:clamp(40px,4.4vw,70px);bottom:12px;left:0;opacity:.8}
+.ffish img{animation:swim 40s linear infinite}
+@keyframes swim{0%{transform:translateX(-10vw) translateY(0)}25%{transform:translateX(20vw) translateY(-6px)}50%{transform:translateX(50vw) translateY(0)}75%{transform:translateX(80vw) translateY(-6px)}100%{transform:translateX(110vw)}}
+.hilsa{width:clamp(30px,3.4vw,54px);right:12%;bottom:10px}
+.hilsa img{animation:jump 6s ease-in-out infinite;opacity:0}
+@keyframes jump{0%,60%{transform:translateY(30px) rotate(40deg);opacity:0}70%{opacity:1}78%{transform:translateY(-40px) rotate(-10deg)}88%{transform:translateY(10px) rotate(-60deg);opacity:1}92%,100%{transform:translateY(30px) rotate(-80deg);opacity:0}}
+/* feedback button, bottom right */
+.fb{position:fixed;right:16px;bottom:16px;z-index:120;display:flex;align-items:center;gap:8px;padding:6px 16px 6px 8px;border-radius:999px;background:#fff;border:2.5px solid var(--ink);box-shadow:0 4px 0 var(--ink);color:var(--ink);font:700 15px var(--disp);text-decoration:none;animation:fbw 6s ease-in-out 3s infinite}
+.fb img{width:40px;height:40px}.fb img.n,body.night .fb img.d{display:none}body.night .fb img.n{display:block}
+body.night .fb{background:#2b356e;color:#fff;border-color:#0a0f2e;box-shadow:0 4px 0 #0a0f2e,0 0 18px rgba(255,210,120,.35)}
+.fb:hover{transform:translateY(-3px) rotate(-3deg)}
+@keyframes fbw{0%,88%,100%{transform:none}91%{transform:rotate(-8deg)}94%{transform:rotate(7deg)}97%{transform:rotate(-4deg)}}
+@media (max-width:600px){.fb span{display:none}.fb{padding:6px}.dhol,.mango,.hilsa,.acn{display:none}.gar{width:18px}.cat{left:auto;right:12%}}
 
 /* pointer trail: a few little sparkles that pop and fade */
 .spk{position:fixed;left:0;top:0;z-index:199;pointer-events:none;width:var(--z);height:var(--z);margin:calc(var(--z) / -2) 0 0 calc(var(--z) / -2);background:var(--c);
@@ -425,6 +473,7 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
   nav .brand span{display:none}
 }
 @media (prefers-reduced-motion:reduce){
+  .sw img,.gar,.medal,.fb{animation:none!important}.hilsa{display:none}
   .open{display:none}.pop{opacity:1;transform:none}nav.pop{transform:translateX(-50%)}
   .ptr{display:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -483,12 +532,16 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
 <div class="band" aria-hidden="true"><div id="band"></div></div>
 
 <section id="games">
+  <div class="stk sw gar g1" aria-hidden="true"><img class="d" src="img/u4_garland_d.webp" alt=""><img class="n" src="img/u4_garland_n.webp" alt=""></div><div class="stk sw gar g2" aria-hidden="true"><img class="d" src="img/u4_garland_d.webp" alt=""><img class="n" src="img/u4_garland_n.webp" alt=""></div>
+  <div class="stk sw boat" aria-hidden="true"><img class="d" src="img/u5_boat_d.webp" alt=""><img class="n" src="img/u5_boat_n.webp" alt=""></div><div class="stk sw dhol" aria-hidden="true"><img class="d" src="img/u5_dhol_d.webp" alt=""><img class="n" src="img/u5_dhol_n.webp" alt=""></div>
+  <div class="kb kb-b" aria-hidden="true"><img class="d" src="img/u4_lotus_d.webp" alt=""><img class="n" src="img/u4_lotus_n.webp" alt=""></div>
   <div class="stk balloon sw" aria-hidden="true"><img class=" d" src="img/u3_balloon_d.webp" alt=""><img class=" n" src="img/u3_balloon_n.webp" alt=""></div>
   <div class="kicker" data-bn="গেম নাইট টেবিল">The game-night table</div>
   <h2 data-bn="একটা চেয়ার টেনে বসুন।">Pull up a chair.</h2>
   <p class="sub" data-bn="বাংলাদেশের ছাদ, চায়ের দোকান আর বিয়েবাড়ির চারটি ক্লাসিক গেম, এখন আপনার ফোনে। প্রতিটি কার্ডে একটা ছোট্ট খেলনা আছে। ট্যাপ করে দেখুন!">Four classics from every Bangladeshi rooftop, tea stall and family wedding, rebuilt for your phone. Each card has a little toy. Go on, poke it.</p>
 
   <div class="table">
+    <div class="stk sw cat" aria-hidden="true"><img class="d" src="img/u5_cat_d.webp" alt=""><img class="n" src="img/u5_cat_n.webp" alt=""></div>
     <article class="game" id="g-ludu" style="--c:var(--red)">
       <img class="icon" src="img/ludu.webp" alt="Mama Ludu icon" width="110" height="110">
       <h3>Mama Ludu <span class="bn">মামা লুডু</span></h3>
@@ -551,10 +604,11 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
 </section>
 
 <section class="studio" id="studio">
+  <div class="stk sw acn l" aria-hidden="true"><img class="d" src="img/u4_corner_d.webp" alt=""><img class="n" src="img/u4_corner_n.webp" alt=""></div><div class="stk sw acn r" aria-hidden="true"><img class="d" src="img/u4_corner_d.webp" alt=""><img class="n" src="img/u4_corner_n.webp" alt=""></div><div class="stk sw mango" aria-hidden="true"><img class="d" src="img/u5_mango_d.webp" alt=""><img class="n" src="img/u5_mango_n.webp" alt=""></div>
   <div class="stk d" aria-hidden="true"><img src="img/ui_lily.webp" alt=""></div>
   <div class="stk n" aria-hidden="true"><img src="img/ui_firefly.webp" alt=""></div>
   <div class="studio-grid">
-    <div class="sun"><img src="img/logo.webp" alt="AkashKushum Studio logo: a smiling sun in the clouds" width="300" height="300"></div>
+    <div class="sun"><div class="stk sw medal" aria-hidden="true"><img class="d" src="img/u4_medal_d.webp" alt=""><img class="n" src="img/u4_medal_n.webp" alt=""></div><img src="img/logo.webp" alt="AkashKushum Studio logo: a smiling sun in the clouds" width="300" height="300"></div>
     <div>
       <div class="kicker" data-bn="স্টুডিও">The studio</div>
       <h2 data-bn="অনেক কাপ চায়ে তৈরি।">Made with many cups of cha.</h2>
@@ -569,7 +623,10 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
   </div>
 </section>
 
+<a class="fb" id="fb" href="mailto:support@akashkushum.com?subject=AkashKushum%20website%20feedback"><img class="d" src="img/u5_fb_d.webp" alt=""><img class="n" src="img/u5_fb_n.webp" alt=""><span data-bn="ফিডব্যাক দিন">Feedback</span></a>
 <footer id="hello">
+  <div class="kb" aria-hidden="true"><img class="d" src="img/u4_lotus_d.webp" alt=""><img class="n" src="img/u4_lotus_n.webp" alt=""></div>
+  <div class="stk sw rooster" aria-hidden="true"><img class="d" src="img/u5_rooster_d.webp" alt=""><img class="n" src="img/u5_rooster_n.webp" alt=""></div><div class="stk sw ffish" aria-hidden="true"><img class="d" src="img/u4_fish_d.webp" alt=""><img class="n" src="img/u4_fish_n.webp" alt=""></div><div class="stk sw hilsa" aria-hidden="true"><img class="d" src="img/u5_hilsa_d.webp" alt=""><img class="n" src="img/u5_hilsa_n.webp" alt=""></div>
   <div class="stk fly sw" aria-hidden="true"><img class=" d" src="img/u3_fly_d.webp" alt=""><img class=" n" src="img/u3_fly_n.webp" alt=""></div>
   <div class="stk skyp sw" aria-hidden="true"><img class=" d" src="img/u3_sky_d.webp" alt=""><img class=" n" src="img/u3_sky_n.webp" alt=""></div>
   <div class="hello">
@@ -661,7 +718,7 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
       el.innerHTML = '<img class="d" src="img/' + d + '" alt=""><img class="n" src="img/' + n + '" alt="">'; document.body.appendChild(el); return el; };
     var tail = [], pm = { x:-99, y:-99 }, moving = false, lastSpk = 0, alive = 0;
     function sparkle(x, y){
-      var t = performance.now(); if (t - lastSpk < 45 || alive > 14) return; lastSpk = t; alive++;
+      var t = performance.now(); if (t - lastSpk < 30 || alive > 22) return; lastSpk = t; alive++;
       var cols = document.body.classList.contains('night') ? ['#fff3a0', '#ffffff', '#cfe0ff', '#ffd56b'] : ['#ffc93c', '#ff7aa2', '#5cc8ff', '#8be08b', '#b98cff'];
       var el = document.createElement('i'); el.className = 'spk';
       el.style.cssText = '--z:' + (11 + Math.random() * 10).toFixed(0) + 'px;--c:' + cols[Math.floor(Math.random() * cols.length)] +
@@ -673,7 +730,7 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
     head.innerHTML = '<div class="tilt"><img class="ar d" src="img/cur_arrow_d.webp" alt=""><img class="ar n" src="img/cur_arrow_n.webp" alt="">' +
       '<img class="hn d" src="img/cur_hand_d.webp" alt=""><img class="hn n" src="img/cur_hand_n.webp" alt=""></div>';
     document.body.appendChild(head);
-    var tilt = head.firstChild, rot = 0, lastX = -99;
+    var tilt = head.firstChild, rot = 0, vel = 0, str = 0, lastX = -99, lastY = -99;
     addEventListener('pointerdown', function(){ head.classList.add('down'); });
     addEventListener('pointerup', function(){ head.classList.remove('down'); });
     document.body.classList.add('hidecur');
@@ -683,10 +740,11 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
         if (Math.abs(px - t.x) + Math.abs(py - t.y) > .5) rest = false;
         t.el.style.transform = 'translate(' + t.x.toFixed(1) + 'px,' + t.y.toFixed(1) + 'px)'; px = t.x; py = t.y; });
       // the pointer leans into the movement and swings back, like it is being dragged
-      var want = Math.max(-28, Math.min(28, (pm.x - lastX) * 1.6)); lastX = pm.x;
-      rot += (want - rot) * .18; tilt.style.rotate = rot.toFixed(1) + 'deg';
-      if (Math.abs(rot) > .3) rest = false;
-      if (rest){ moving = false; tilt.style.rotate = '0deg'; return; }   // stops when the trail has caught up
+      var dx = pm.x - lastX, dy = pm.y - lastY, want = Math.max(-48, Math.min(48, dx * 3)); lastX = pm.x; lastY = pm.y;
+      vel = (vel + (want - rot) * .16) * .78; rot += vel; tilt.style.rotate = rot.toFixed(1) + 'deg';
+      str += (Math.min(.35, Math.hypot(dx, dy) / 90) - str) * .25; tilt.style.scale = (1 - str * .4).toFixed(3) + ' ' + (1 + str).toFixed(3);
+      if (Math.abs(rot) > .3 || Math.abs(vel) > .1 || str > .01) rest = false;
+      if (rest){ moving = false; tilt.style.rotate = '0deg'; tilt.style.scale = '1'; return; }   // stops when the trail has caught up
       requestAnimationFrame(step);
     }
     addEventListener('pointermove', function(e){
