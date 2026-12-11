@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /join/
+Disallow: /mama29/join/
+Disallow: /mamacarrom/join/
+Disallow: /tn/index.html
+Disallow: /tp/
+
+Sitemap: https://akashkushum.com/sitemap.xml
