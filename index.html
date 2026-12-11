@@ -278,6 +278,11 @@ footer{position:relative}
 @keyframes lsway{0%{transform:translateX(-22px) rotate(-6deg)}100%{transform:translateX(22px) rotate(6deg)}}
 body:not(.night) .lant span,body:not(.night) .lant img{animation-play-state:paused}
 
+/* the sun hides behind the drifting clouds */
+.hero .cloud{z-index:5;pointer-events:none}
+/* language switch: words fade out, change, fade back in */
+[data-bn]{transition:opacity .25s ease}
+html.lswap [data-bn]{opacity:0}
 /* language switch */
 .lang{height:42px;min-width:46px;border-radius:999px;border:2px solid var(--ink);background:#fff;cursor:pointer;font:700 15px var(--disp);color:var(--ink);padding:0 10px;transition:transform .3s var(--pop),background .6s}
 .lang:hover{transform:scale(1.08)}
@@ -726,7 +731,11 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
   var lpref = null; try { lpref = localStorage.getItem('ak_lang'); } catch (_) {}
   var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) {}
   var inBD = tz === 'Asia/Dhaka' || (navigator.languages || [navigator.language]).some(function(x){ return /^bn/i.test(x || ''); });
-  langBtn.addEventListener('click', function(){ setLang(lang === 'bn' ? 'en' : 'bn', true); });
+  langBtn.addEventListener('click', function(){
+    var root = document.documentElement, to = lang === 'bn' ? 'en' : 'bn';
+    root.classList.add('lswap');
+    setTimeout(function(){ setLang(to, true); requestAnimationFrame(function(){ root.classList.remove('lswap'); }); }, 260);
+  });
 
   // ---- day and night: follows the visitor's clock unless they pick one ----
   var modeBtn = document.getElementById('mode'), themeMeta = document.querySelector('meta[name=theme-color]');
@@ -738,10 +747,14 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
     if (save) try { localStorage.setItem('ak_theme', on ? 'night' : 'day'); } catch (_) {}
     return on;
   }
-  var pref = null; try { pref = localStorage.getItem('ak_theme'); } catch (_) {}
-  var hr = new Date().getHours();
-  setNight(pref ? pref === 'night' : (hr < 6 || hr >= 18), false);
-  modeBtn.addEventListener('click', function(){ setNight(!document.body.classList.contains('night'), true); });
+  try { localStorage.removeItem('ak_theme'); } catch (_) {}   // older visits saved a pick; the clock decides now
+  function clockNight(){ var hr = new Date().getHours(); return hr < 6 || hr >= 18; }
+  var picked = false, lastClock = clockNight();
+  setNight(lastClock, false);
+  modeBtn.addEventListener('click', function(){ picked = true; setNight(!document.body.classList.contains('night'), false); });
+  setInterval(function(){   // at 6 am / 6 pm the sky changes by itself, even after a tap
+    var c = clockNight(); if (c !== lastClock) { lastClock = c; picked = false; setNight(c, false); }
+  }, 60000);
 
   // ---- pointer: lily by day, firefly by night; four little ones drag behind (mouse and pen only) ----
   if (!still && matchMedia('(pointer: fine)').matches){
