@@ -255,7 +255,8 @@ body.night .cloud.s{background-image:url(img/u_cloud_small_n.webp)}
 .sunbtn,body.night .sunbtn{background:url(img/ui_sun.webp) center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 0 18px rgba(255,210,80,.75));width:78px;height:78px}
 .sunbtn::before{display:none}
 body.night .sunbtn{background-image:url(img/ui_moon.webp);filter:drop-shadow(0 0 18px rgba(220,230,255,.7))}
-.kicker{display:inline-block;background:url(img/u_ribbon_d.webp) center/100% 100% no-repeat;color:#fff;padding:12px 54px 22px;text-shadow:0 2px 0 rgba(27,37,89,.35);letter-spacing:1.5px}
+.kicker{display:inline-flex;align-items:center;justify-content:center;height:2.9em;box-sizing:border-box;background:url(img/u_ribbon_d.webp) center/100% 100% no-repeat;color:#fff;padding:0 3.8em .62em;line-height:1;white-space:nowrap;text-align:center;text-shadow:0 2px 0 rgba(27,37,89,.35);letter-spacing:1.5px}
+html[lang=bn] .kicker{font-size:16px;padding-bottom:.72em}
 .studio .kicker{color:#fff}
 body.night .kicker{background-image:url(img/u_ribbon_n.webp)}
 .game::after{content:"";position:absolute;right:-2px;top:8px;width:86px;height:86px;background:url(img/u_corner_d.webp) top left/contain no-repeat;transform:scaleX(-1);pointer-events:none;opacity:.9}
@@ -302,9 +303,20 @@ body.night .sw img.n{display:block}
 .balloon{width:clamp(44px,5.6vw,92px);right:5%;top:40px}
 .balloon img{animation:bob 7s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translate(0,0) rotate(-3deg)}50%{transform:translate(-14px,-22px) rotate(3deg)}}
-.rick{width:clamp(70px,9vw,150px);bottom:8px;left:0;z-index:2}
-.rick img{animation:ride 48s linear infinite}
-@keyframes ride{0%{transform:translateX(-20vw) translateY(0)}2%{transform:translateX(-18vw) translateY(-2px)}4%{transform:translateX(-16vw) translateY(0)}100%{transform:translateX(115vw)}}
+/* the rickshaw rides along the top of the text band; its wheels turn as it goes */
+.road{position:relative;height:0;z-index:7;transform:rotate(-2deg);margin:0 -20px;pointer-events:none}
+.rick{position:absolute;left:0;top:calc(var(--rk) * -0.5 + 4px);--rk:clamp(46px,4.6vw,66px);width:calc(var(--rk) * 1.226);animation:ride 34s linear infinite}
+.rkb{position:relative;aspect-ratio:440/359;animation:bump .45s ease-in-out infinite alternate}
+.rkb img{position:absolute;inset:0;width:100%;height:100%}
+.rkb img.n,body.night .rkb img.d{display:none}
+body.night .rkb img.n{display:block}
+.wh{position:absolute;top:63.7%;width:29.2%;aspect-ratio:1;border-radius:50%;box-sizing:border-box;border:2.5px solid #1b2559;
+  background:radial-gradient(circle,#1b2559 0 11%,#e9edf7 12% 16%,transparent 17%),repeating-conic-gradient(#1b2559 0 4deg,transparent 4deg 45deg);
+  background-color:#eef1fa;box-shadow:inset 0 0 0 2px #dfe4f2,0 0 0 1.5px #ffd36b;animation:spin .9s linear infinite}
+.wh.w1{left:1.2%}.wh.w2{left:70.2%}
+body.night .wh{border-color:#0a0f2e;box-shadow:inset 0 0 0 2px #8f9ad8}
+@keyframes ride{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 60px))}}
+@keyframes bump{to{transform:translateY(-1.5px) rotate(-.6deg)}}
 .fly{width:clamp(30px,3.6vw,56px);left:min(420px,62vw);top:-14px}
 .fly img{animation:flap .5s ease-in-out infinite alternate,bob 6s ease-in-out infinite}
 @keyframes flap{to{scale:.72 1}}
@@ -314,6 +326,30 @@ body.night .sw img.n{display:block}
 body.night .ico.ni{filter:drop-shadow(0 0 4px rgba(255,255,255,.55))}
 nav a.l{display:inline-flex;align-items:center}
 .mama .btn .ico{width:30px;height:30px}
+
+/* opening: clouds cover the sky, the sun bounces in, the clouds slide apart */
+.open{position:fixed;inset:0;z-index:150;background:linear-gradient(180deg,#8fd3ff,#d9f1ff);transition:opacity .5s .55s}
+body.night .open{background:linear-gradient(180deg,#0b1440,#2b3277)}
+.open .oc{position:absolute;width:min(78vw,760px);transition:transform 1s cubic-bezier(.6,0,.3,1)}
+.open .l{left:-14vw;top:14vh}.open .r{right:-14vw;top:44vh;transform:scaleX(-1)}
+.open .l2{left:6vw;top:62vh;width:min(46vw,420px)}.open .r2{right:4vw;top:4vh;width:min(46vw,420px)}
+.open .os{position:absolute;left:50%;top:44%;width:min(30vw,170px);margin:-85px 0 0 -85px;animation:obounce .8s var(--pop) both;transition:transform .7s var(--pop),opacity .5s}
+@keyframes obounce{0%{transform:scale(0) rotate(-90deg)}100%{transform:none}}
+.open.go{opacity:0;pointer-events:none}
+.open.go .l,.open.go .l2{transform:translateX(-110vw)}
+.open.go .r{transform:translateX(110vw) scaleX(-1)}.open.go .r2{transform:translateX(110vw)}
+.open.go .os{transform:translateY(-40vh) scale(.4);opacity:0}
+/* page pieces pop in after the opening */
+.pop{opacity:0;transform:translateY(24px) scale(.94)}
+body.ready .pop{opacity:1;transform:none;transition:opacity .6s ease,transform .7s var(--pop)}
+body.ready .pop.p1{transition-delay:.05s}body.ready .pop.p2{transition-delay:.15s}body.ready .pop.p3{transition-delay:.25s}body.ready .pop.p4{transition-delay:.35s}body.ready .pop.p5{transition-delay:.45s}
+nav.pop{transform:translate(-50%,-40px)}body.ready nav.pop{transform:translateX(-50%)}
+
+/* pointer trail: a few little sparkles that pop and fade */
+.spk{position:fixed;left:0;top:0;z-index:199;pointer-events:none;width:var(--z);height:var(--z);margin:calc(var(--z) / -2) 0 0 calc(var(--z) / -2);background:var(--c);
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:spk .9s ease-out forwards;filter:drop-shadow(0 0 2px rgba(255,255,255,.9))}
+body.night .spk{filter:drop-shadow(0 0 4px var(--c))}
+@keyframes spk{0%{transform:translate(var(--x0),var(--y0)) scale(.3) rotate(0)}30%{transform:translate(var(--x0),var(--y0)) scale(1.1) rotate(40deg)}100%{transform:translate(calc(var(--x0) + var(--dx)),calc(var(--y0) + var(--dy))) scale(0) rotate(120deg);opacity:.2}}
 
 /* pointer: the sticker sits on the mouse, a short trail drags behind */
 body.hidecur,body.hidecur *{cursor:none!important}
@@ -389,6 +425,7 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
   nav .brand span{display:none}
 }
 @media (prefers-reduced-motion:reduce){
+  .open{display:none}.pop{opacity:1;transform:none}nav.pop{transform:translateX(-50%)}
   .ptr{display:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
@@ -397,7 +434,8 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
 </head>
 <body>
 
-<nav aria-label="Main">
+<div class="open" id="open" aria-hidden="true"><img class="oc l" src="img/u_cloud_big_d.webp" alt=""><img class="oc r" src="img/u_cloud_big_d.webp" alt=""><img class="oc l2" src="img/u_cloud_small_d.webp" alt=""><img class="oc r2" src="img/u_cloud_small_d.webp" alt=""><img class="os" id="openSun" src="img/ui_sun.webp" alt=""></div>
+<nav class="pop p1" aria-label="Main">
   <a class="brand" href="#top"><img src="img/logo.webp" alt=""><span>AkashKushum</span></a>
   <a class="l" href="#games" aria-label="Games"><img class="ico ni d" src="img/u3_pawn_d.webp" alt=""><img class="ico ni n" src="img/u3_pawn_n.webp" alt=""><span data-bn="গেমস">Games</span></a>
   <a class="l hide" href="#studio" aria-label="Studio"><img class="ico ni d" src="img/u3_house_d.webp" alt=""><img class="ico ni n" src="img/u3_house_n.webp" alt=""><span data-bn="স্টুডিও">Studio</span></a>
@@ -424,24 +462,24 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
   <div class="stk n tw t2" aria-hidden="true"><img src="img/ui_star.webp" alt=""></div>
 
   <div class="copy">
-    <div class="word"><span class="bn">আকাশকুসুম</span><small data-bn="(বি.) আকাশের ফুল:<br>এমন স্বপ্ন, যা সত্যি হওয়ার নয়">(n.) a flower in the sky:<br>a daydream too wild to be real</small></div>
-    <h1 data-bn="<span class=&quot;w&quot;>স্বপ্ন,</span> <span class=&quot;w&quot;>যা খেলা</span> <span class=&quot;w hl&quot;>যায়।</span>"><span class="w">Daydreams</span> <span class="w">you can</span> <span class="w hl">play.</span></h1>
-    <p class="lede" data-bn="আকাশকুসুম ঢাকার ছোট্ট একটি স্টুডিও। আমরা বানাই আড্ডার সব গেম: লুডু, ক্যারম, টুয়েন্টি নাইন আর তিন পাত্তি। ঝকঝকে, আপন, আর &quot;আরেক রাউন্ড&quot; খেলার জন্যই তৈরি।">AkashKushum is a tiny studio in Dhaka making the games of every adda: Ludu, Carrom, 29 and Teen Patti. Shiny, friendly and made for one more round.</p>
-    <div class="ctas">
+    <div class="word pop p2"><span class="bn">আকাশকুসুম</span><small data-bn="(বি.) আকাশের ফুল:<br>এমন স্বপ্ন, যা সত্যি হওয়ার নয়">(n.) a flower in the sky:<br>a daydream too wild to be real</small></div>
+    <h1 class="pop p3" data-bn="<span class=&quot;w&quot;>স্বপ্ন,</span> <span class=&quot;w&quot;>যা খেলা</span> <span class=&quot;w hl&quot;>যায়।</span>"><span class="w">Daydreams</span> <span class="w">you can</span> <span class="w hl">play.</span></h1>
+    <p class="lede pop p4" data-bn="আকাশকুসুম ঢাকার ছোট্ট একটি স্টুডিও। আমরা বানাই আড্ডার সব গেম: লুডু, ক্যারম, টুয়েন্টি নাইন আর তিন পাত্তি। ঝকঝকে, আপন, আর &quot;আরেক রাউন্ড&quot; খেলার জন্যই তৈরি।">AkashKushum is a tiny studio in Dhaka making the games of every adda: Ludu, Carrom, 29 and Teen Patti. Shiny, friendly and made for one more round.</p>
+    <div class="ctas pop p5">
       <button class="btn" id="roll" type="button"><img class="ico die d" src="img/u_dice_d.webp" alt=""><img class="ico die n" src="img/u_dice_n.webp" alt=""><span data-bn="একটা গেম বেছে দিন">Roll for a game</span></button>
       <a class="btn ghost" href="#games" data-bn="গেমগুলো দেখুন ↓">See the games ↓</a>
     </div>
   </div>
 
-  <div class="flower-wrap" id="fwrap">
+  <div class="flower-wrap pop p3" id="fwrap">
     <div class="flower" id="flower" title="Boop!"><img src="img/akashkushum.webp" alt="AkashKushum Studio logo: a smiling sun peeking over the clouds" width="560" height="560"></div>
     <div class="bubble" id="bubble" aria-live="polite"></div>
   </div>
 
-  <div class="stk rick sw" aria-hidden="true"><img class=" d" src="img/u3_rickshaw_d.webp" alt=""><img class=" n" src="img/u3_rickshaw_n.webp" alt=""></div>
   <p class="hint" data-bn="✦ এই পেজে ৯টা সিক্রেট লুকানো ✦">✦ this page hides 9 secrets ✦</p>
 </header>
 
+<div class="road" aria-hidden="true"><div class="rick"><div class="rkb"><img class="d" src="img/u3_rkbody_d.webp" alt=""><img class="n" src="img/u3_rkbody_n.webp" alt=""><i class="wh w1"></i><i class="wh w2"></i></div></div></div>
 <div class="band" aria-hidden="true"><div id="band"></div></div>
 
 <section id="games">
@@ -621,7 +659,16 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
   if (!still && matchMedia('(pointer: fine)').matches){
     var mk = function(cls, d, n){ var el = document.createElement('div'); el.className = cls; el.setAttribute('aria-hidden', 'true');
       el.innerHTML = '<img class="d" src="img/' + d + '" alt=""><img class="n" src="img/' + n + '" alt="">'; document.body.appendChild(el); return el; };
-    var tail = [], pm = { x:-99, y:-99 }, moving = false;
+    var tail = [], pm = { x:-99, y:-99 }, moving = false, lastSpk = 0, alive = 0;
+    function sparkle(x, y){
+      var t = performance.now(); if (t - lastSpk < 45 || alive > 14) return; lastSpk = t; alive++;
+      var cols = document.body.classList.contains('night') ? ['#fff3a0', '#ffffff', '#cfe0ff', '#ffd56b'] : ['#ffc93c', '#ff7aa2', '#5cc8ff', '#8be08b', '#b98cff'];
+      var el = document.createElement('i'); el.className = 'spk';
+      el.style.cssText = '--z:' + (11 + Math.random() * 10).toFixed(0) + 'px;--c:' + cols[Math.floor(Math.random() * cols.length)] +
+        ';--x0:' + (x + 6) + 'px;--y0:' + (y + 10) + 'px;--dx:' + ((Math.random() - .5) * 30).toFixed(0) + 'px;--dy:' + (10 + Math.random() * 22).toFixed(0) + 'px';
+      el.addEventListener('animationend', function(){ el.remove(); alive--; });
+      document.body.appendChild(el);
+    }
     var head = document.createElement('div'); head.className = 'ptr hd'; head.setAttribute('aria-hidden', 'true');
     head.innerHTML = '<div class="tilt"><img class="ar d" src="img/cur_arrow_d.webp" alt=""><img class="ar n" src="img/cur_arrow_n.webp" alt="">' +
       '<img class="hn d" src="img/cur_hand_d.webp" alt=""><img class="hn n" src="img/cur_hand_n.webp" alt=""></div>';
@@ -650,6 +697,7 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
       head.classList.add('on'); tail.forEach(function(t){ t.el.classList.add('on'); });
       head.classList.toggle('hot', !!(e.target.closest && e.target.closest('a,button,.flower,.orb,[data-toy]')));
       if (!moving){ moving = true; requestAnimationFrame(step); }
+      sparkle(e.clientX, e.clientY);
     }, { passive:true });
     document.addEventListener('pointerleave', function(){ pm.x = pm.y = -99; head.classList.remove('on'); tail.forEach(function(t){ t.el.classList.remove('on'); }); });
   }
@@ -967,6 +1015,19 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
   var eggTaps = 0;
   document.getElementById('egg').addEventListener('click', function(){ if (++eggTaps >= 10){ eggTaps = 0; rain(60); found('konami'); } });
   setLang(lpref || (inBD ? 'bn' : 'en'), false);
+  // opening: full once per visit, after that the page just pops in
+  (function(){
+    var op = document.getElementById('open'), seen = false;
+    try { seen = sessionStorage.getItem('ak_open'); sessionStorage.setItem('ak_open', 1); } catch (_) {}
+    if (document.body.classList.contains('night')){
+      document.getElementById('openSun').src = 'img/ui_moon.webp';
+      op.querySelectorAll('.oc').forEach(function(c){ c.src = c.src.replace('_d.webp', '_n.webp'); });
+    }
+    function go(){ if (!op) return; op.classList.add('go'); setTimeout(function(){ document.body.classList.add('ready'); }, 350);
+      setTimeout(function(){ op.remove(); op = null; }, 1300); }
+    if (still || seen){ op.remove(); op = null; document.body.classList.add('ready'); return; }
+    op.addEventListener('click', go); setTimeout(go, 1000);
+  })();
 })();
 </script>
 </body>
