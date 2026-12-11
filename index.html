@@ -256,10 +256,10 @@ body.night .cloud.s{background-image:url(img/u_cloud_small_n.webp)}
 .sunbtn,body.night .sunbtn{background:url(img/ui_sun.webp) center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 0 18px rgba(255,210,80,.75));width:78px;height:78px}
 .sunbtn::before{display:none}
 body.night .sunbtn{background-image:url(img/ui_moon.webp);filter:drop-shadow(0 0 18px rgba(220,230,255,.7))}
-.kicker{display:inline-flex;align-items:center;justify-content:center;height:2.9em;box-sizing:border-box;background:url(img/u_ribbon_d.webp) center/100% 100% no-repeat;color:#fff;padding:0 3.8em .62em;line-height:1;white-space:nowrap;text-align:center;text-shadow:0 2px 0 rgba(27,37,89,.35);letter-spacing:1.5px}
-html[lang=bn] .kicker{font-size:16px;padding-bottom:.72em}
+.kicker{display:inline-flex;align-items:center;justify-content:center;height:2.7em;box-sizing:border-box;background:url(img/u6_rib_d.webp) center/100% 100% no-repeat;color:#fff;padding:0 4.2em .2em;line-height:1;white-space:nowrap;text-align:center;text-shadow:0 2px 0 rgba(27,37,89,.35);letter-spacing:1.5px}
+html[lang=bn] .kicker{font-size:16px;padding-bottom:.3em}
 .studio .kicker{color:#fff}
-body.night .kicker{background-image:url(img/u_ribbon_n.webp)}
+body.night .kicker{background-image:url(img/u6_rib_n.webp)}
 .game::after{content:"";position:absolute;right:-2px;top:8px;width:86px;height:86px;background:url(img/u_corner_d.webp) top left/contain no-repeat;transform:scaleX(-1);pointer-events:none;opacity:.9}
 body.night .game::after{background-image:url(img/u_corner_n.webp)}
 .chip::before{width:15px;height:15px;border-radius:0;background:url(img/u_badge_d.webp) center/contain no-repeat;vertical-align:-2px}
@@ -318,7 +318,7 @@ body.night .rkb img.n{display:block}
 body.night .wh{border-color:#0a0f2e;box-shadow:inset 0 0 0 2px #8f9ad8}
 @keyframes ride{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 60px))}}
 @keyframes bump{to{transform:translateY(-1.5px) rotate(-.6deg)}}
-.fly{width:clamp(30px,3.6vw,56px);left:min(420px,62vw);top:-14px}
+.fly{width:clamp(30px,3.6vw,56px);left:min(420px,62vw);top:calc(-1 * clamp(56px,6.4vw,92px));z-index:5}
 .fly img{animation:flap .5s ease-in-out infinite alternate,bob 6s ease-in-out infinite}
 @keyframes flap{to{scale:.72 1}}
 .skyp{width:clamp(56px,7vw,120px);right:5%;top:calc(-1 * clamp(40px,5vw,80px))}
@@ -357,7 +357,8 @@ footer{border-top:0;padding-bottom:90px!important}
 .gar.g1{left:2.5%}.gar.g2{right:2.5%;animation-delay:-2s}
 @keyframes gsway{from{rotate:-5deg}to{rotate:5deg}}
 .balloon{right:8%!important}
-.boat{width:clamp(60px,7vw,110px);bottom:clamp(44px,5.4vw,78px);left:0;z-index:2}
+#games{padding-bottom:calc(90px + clamp(50px,6vw,90px))}
+.boat{width:clamp(50px,5.6vw,88px);bottom:calc(clamp(30px,4vw,56px) + clamp(16px,1.8vw,24px) - 8px);left:0;z-index:4}
 .boat img{animation:sail 60s linear infinite}
 @keyframes sail{0%{transform:translateX(-15vw) rotate(-3deg)}25%{transform:translateX(22vw) rotate(3deg)}50%{transform:translateX(52vw) rotate(-3deg)}75%{transform:translateX(82vw) rotate(3deg)}100%{transform:translateX(112vw) rotate(-3deg)}}
 .dhol{width:clamp(44px,5vw,80px);right:3%;top:clamp(150px,16vw,230px)}
