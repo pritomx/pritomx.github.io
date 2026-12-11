@@ -236,14 +236,48 @@ body.night .stk.d{opacity:0;translate:0 -40px}body.night .stk.n{opacity:1;transl
 @keyframes kite{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(9deg) translate(6px,-8px)}}
 .bird{width:52px;top:30%;left:0}.bird img{animation:fly 22s linear infinite}
 @keyframes fly{0%{transform:translateX(-10vw) translateY(0)}25%{transform:translateX(25vw) translateY(-20px)}50%{transform:translateX(55vw) translateY(10px)}75%{transform:translateX(80vw) translateY(-15px)}100%{transform:translateX(110vw) translateY(0)}}
-.lant{width:44px}.lant img{animation:rise 7s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(255,170,60,.8))}
-.lant.l1{left:40%;top:30%}.lant.l2{left:56%;top:14%;width:34px}.lant.l2 img{animation-delay:-3s}
 @keyframes rise{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-22px) rotate(4deg)}}
 .tw{width:30px}.tw img{animation:tws 2.4s ease-in-out infinite}
 .tw.t1{left:30%;top:12%}.tw.t2{left:8%;top:28%;width:22px}.tw.t2 img{animation-delay:-1.2s}
 @keyframes tws{50%{transform:scale(.6) rotate(20deg);opacity:.5}}
 .studio .stk{width:56px;right:6%;top:30px}
 .studio .stk img{animation:rise 5s ease-in-out infinite}
+
+/* Muse art UI: every piece has a day (_d) and a night (_n) picture */
+.ico{width:30px;height:30px;object-fit:contain;flex:none}
+.ico.n,body.night .ico.d{display:none}
+body.night .ico.n{display:inline-block}
+.cloud{background:url(img/u_cloud_big_d.webp) center/contain no-repeat;border-radius:0;height:auto!important;aspect-ratio:1.75;opacity:1}
+.cloud.s{background-image:url(img/u_cloud_small_d.webp);aspect-ratio:1.6}
+.cloud::before,.cloud::after{display:none}
+body.night .cloud{background-image:url(img/u_cloud_big_n.webp);opacity:.95}
+body.night .cloud.s{background-image:url(img/u_cloud_small_n.webp)}
+.sunbtn,body.night .sunbtn{background:url(img/ui_sun.webp) center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 0 18px rgba(255,210,80,.75));width:78px;height:78px}
+.sunbtn::before{display:none}
+body.night .sunbtn{background-image:url(img/ui_moon.webp);filter:drop-shadow(0 0 18px rgba(220,230,255,.7))}
+.kicker{display:inline-block;background:url(img/u_ribbon_d.webp) center/100% 100% no-repeat;color:#fff;padding:12px 54px 22px;text-shadow:0 2px 0 rgba(27,37,89,.35);letter-spacing:1.5px}
+.studio .kicker{color:#fff}
+body.night .kicker{background-image:url(img/u_ribbon_n.webp)}
+.game::after{content:"";position:absolute;right:-2px;top:8px;width:86px;height:86px;background:url(img/u_corner_d.webp) top left/contain no-repeat;transform:scaleX(-1);pointer-events:none;opacity:.9}
+body.night .game::after{background-image:url(img/u_corner_n.webp)}
+.chip::before{width:15px;height:15px;border-radius:0;background:url(img/u_badge_d.webp) center/contain no-repeat;vertical-align:-2px}
+body.night .chip::before{background-image:url(img/u_badge_n.webp)}
+.stat b{display:flex;align-items:center;gap:10px}
+.stat .ico{width:44px;height:44px}
+.bunt{position:absolute;left:0;right:0;top:-6px;height:clamp(50px,9vw,120px);pointer-events:none;z-index:3}
+.bunt img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transform-origin:50% 0;animation:flutter 5s ease-in-out infinite;transition:opacity .8s}
+.bunt img.n,body.night .bunt img.d{opacity:0}
+body.night .bunt img.n{opacity:1}
+@keyframes flutter{0%,100%{transform:rotate(-.6deg) scaleY(1)}50%{transform:rotate(.6deg) scaleY(1.06)}}
+#games{position:relative;padding-top:clamp(120px,14vw,190px)}
+footer{position:relative;padding-top:clamp(90px,10vw,140px)}
+/* night lanterns: they float up through the sky and drift side to side */
+.lant{bottom:-80px;top:auto!important;width:44px}
+.lant span{display:block;animation:lrise var(--d,16s) linear infinite;animation-delay:var(--w,0s)}
+.lant img{animation:lsway 3.4s ease-in-out infinite alternate;filter:drop-shadow(0 0 14px rgba(255,170,60,.85))}
+@keyframes lrise{0%{transform:translateY(0);opacity:0}8%{opacity:1}85%{opacity:1}100%{transform:translateY(-118vh);opacity:0}}
+@keyframes lsway{0%{transform:translateX(-22px) rotate(-6deg)}100%{transform:translateX(22px) rotate(6deg)}}
+body:not(.night) .lant span,body:not(.night) .lant img{animation-play-state:paused}
 
 /* pointer: the sticker sits on the mouse, a short trail drags behind */
 body.hidecur,body.hidecur *{cursor:none!important}
@@ -303,6 +337,10 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
   .stat,.cha{text-align:center}
   nav a.l.hide{display:none}
 }
+@media (max-width:900px){
+  .sunbtn,body.night .sunbtn{width:54px;height:54px}
+  .kite{left:4%;top:13%;width:46px}
+}
 @media (max-width:520px){
   body{font-size:17px}
   .game{grid-template-columns:76px 1fr;padding:24px 18px 18px}
@@ -334,13 +372,16 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
   <div class="nightsky" id="nightsky" aria-hidden="true"></div>
   <button class="sunbtn" id="sun" type="button" aria-label="The sun. It gets sleepy if you poke it enough."></button>
   <div class="cloud" style="width:180px;height:46px;top:16%;animation-duration:70s;animation-delay:-20s"></div>
-  <div class="cloud" style="width:120px;height:32px;top:38%;animation-duration:55s;animation-delay:-40s"></div>
+  <div class="cloud s" style="width:120px;height:32px;top:38%;animation-duration:55s;animation-delay:-40s"></div>
   <div class="cloud" style="width:220px;height:54px;top:72%;animation-duration:90s;animation-delay:-5s"></div>
 
   <div class="stk d kite" aria-hidden="true"><img src="img/ui_kite.webp" alt=""></div>
   <div class="stk d bird" aria-hidden="true"><img src="img/ui_bird.webp" alt=""></div>
-  <div class="stk n lant l1" aria-hidden="true"><img src="img/ui_lantern.webp" alt=""></div>
-  <div class="stk n lant l2" aria-hidden="true"><img src="img/ui_lantern.webp" alt=""></div>
+  <div class="stk n lant" style="left:38%;width:46px;--d:17s;--w:0s" aria-hidden="true"><span><img src="img/ui_lantern.webp" alt=""></span></div>
+  <div class="stk n lant" style="left:52%;width:34px;--d:21s;--w:-6s" aria-hidden="true"><span><img src="img/ui_lantern.webp" alt=""></span></div>
+  <div class="stk n lant" style="left:64%;width:40px;--d:15s;--w:-11s" aria-hidden="true"><span><img src="img/ui_lantern.webp" alt=""></span></div>
+  <div class="stk n lant" style="left:24%;width:30px;--d:23s;--w:-15s" aria-hidden="true"><span><img src="img/ui_lantern.webp" alt=""></span></div>
+  <div class="stk n lant" style="left:80%;width:38px;--d:19s;--w:-3s" aria-hidden="true"><span><img src="img/ui_lantern.webp" alt=""></span></div>
   <div class="stk n tw t1" aria-hidden="true"><img src="img/ui_star.webp" alt=""></div>
   <div class="stk n tw t2" aria-hidden="true"><img src="img/ui_star.webp" alt=""></div>
 
@@ -349,7 +390,7 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
     <h1><span class="w">Daydreams</span> <span class="w">you can</span> <span class="w hl">play.</span></h1>
     <p class="lede">AkashKushum is a tiny studio in Dhaka making the games of every adda: Ludu, Carrom, 29 and Teen Patti. Shiny, friendly and made for one more round.</p>
     <div class="ctas">
-      <button class="btn" id="roll" type="button"><svg class="die" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="7" fill="#fff" stroke="#1b2559" stroke-width="3"/><circle cx="10" cy="10" r="2.6" fill="#1b2559"/><circle cx="20" cy="20" r="2.6" fill="#1b2559"/><circle cx="15" cy="15" r="2.6" fill="#1b2559"/></svg>Roll for a game</button>
+      <button class="btn" id="roll" type="button"><img class="ico die d" src="img/u_dice_d.webp" alt=""><img class="ico die n" src="img/u_dice_n.webp" alt="">Roll for a game</button>
       <a class="btn ghost" href="#games">See the games ↓</a>
     </div>
   </div>
@@ -365,6 +406,7 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
 <div class="band" aria-hidden="true"><div id="band"></div></div>
 
 <section id="games">
+  <div class="bunt" aria-hidden="true"><img class="d" src="img/u_bunting_d.webp" alt=""><img class="n" src="img/u_bunting_n.webp" alt=""></div>
   <div class="kicker">The game-night table</div>
   <h2>Pull up a chair.</h2>
   <p class="sub">Four classics from every Bangladeshi rooftop, tea stall and family wedding, rebuilt for your phone. Each card has a little toy. Go on, poke it.</p>
@@ -441,9 +483,9 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
       <h2>Made with many cups of cha.</h2>
       <p class="sub">AkashKushum Studio makes games in Dhaka, Bangladesh, fuelled by late-night bug hunts and a very patient kettle. The games are made for players aged 13 and up.</p>
       <div class="stats">
-        <div class="stat"><b>4</b><span>adda games on the table</span></div>
+        <div class="stat"><b><img class="ico d" src="img/u_badge_d.webp" alt=""><img class="ico n" src="img/u_badge_n.webp" alt="">4</b><span>adda games on the table</span></div>
         
-        <button class="stat cha" id="cha" type="button"><b id="chaN">∞</b><span>cups of cha (tap to brew)</span></button>
+        <button class="stat cha" id="cha" type="button"><b><img class="ico d" src="img/u_cha_d.webp" alt=""><img class="ico n" src="img/u_cha_n.webp" alt=""><span id="chaN">∞</span></b><span>cups of cha (tap to brew)</span></button>
       </div>
       <div class="mama"><button class="btn" id="askmama" type="button">🔮 Ask Mama for advice</button><p class="advice" id="advice" aria-live="polite"></p></div>
     </div>
@@ -451,11 +493,12 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
 </section>
 
 <footer id="hello">
+  <div class="bunt" style="top:-4px" aria-hidden="true"><img class="d" src="img/u_bunting_d.webp" alt=""><img class="n" src="img/u_bunting_n.webp" alt=""></div>
   <div class="hello">
     <h2>Say hi! 👋</h2>
     <div class="links">
-      <a class="btn" href="mailto:support@akashkushum.com">✉ support@akashkushum.com</a>
-      <a class="btn ghost" href="https://play.google.com/store/apps/dev?id=7177646858487969160">Google Play</a>
+      <a class="btn" href="mailto:support@akashkushum.com"><img class="ico d" src="img/u_mail_d.webp" alt=""><img class="ico n" src="img/u_mail_n.webp" alt="">support@akashkushum.com</a>
+      <a class="btn ghost" href="https://play.google.com/store/apps/dev?id=7177646858487969160"><img class="ico d" src="img/u_pad_d.webp" alt=""><img class="ico n" src="img/u_pad_n.webp" alt="">Google Play</a>
     </div>
   </div>
   <div class="legal">
