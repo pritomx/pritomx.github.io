@@ -9,7 +9,7 @@
 <meta property="og:description" content="Ludu, Carrom, 29 and Teen Patti, made with love (and a lot of cha) in Dhaka.">
 <meta property="og:image" content="https://akashkushum.com/img/skyflower.webp">
 <meta name="theme-color" content="#7cc8ff">
-<link rel="icon" href="img/logo.webp">
+<link rel="icon" href="img/logo_d.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
@@ -207,6 +207,7 @@ body.night .hint{background:rgba(255,255,255,.14);color:#fff}
 .ff{position:absolute;left:0;top:0;width:8px;height:8px;border-radius:50%;background:#fff59a;box-shadow:0 0 12px 5px rgba(255,240,120,.75);z-index:4;pointer-events:none;opacity:0;transition:opacity 1.2s}
 body.night .ff{opacity:1}
 nav .brand img.spin{animation:spin .9s var(--pop)}
+.lg.n,body.night .lg.d{display:none!important}body.night .lg.n{display:block!important}
 
 /* day / night theme */
 body{transition:background-color .8s,color .8s}
@@ -503,7 +504,7 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
 
 <div class="open" id="open" aria-hidden="true"><img class="oc l" src="img/u_cloud_big_d.webp" alt=""><img class="oc r" src="img/u_cloud_big_d.webp" alt=""><img class="oc l2" src="img/u_cloud_small_d.webp" alt=""><img class="oc r2" src="img/u_cloud_small_d.webp" alt=""><img class="os" id="openSun" src="img/ui_sun.webp" alt=""></div>
 <nav class="pop p1" aria-label="Main">
-  <a class="brand" href="#top"><img src="img/logo.webp" alt=""><span>AkashKushum</span></a>
+  <a class="brand" href="#top"><img class="lg d" src="img/logo_d.webp" alt=""><img class="lg n" src="img/logo_n.webp" alt=""><span>AkashKushum</span></a>
   <a class="l" href="#games" aria-label="Games"><img class="ico ni d" src="img/u3_pawn_d.webp" alt=""><img class="ico ni n" src="img/u3_pawn_n.webp" alt=""><span data-bn="গেমস">Games</span></a>
   <a class="l hide" href="#studio" aria-label="Studio"><img class="ico ni d" src="img/u3_house_d.webp" alt=""><img class="ico ni n" src="img/u3_house_n.webp" alt=""><span data-bn="স্টুডিও">Studio</span></a>
   <a class="l" href="#hello" aria-label="Say hi"><img class="ico ni d" src="img/u3_chat_d.webp" alt=""><img class="ico ni n" src="img/u3_chat_n.webp" alt=""><span data-bn="হাই বলুন">Say hi</span></a>
@@ -540,7 +541,7 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
   </div>
 
   <div class="flower-wrap pop p3" id="fwrap">
-    <div class="flower" id="flower" title="Boop!"><img src="img/akashkushum.webp" alt="AkashKushum Studio logo: a smiling sun peeking over the clouds" width="560" height="560"></div>
+    <div class="flower" id="flower" title="Boop!"><img class="lg d" src="img/akashkushum_d.webp" alt="AkashKushum Studio logo: a smiling sun peeking over the clouds" width="560" height="560"><img class="lg n" src="img/akashkushum_n.webp" alt="AkashKushum Studio logo: a smiling moon peeking over the night clouds" width="560" height="560"></div>
     <div class="bubble" id="bubble" aria-live="polite"></div>
   </div>
 
@@ -627,7 +628,7 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
   <div class="stk d" aria-hidden="true"><img src="img/ui_lily.webp" alt=""></div>
   <div class="stk n" aria-hidden="true"><img src="img/ui_firefly.webp" alt=""></div>
   <div class="studio-grid">
-    <div class="sun"><div class="stk sw medal" aria-hidden="true"><img class="d" src="img/u4_medal_d.webp" alt=""><img class="n" src="img/u4_medal_n.webp" alt=""></div><img src="img/logo.webp" alt="AkashKushum Studio logo: a smiling sun in the clouds" width="300" height="300"></div>
+    <div class="sun"><div class="stk sw medal" aria-hidden="true"><img class="d" src="img/u4_medal_d.webp" alt=""><img class="n" src="img/u4_medal_n.webp" alt=""></div><img class="lg d" src="img/logo_d.webp" alt="AkashKushum Studio logo: a smiling sun in the clouds" width="300" height="300"><img class="lg n" src="img/logo_n.webp" alt="AkashKushum Studio logo: a smiling moon in the night clouds" width="300" height="300"></div>
     <div>
       <div class="kicker" data-bn="স্টুডিও">The studio</div>
       <h2 data-bn="অনেক কাপ চায়ে তৈরি।">Made with many cups of cha.</h2>
@@ -915,13 +916,13 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
   }
 
   // ---- the logo in the menu is ticklish ----
-  var logoTaps = 0, logoT, logo = document.querySelector('nav .brand img');
+  var logoTaps = 0, logoT, logos = document.querySelectorAll('nav .brand img');
   document.querySelector('nav .brand').addEventListener('click', function(){
     clearTimeout(logoT); logoT = setTimeout(function(){ logoTaps = 0; }, 1500);
     if (++logoTaps < 5) return;
-    logoTaps = 0; logo.classList.remove('spin'); void logo.offsetWidth; logo.classList.add('spin'); found('logo');
+    logoTaps = 0; logos.forEach(function(l){ l.classList.remove('spin'); void l.offsetWidth; l.classList.add('spin'); }); found('logo');
   });
-  logo.addEventListener('animationend', function(){ logo.classList.remove('spin'); });
+  logos.forEach(function(l){ l.addEventListener('animationend', function(){ l.classList.remove('spin'); }); });
 
   // ---- typed words ----
   var typed = '';
