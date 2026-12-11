@@ -299,6 +299,11 @@ html[lang=bn] .kicker{letter-spacing:0}
 .sunbtn .m{filter:drop-shadow(0 0 22px rgba(220,230,255,.75));transform:translate(70vw,-80vh) rotate(60deg);opacity:0}
 body.night .sunbtn .s{transform:translate(70vw,-80vh) rotate(120deg);opacity:0}
 body.night .sunbtn .m{transform:none;opacity:1}
+/* a gentle float: up and down with a little rock (own properties, so the glide in and out still works) */
+@keyframes smvibe{0%,100%{translate:0 0;rotate:-3deg;scale:1}50%{translate:0 -8px;rotate:3deg;scale:1.04}}
+.sunbtn .s{animation:smvibe 5s ease-in-out infinite}
+.sunbtn .m{animation:smvibe 6.5s ease-in-out infinite -2s}
+@media (prefers-reduced-motion:reduce){.sunbtn .sm{animation:none}}
 .kite{width:clamp(32px,4.2vw,68px)}
 .bird{width:clamp(28px,3.4vw,56px)}
 .lant{width:calc(var(--s,1) * clamp(22px,3vw,46px))!important}
