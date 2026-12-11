@@ -242,6 +242,7 @@ body.night .stk.d{opacity:0;translate:0 -40px}body.night .stk.n{opacity:1;transl
 @keyframes tws{50%{transform:scale(.6) rotate(20deg);opacity:.5}}
 .studio .stk{width:56px;right:6%;top:30px}
 .studio .stk img{animation:rise 5s ease-in-out infinite}
+.studio>.stk:not(.sw){right:calc(10px + clamp(54px,7vw,110px) + 2%);top:24px}
 
 /* Muse art UI: every piece has a day (_d) and a night (_n) picture */
 .ico{width:30px;height:30px;object-fit:contain;flex:none}
@@ -304,7 +305,7 @@ body.night .sw img.n{display:block}
 .balloon img{animation:bob 7s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translate(0,0) rotate(-3deg)}50%{transform:translate(-14px,-22px) rotate(3deg)}}
 /* the rickshaw rides along the top of the text band; its wheels turn as it goes */
-.road{position:relative;height:0;z-index:7;transform:rotate(-2deg);margin:0 -20px;pointer-events:none}
+.road{position:relative;top:-30px;height:0;z-index:7;transform:rotate(-2deg);margin:0 -20px;pointer-events:none}
 .rick{position:absolute;left:0;top:calc(var(--rk) * -1 + 7px);--rk:clamp(46px,4.6vw,66px);width:calc(var(--rk) * 1.226);animation:ride 34s linear infinite}
 .rkb{position:relative;aspect-ratio:440/359;animation:bump .45s ease-in-out infinite alternate}
 .rkb img{position:absolute;inset:0;width:100%;height:100%}
@@ -385,13 +386,29 @@ footer{border-top:0;padding-bottom:90px!important}
 .hilsa{width:clamp(30px,3.4vw,54px);right:12%;bottom:10px}
 .hilsa img{animation:jump 6s ease-in-out infinite;opacity:0}
 @keyframes jump{0%,60%{transform:translateY(30px) rotate(40deg);opacity:0}70%{opacity:1}78%{transform:translateY(-40px) rotate(-10deg)}88%{transform:translateY(10px) rotate(-60deg);opacity:1}92%,100%{transform:translateY(30px) rotate(-80deg);opacity:0}}
-/* feedback button, bottom right */
-.fb{position:fixed;right:16px;bottom:16px;z-index:120;display:flex;align-items:center;gap:8px;padding:6px 16px 6px 8px;border-radius:999px;background:#fff;border:2.5px solid var(--ink);box-shadow:0 4px 0 var(--ink);color:var(--ink);font:700 15px var(--disp);text-decoration:none;animation:fbw 6s ease-in-out 3s infinite}
-.fb img{width:40px;height:40px}.fb img.n,body.night .fb img.d{display:none}body.night .fb img.n{display:block}
-body.night .fb{background:#2b356e;color:#fff;border-color:#0a0f2e;box-shadow:0 4px 0 #0a0f2e,0 0 18px rgba(255,210,120,.35)}
-.fb:hover{transform:translateY(-3px) rotate(-3deg)}
-@keyframes fbw{0%,88%,100%{transform:none}91%{transform:rotate(-8deg)}94%{transform:rotate(7deg)}97%{transform:rotate(-4deg)}}
-@media (max-width:600px){.fb span{display:none}.fb{padding:6px}.dhol,.mango,.hilsa,.acn{display:none}.gar{width:18px}.cat{left:auto;right:12%}}
+/* feedback: round button in the menu bar */
+.fbn{width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:#fff;cursor:pointer;padding:3px;display:grid;place-items:center;transition:transform .3s var(--pop);animation:fbw 6s ease-in-out 3s infinite}
+.fbn img{width:30px;height:30px}.fbn img.n,body.night .fbn img.d{display:none}body.night .fbn img.n{display:block}
+body.night .fbn{background:#2b356e}
+.fbn:hover{transform:scale(1.1) rotate(-6deg)}
+@keyframes fbw{0%,88%,100%{transform:none}91%{transform:rotate(-10deg)}94%{transform:rotate(8deg)}97%{transform:rotate(-4deg)}}
+/* the mail box: works without an email app */
+.mbox{position:fixed;inset:0;z-index:180;display:none;place-items:center;background:rgba(15,20,50,.45);padding:16px}
+.mbox.on{display:grid}
+.mcard{position:relative;width:min(420px,100%);background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink);padding:26px 22px 20px;text-align:center;animation:mpop .35s var(--pop)}
+@keyframes mpop{from{transform:scale(.8);opacity:0}}
+body.night .mcard{background:#232c63;color:#fff;border-color:#0a0f2e;box-shadow:0 8px 0 #0a0f2e}
+.mcard>img{width:84px;height:84px;margin:-70px auto 4px;display:block}
+.mcard>img.n,body.night .mcard>img.d{display:none}body.night .mcard>img.n{display:block}
+.mcard h3{margin:0 0 6px;font:700 22px var(--disp)}
+.mcard p{margin:0 0 10px;font-size:15px}
+.mcard .addr{display:inline-block;font-weight:800;font-size:17px;padding:6px 12px;border-radius:12px;background:rgba(255,201,60,.25);margin-bottom:14px;user-select:all}
+.mcard .row{display:grid;gap:10px}
+.mcard .row a,.mcard .row button{display:block;padding:12px;border-radius:999px;border:2.5px solid var(--ink);font:700 15px var(--disp);text-decoration:none;cursor:pointer;color:var(--ink);background:#fff}
+.mcard .row .pri{background:var(--sun)}
+.mcard .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:26px;cursor:pointer;color:inherit}
+@media (max-width:1100px){.dhol{display:none}}
+@media (max-width:600px){.fbn{width:38px;height:38px}.fbn img{width:26px;height:26px}.mango,.hilsa,.acn{display:none}.gar{width:18px}.cat{left:auto;right:12%}}
 
 /* pointer trail: a few little sparkles that pop and fade */
 .spk{position:fixed;left:0;top:0;z-index:199;pointer-events:none;width:var(--z);height:var(--z);margin:calc(var(--z) / -2) 0 0 calc(var(--z) / -2);background:var(--c);
@@ -473,7 +490,7 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
   nav .brand span{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .sw img,.gar,.medal,.fb{animation:none!important}.hilsa{display:none}
+  .sw img,.gar,.medal,.fbn{animation:none!important}.hilsa{display:none}
   .open{display:none}.pop{opacity:1;transform:none}nav.pop{transform:translateX(-50%)}
   .ptr{display:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -489,6 +506,7 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
   <a class="l" href="#games" aria-label="Games"><img class="ico ni d" src="img/u3_pawn_d.webp" alt=""><img class="ico ni n" src="img/u3_pawn_n.webp" alt=""><span data-bn="গেমস">Games</span></a>
   <a class="l hide" href="#studio" aria-label="Studio"><img class="ico ni d" src="img/u3_house_d.webp" alt=""><img class="ico ni n" src="img/u3_house_n.webp" alt=""><span data-bn="স্টুডিও">Studio</span></a>
   <a class="l" href="#hello" aria-label="Say hi"><img class="ico ni d" src="img/u3_chat_d.webp" alt=""><img class="ico ni n" src="img/u3_chat_n.webp" alt=""><span data-bn="হাই বলুন">Say hi</span></a>
+  <button class="fbn" id="fb" type="button" aria-label="Feedback" title="ফিডব্যাক / Feedback"><img class="d" src="img/u5_fb_d.webp" alt=""><img class="n" src="img/u5_fb_n.webp" alt=""></button>
   <button class="lang" id="lang" type="button" aria-label="বাংলা / English">বাং</button>
   <button class="mode" id="mode" type="button" aria-label="Switch to night"><img src="img/ui_moon.webp" alt=""></button>
 </nav>
@@ -623,7 +641,18 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
   </div>
 </section>
 
-<a class="fb" id="fb" href="mailto:support@akashkushum.com?subject=AkashKushum%20website%20feedback"><img class="d" src="img/u5_fb_d.webp" alt=""><img class="n" src="img/u5_fb_n.webp" alt=""><span data-bn="ফিডব্যাক দিন">Feedback</span></a>
+<div class="mbox" id="mbox" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mcard">
+  <button class="x" type="button" id="mx" aria-label="Close">×</button>
+  <img class="d" src="img/u5_fb_d.webp" alt=""><img class="n" src="img/u5_fb_n.webp" alt="">
+  <h3 id="mt" data-bn="আমাদের লিখুন">Write to us</h3>
+  <p data-bn="ফিডব্যাক, বাগ, আইডিয়া বা শুধু হাই: সব পড়ি।">Feedback, a bug, an idea or just hi: we read everything.</p>
+  <span class="addr">support@akashkushum.com</span>
+  <div class="row">
+    <a class="pri" id="mgm" target="_blank" rel="noopener" data-bn="Gmail-এ লিখুন">Write in Gmail</a>
+    <a id="mapp" data-bn="ইমেইল অ্যাপে খুলুন">Open my email app</a>
+    <button type="button" id="mcp" data-bn="ঠিকানা কপি করুন">Copy the address</button>
+  </div>
+</div></div>
 <footer id="hello">
   <div class="kb" aria-hidden="true"><img class="d" src="img/u4_lotus_d.webp" alt=""><img class="n" src="img/u4_lotus_n.webp" alt=""></div>
   <div class="stk sw rooster" aria-hidden="true"><img class="d" src="img/u5_rooster_d.webp" alt=""><img class="n" src="img/u5_rooster_n.webp" alt=""></div><div class="stk sw ffish" aria-hidden="true"><img class="d" src="img/u4_fish_d.webp" alt=""><img class="n" src="img/u4_fish_n.webp" alt=""></div><div class="stk sw hilsa" aria-hidden="true"><img class="d" src="img/u5_hilsa_d.webp" alt=""><img class="n" src="img/u5_hilsa_n.webp" alt=""></div>
@@ -632,7 +661,7 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
   <div class="hello">
     <h2 data-bn="হাই বলুন! 👋">Say hi! 👋</h2>
     <div class="links">
-      <a class="btn" href="mailto:support@akashkushum.com"><img class="ico d" src="img/u_mail_d.webp" alt=""><img class="ico n" src="img/u_mail_n.webp" alt="">support@akashkushum.com</a>
+      <a class="btn" href="mailto:support@akashkushum.com" data-mail="support"><img class="ico d" src="img/u_mail_d.webp" alt=""><img class="ico n" src="img/u_mail_n.webp" alt="">support@akashkushum.com</a>
       <a class="btn ghost" href="https://play.google.com/store/apps/dev?id=7177646858487969160"><img class="ico d" src="img/u_pad_d.webp" alt=""><img class="ico n" src="img/u_pad_n.webp" alt="">Google Play</a>
     </div>
   </div>
@@ -1073,6 +1102,27 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
   var eggTaps = 0;
   document.getElementById('egg').addEventListener('click', function(){ if (++eggTaps >= 10){ eggTaps = 0; rain(60); found('konami'); } });
   setLang(lpref || (inBD ? 'bn' : 'en'), false);
+  // mail box: Gmail, the email app, or copy. A plain mailto does nothing on computers without an email app
+  (function(){
+    var box = document.getElementById('mbox'), to = 'support@akashkushum.com';
+    function open(kind){
+      var sub = kind === 'fb' ? 'AkashKushum website feedback' : 'Hello AkashKushum';
+      document.getElementById('mgm').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + to + '&su=' + encodeURIComponent(sub);
+      document.getElementById('mapp').href = 'mailto:' + to + '?subject=' + encodeURIComponent(sub);
+      box.classList.add('on'); document.getElementById('mgm').focus();
+    }
+    function close(){ box.classList.remove('on'); }
+    document.getElementById('fb').addEventListener('click', function(){ open('fb'); });
+    document.querySelectorAll('[data-mail]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); open('hi'); }); });
+    document.getElementById('mx').addEventListener('click', close);
+    box.addEventListener('click', function(e){ if (e.target === box) close(); });
+    addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+    document.getElementById('mcp').addEventListener('click', function(){
+      var b = this, done = function(){ b.textContent = document.documentElement.lang === 'bn' ? 'কপি হয়েছে ✓' : 'Copied ✓'; };
+      var pick = function(){ var r = document.createRange(); r.selectNodeContents(box.querySelector('.addr')); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); };
+      if (navigator.clipboard) navigator.clipboard.writeText(to).then(done, pick); else pick();   // no clipboard: select it so they can copy
+    });
+  })();
   // opening: full once per visit, after that the page just pops in
   (function(){
     var op = document.getElementById('open'), seen = false;
