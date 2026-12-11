@@ -207,7 +207,7 @@ body.night .hint{background:rgba(255,255,255,.14);color:#fff}
 .ff{position:absolute;left:0;top:0;width:8px;height:8px;border-radius:50%;background:#fff59a;box-shadow:0 0 12px 5px rgba(255,240,120,.75);z-index:4;pointer-events:none;opacity:0;transition:opacity 1.2s}
 body.night .ff{opacity:1}
 nav .brand img.spin{animation:spin .9s var(--pop)}
-.lg.n,body.night .lg.d{display:none!important}body.night .lg.n{display:block!important}
+.lg{transition:opacity 1.2s ease-in-out}.lg.n,body.night .lg.d{opacity:0}body.night .lg.n{opacity:1}nav .brand .lg.n{margin-left:-46px}.flower .lg.n,.sun .lg.n{position:absolute!important;left:0;top:0;width:100%;height:auto}
 
 /* day / night theme */
 body{transition:background-color .8s,color .8s}
