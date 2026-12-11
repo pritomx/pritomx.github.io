@@ -1,4 +1,0 @@
-A 2x1 sprite sheet, two items side by side, each centred in its own half, same size, on a flat solid pure green #00FF00 background, no text, no shadows on the background.
-Left: a cute happy cartoon sun with a round smiling face, rosy cheeks and closed happy eyes, warm golden yellow with soft orange shading and glossy highlight, surrounded by short rounded triangular rays, thick dark navy outline.
-Right: a cute sleepy cartoon crescent moon with a peaceful smiling face, closed eyes and rosy cheek, pale cream yellow with soft shading, wearing a dark blue night cap with a little yellow pom-pom, two tiny yellow stars beside it, thick dark navy outline.
-Children's game sticker style, bold clean shapes, Bangladeshi folk-art warmth, high detail, crisp edges.
