@@ -28,11 +28,12 @@
   <li><b>Crash reports</b>: if the game hits an error, the error text is sent to our server so we can fix it.</li>
   <li><b>Feedback</b> you choose to send from Settings, together with your phone model, Android version and game version.</li>
   <li><b>Your IP address</b>, used only for one hour to limit how many new accounts can be made from one network (to stop abuse).</li>
+  <li><b>A push token</b> (if notifications are on): a code from Google Firebase Cloud Messaging that lets our server send notifications to your phone, stored with your game language. It is deleted when you turn Notifications off in Settings or delete your account.</li>
 </ul>
 
 <h2>What we do not do</h2>
 <ul>
-  <li>We do not sell your data. The only outside party that receives data is the ad provider described under "Ads" below.</li>
+  <li>We do not sell your data. The only outside parties that receive data are the ad provider described under "Ads" and Google Firebase Cloud Messaging, which delivers notifications (see "Notifications").</li>
   <li>We do not collect your location, phone contacts or photos.</li>
 </ul>
 
@@ -43,7 +44,7 @@
 <p>Game data is stored on our own server and sent over an encrypted (TLS) connection. Only AkashKushum Studio can access it.</p>
 
 <h2>Notifications</h2>
-<p>If you allow it, the game shows reminders on your phone (for example, when your free spin is ready). These are planned on your phone; you can turn them off in your phone's settings at any time.</p>
+<p>If you allow it, the game shows reminders on your phone (for example, when your free spin is ready). These are planned on your phone. The game can also send notifications through <b>Google Firebase Cloud Messaging</b> when something happens while the game is closed: a friend request, an accepted request, a table invitation, a message from a player, or a season prize, and at most one reminder a day. For this our server sends Google your push token, the notification text (it can include the other player's name) and the kind of notification; Google handles it under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>. You can turn notifications off in <b>Settings → Notifications</b> (our server then deletes your push token) or in your phone's settings at any time.</p>
 
 <h2>Purchases and ads</h2>
 <p>Coin packs, No Ads and the VIP subscription are bought through Google Play, which handles the payment; we never see your card details. Our server checks Google's purchase receipt and keeps the product you bought on your account. Subscriptions are managed and cancelled in Google Play.</p>
