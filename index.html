@@ -109,6 +109,8 @@ h2{font:700 clamp(36px,5vw,64px)/1 var(--disp);margin:8px 0 14px;letter-spacing:
 .toy .go{font:700 17px var(--disp);background:var(--c);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:9px 20px;box-shadow:0 4px 0 var(--ink);cursor:pointer}
 .toy .go:active{transform:translateY(4px);box-shadow:none}
 .toy .say{font-weight:800;font-size:15px;color:var(--ink2);min-height:1.4em;flex:1 1 140px}
+.chip.live{background:#a8f0b8}
+.game .get{grid-column:1/-1;justify-self:start;font-size:16px;padding:10px 18px;margin-top:12px}
 .small{grid-column:1/-1;font-size:13px;color:var(--ink2);font-weight:700;margin-top:8px}
 .small a{color:var(--ink2)}
 
@@ -583,7 +585,7 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
       <img class="icon" src="img/ludu.webp" alt="Mama Ludu icon" width="110" height="110">
       <h3>Mama Ludu <span class="bn">মামা লুডু</span></h3>
       <span class="chip" data-bn="প্রায় চলে এসেছে · Google Play-তে রিভিউ চলছে">Almost here · in review on Google Play</span>
-      <p class="d" data-bn="বাংলা ধাঁচের চিরচেনা লুডু। অনলাইনে খেলুন, কাজিনদের জন্য প্রাইভেট রুম খুলুন, গুটি কাটুন আর কয়েন জিতুন।">Classic Ludu the Bangla way. Play online, open a private room for your cousins, cut tokens and win coins.</p>
+      <p class="d" data-bn="বাংলা ধাঁচের চিরচেনা লুডু। অনলাইনে খেলুন, কাজিনদের জন্য প্রাইভেট রুম খুলুন, গুটি কাটুন আর কয়েন জিতুন। Google দিয়ে সাইন ইন করলে সব জমা থাকে।">Classic Ludu the Bangla way. Play online, open a private room for your cousins, cut tokens and win coins. Sign in with Google and your progress stays with you.</p>
       <div class="toy">
         <button class="go" type="button" data-toy="ludu" data-bn="রোল!">Roll!</button>
         <div class="mini" id="ludu-die">⚀</div>
@@ -609,13 +611,14 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
     <article class="game" id="g-29" style="--c:#1e8f3a">
       <img class="icon" src="img/29.webp" alt="Mama 29 icon" width="110" height="110">
       <h3>Mama 29 <span class="bn">টুয়েন্টি নাইন</span></h3>
-      <span class="chip" data-bn="শিগগিরই আসছে">Coming soon</span>
-      <p class="d" data-bn="হোস্টেলের প্রতিটি রাতের কার্ড গেম। বড় ডাক দিন, রং ঠিক করুন, আর মনে রাখুন: গোলাম টেক্কাকেও হারায়।">The card game of every hostel night. Bid high, call trumps, and remember: the Jack beats the Ace.</p>
+      <span class="chip live" data-bn="এখন Google Play-তে">Out now on Google Play</span>
+      <p class="d" data-bn="হোস্টেলের প্রতিটি রাতের কার্ড গেম। বড় ডাক দিন, রং ঠিক করুন, আর মনে রাখুন: গোলাম টেক্কাকেও হারায়। অনলাইনে খেলুন, বন্ধুদের জন্য প্রাইভেট রুম খুলুন, আর Google দিয়ে সাইন ইন করে কয়েন নিরাপদ রাখুন।">The card game of every hostel night. Bid high, call trumps, and remember: the Jack beats the Ace. Play online, open a private room for friends, and sign in with Google to keep your coins safe.</p>
       <div class="toy">
         <button class="go" type="button" data-toy="29" data-bn="ডিল">Deal</button>
         <div class="hand fan" id="h29" style="--c:#1e8f3a"></div>
         <span class="say" id="say29" data-bn="গোলাম = ৩, নয় = ২, টেক্কা আর দশ = ১ পয়েন্ট।">J = 3, 9 = 2, A and 10 = 1 point.</span>
       </div>
+      <a class="btn get" href="https://play.google.com/store/apps/details?id=com.akashkushum.mama29" data-bn="Play থেকে নিন">Get it on Play</a>
       <div class="small"><a href="mama29/privacy_policy.html" data-bn="প্রাইভেসি ও টার্মস">Privacy &amp; terms</a> · <a href="mama29/delete.html" data-bn="অ্যাকাউন্ট ডিলিট করুন">Delete my account</a></div>
     </article>
 
@@ -682,11 +685,12 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
     <div class="links">
       <a class="btn" href="mailto:support@akashkushum.com" data-mail="support"><img class="ico d" src="img/u_mail_d.webp" alt=""><img class="ico n" src="img/u_mail_n.webp" alt="">support@akashkushum.com</a>
       <a class="btn ghost" href="https://play.google.com/store/apps/dev?id=7177646858487969160"><img class="ico d" src="img/u_pad_d.webp" alt=""><img class="ico n" src="img/u_pad_n.webp" alt="">Google Play</a>
+      <a class="btn ghost" href="https://www.facebook.com/akashkushumstudio" target="_blank" rel="noopener"><img class="ico" src="img/social_fb.webp" alt="">Facebook</a>
+      <a class="btn ghost" href="https://www.instagram.com/akashkushumstudio/" target="_blank" rel="noopener"><img class="ico" src="img/social_ig.webp" alt="">Instagram</a>
     </div>
   </div>
   <div class="legal">
     <span data-bn="© ২০২৬ আকাশকুসুম স্টুডিও · ঢাকা, বাংলাদেশ">© 2026 AkashKushum Studio · Dhaka, Bangladesh</span>
-    <span>Instagram: shahariar.chowdhory</span>
     <a href="mamaludu/privacy_policy.html" data-bn="মামা লুডু প্রাইভেসি">Mama Ludu privacy</a>
     <a href="mamacarrom/privacy_policy.html" data-bn="মামা ক্যারম প্রাইভেসি">Mama Carrom privacy</a>
     <a href="mama29/privacy_policy.html" data-bn="মামা টুয়েন্টি নাইন প্রাইভেসি">Mama 29 privacy</a>
