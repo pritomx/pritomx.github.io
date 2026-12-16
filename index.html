@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AkashKushum Studio · daydreams you can play</title>
+<title>AkashKushum Studio · let's play together</title>
 <meta name="description" content="AkashKushum Studio: a tiny game studio from Dhaka, Bangladesh, making the games of adda: Ludu, Carrom, 29 and Teen Patti.">
 <link rel="canonical" href="https://akashkushum.com/">
-<meta property="og:title" content="AkashKushum Studio · daydreams you can play">
+<meta property="og:title" content="AkashKushum Studio · let's play together">
 <meta property="og:description" content="Ludu, Carrom, 29 and Teen Patti, made with love (and a lot of cha) in Dhaka.">
 <meta property="og:image" content="https://akashkushum.com/img/skyflower.webp">
 <meta name="theme-color" content="#7cc8ff">
@@ -110,6 +110,8 @@ h2{font:700 clamp(36px,5vw,64px)/1 var(--disp);margin:8px 0 14px;letter-spacing:
 .toy .go:active{transform:translateY(4px);box-shadow:none}
 .toy .say{font-weight:800;font-size:15px;color:var(--ink2);min-height:1.4em;flex:1 1 140px}
 .chip.live{background:#a8f0b8}
+.game .cheer{grid-column:1/-1;margin:16px 0 0;font:700 21px/1.3 var(--disp)}
+.game .cheer:empty{display:none}
 .game .get{grid-column:1/-1;justify-self:start;font-size:16px;padding:10px 18px;margin-top:12px}
 .small{grid-column:1/-1;font-size:13px;color:var(--ink2);font-weight:700;margin-top:8px}
 .small a{color:var(--ink2)}
@@ -552,7 +554,7 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
 
   <div class="copy">
     <div class="word pop p2"><span class="bn">আকাশকুসুম</span><small data-bn="(বি.) আকাশের ফুল:<br>এমন স্বপ্ন, যা সত্যি হওয়ার নয়">(n.) a flower in the sky:<br>a daydream too wild to be real</small></div>
-    <h1 class="pop p3" data-bn="<span class=&quot;w&quot;>স্বপ্ন,</span> <span class=&quot;w&quot;>যা খেলা</span> <span class=&quot;w hl&quot;>যায়।</span>"><span class="w">Daydreams</span> <span class="w">you can</span> <span class="w hl">play.</span></h1>
+    <h1 class="pop p3" data-bn="<span class=&quot;w&quot;>চলো,</span> <span class=&quot;w&quot;>একসাথে</span> <span class=&quot;w hl&quot;>খেলি।</span>"><span class="w">Come,</span> <span class="w">let's play</span> <span class="w hl">together.</span></h1>
     <p class="lede pop p4" data-bn="আকাশকুসুম ঢাকার ছোট্ট একটি স্টুডিও। আমরা বানাই আড্ডার সব গেম: লুডু, ক্যারম, টুয়েন্টি নাইন আর তিন পাত্তি। ঝকঝকে, আপন, আর &quot;আরেক রাউন্ড&quot; খেলার জন্যই তৈরি।">AkashKushum is a tiny studio in Dhaka making the games of every adda: Ludu, Carrom, 29 and Teen Patti. Shiny, friendly and made for one more round.</p>
     <div class="ctas pop p5">
       <button class="btn" id="roll" type="button"><img class="ico die d" src="img/u_dice_d.webp" alt=""><img class="ico die n" src="img/u_dice_n.webp" alt=""><span data-bn="একটা গেম বেছে দিন">Roll for a game</span></button>
@@ -619,7 +621,8 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
         <div class="hand fan" id="h29" style="--c:#1e8f3a"></div>
         <span class="say" id="say29" data-bn="গোলাম = ৩, নয় = ২, টেক্কা আর দশ = ১ পয়েন্ট।">J = 3, 9 = 2, A and 10 = 1 point.</span>
       </div>
-      <a class="btn get" href="https://play.google.com/store/apps/details?id=com.akashkushum.mama29" data-bn="Play থেকে নিন">Get it on Play</a>
+      <p class="cheer" id="cheer29" aria-live="polite" data-bn=""></p>
+      <a class="btn get" id="get29" href="https://play.google.com/store/apps/details?id=com.akashkushum.mama29" data-bn="Play থেকে নিন">Get it on Play</a>
       <div class="small"><a href="mama29/privacy_policy.html" data-bn="প্রাইভেসি ও টার্মস">Privacy &amp; terms</a></div>
     </article>
 
@@ -1103,12 +1106,18 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
     for (var i = deck.length - 1; i > 0; i--){ var j = rnd(i + 1), t = deck[i]; deck[i] = deck[j]; deck[j] = t; }
     return deck.slice(0, n);
   }
+  function say2(id, t){ var el = document.getElementById(id); el.dataset.en = t[0]; el.dataset.bn = t[1]; el.textContent = L(t[0], t[1]); }
   function twentynine(e){
     var cards = draw(['J','9','A','10','K','Q','8','7'], 4), pts = { J:3, '9':2, A:1, '10':1 }, sum = 0;
     cards.forEach(function(c){ sum += pts[c.r] || 0; });
     deal(h29, cards, function(){
       document.getElementById('say29').textContent = L(sum + ' point' + (sum === 1 ? '' : 's'), num(sum) + ' পয়েন্ট') + (sum >= 6 ? L('. Bid big! 🔥', '। বড় ডাক দিন! 🔥') : sum >= 3 ? L('. Not bad!', '। মন্দ না!') : L('. Pass, maybe? 😅', '। পাস দেবেন নাকি? 😅'));
       if (sum >= 6) burst(e.clientX, e.clientY);
+      // after a hand: a warm line, and the button leads on to the real game
+      say2('cheer29', sum >= 6 ? ['A hand like this deserves a real table.', 'এমন হাত পেলে খেলতে বসতেই হয়!'] :
+        sum >= 3 ? ['This is only the first hand. The real game is waiting.', 'এ তো কেবল প্রথম হাত। আসল খেলা এখনো বাকি।'] :
+        ['Great players win with ordinary cards too. Your turn.', 'সাধারণ তাসেও খেলা জেতা যায়। এবার আপনার পালা।']);
+      say2('get29', ['Continue in Play Store →', 'Play Store-এ খেলা চালিয়ে যান →']);
     });
   }
   var ORDER = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
