@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AkashKushum Studio · let's play together</title>
-<meta name="description" content="AkashKushum Studio: a tiny game studio from Dhaka, Bangladesh, making the games of adda: Ludu, Carrom, 29 and Teen Patti.">
+<meta name="description" content="AkashKushum Studio: a tiny game studio from Dhaka, Bangladesh, making the games of adda: Ludu, Carrom, 29 and Teen Patti. All four are free on Google Play, with online play, private rooms and Bangla.">
 <link rel="canonical" href="https://akashkushum.com/">
 <meta property="og:title" content="AkashKushum Studio · let's play together">
 <meta property="og:description" content="Ludu, Carrom, 29 and Teen Patti, made with love (and a lot of cha) in Dhaka.">
@@ -526,6 +526,18 @@ nav .get{font:700 15px var(--disp);text-decoration:none;color:var(--ink);backgro
 /* calmer page (owner, 17 Dec): the sun, the logo, the clouds, the kite and the night stars move; the rest of the art holds still */
 .sw img,.gar,.medal,.fbn,.hero h1 .w,.band div,.rick,.rkb,.wh,.tw img,.studio .stk img,.studio .sun,.chip::before{animation:none!important}
 .hilsa,.lant{display:none}
+
+.feat{grid-column:1/-1;list-style:none;margin:10px 0 4px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.feat li{font:700 12.5px var(--disp);padding:4px 10px;border-radius:999px;border:2px solid var(--ink);background:#fff7dc;color:var(--ink)}
+.watch{margin:34px auto 0;max-width:760px;text-align:center}
+.watch h3{font:700 26px var(--disp);margin:0 0 4px}
+.watch .wsub{margin:0 0 14px;color:var(--ink2);font-weight:700}
+.wrow{display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+.wv{position:relative;display:block;width:180px;border:3px solid var(--ink);border-radius:var(--r);box-shadow:0 8px 0 var(--ink);overflow:hidden;background:#0b3a22;transition:transform .2s var(--pop)}
+.wv:hover{transform:translateY(-4px) rotate(-1deg)}
+.wv img{display:block;width:100%;height:auto}
+.wv .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--sun);border:3px solid var(--ink);display:grid;place-items:center;font-size:22px;padding-left:4px;color:var(--ink)}
+.wv b{position:absolute;left:8px;top:8px;font:700 12px var(--disp);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:2px 9px;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -602,6 +614,7 @@ nav .get{font:700 15px var(--disp);text-decoration:none;color:var(--ink);backgro
         <span class="say" id="say29" data-bn="গোলাম = ৩, নয় = ২, টেক্কা আর দশ = ১ পয়েন্ট।">J = 3, 9 = 2, A and 10 = 1 point.</span>
       </div>
       <p class="cheer" id="cheer29" aria-live="polite" data-bn=""></p>
+      <ul class="feat"><li data-bn="অনলাইনে বিড আর ট্রাম্প">Online bidding and trumps</li><li data-bn="বন্ধুদের জন্য প্রাইভেট রুম">Private rooms for friends</li><li data-bn="মজার ক্লিপ, টমেটো আর চাকা">Fun clips, tomatoes and the wheel</li><li data-bn="Google দিয়ে সাইন ইন">Sign in with Google</li><li data-bn="ইংরেজি + বাংলা">English + Bangla</li></ul>
       <a class="btn get" id="get29" href="https://play.google.com/store/apps/details?id=com.akashkushum.mama29" data-bn="Play থেকে নিন">Get it on Play</a>
       <div class="small"><a href="mama29/privacy_policy.html" data-bn="প্রাইভেসি ও টার্মস">Privacy &amp; terms</a></div>
     </article>
@@ -617,6 +630,7 @@ nav .get{font:700 15px var(--disp);text-decoration:none;color:var(--ink);backgro
         <div class="track" id="ludu-track"><b></b><b></b><b class="star">★</b><b></b><b></b><b></b><b></b><b></b><span class="tk">★</span></div>
         <span class="say" id="ludu-say" data-bn="ছক্কা পড়লে আরেকবার রোল।">Six gets you another roll.</span>
       </div>
+      <ul class="feat"><li data-bn="অনলাইনে ২ বা ৪ জন">2 or 4 players online</li><li data-bn="কোড দিয়ে প্রাইভেট রুম">Private rooms with a code</li><li data-bn="কম্পিউটারের সাথে খেলুন">Play the computer</li><li data-bn="পাওয়ার-আপ: শিল্ড, ডাবল ডাইস, নম্বর বাছাই">Power-ups: shield, double dice, pick a number</li><li data-bn="সাপ্তাহিক লিগ আর পুরস্কার">Weekly league and prizes</li><li data-bn="বন্ধু আর চ্যাট">Friends and chat</li><li data-bn="ইংরেজি + বাংলা">English + Bangla</li></ul>
       <a class="btn get" href="https://play.google.com/store/apps/details?id=com.akashkushum.mamaludu" data-bn="Play থেকে নিন">Get it on Play</a>
       <div class="small"><a href="mamaludu/privacy_policy.html" data-bn="প্রাইভেসি ও টার্মস">Privacy &amp; terms</a></div>
     </article>
@@ -631,6 +645,7 @@ nav .get{font:700 15px var(--disp);text-decoration:none;color:var(--ink);backgro
         <div class="board" id="carrom-board"><span class="cn"></span><span class="cn q"></span><span class="st"></span></div>
         <span class="say" id="carrom-say">Pocketed: 0</span>
       </div>
+      <ul class="feat"><li data-bn="বন্ধুদের জন্য প্রাইভেট রুম">Private rooms for friends</li><li data-bn="গেস্ট, Google বা ই-মেইলে সাইন ইন">Guest, Google or e-mail sign-in</li><li data-bn="১৫ দিনের সিজন">15-day seasons</li><li data-bn="অ্যাচিভমেন্ট আর ডেইলি স্ট্রিক">Achievements and daily streak</li><li data-bn="ইংরেজি + বাংলা">English + Bangla</li></ul>
       <a class="btn get" href="https://play.google.com/store/apps/details?id=com.akashkushum.mamacarrom" data-bn="Play থেকে নিন">Get it on Play</a>
       <div class="small"><a href="mamacarrom/privacy_policy.html" data-bn="প্রাইভেসি ও টার্মস">Privacy &amp; terms</a></div>
     </article>
@@ -645,11 +660,20 @@ nav .get{font:700 15px var(--disp);text-decoration:none;color:var(--ink);backgro
         <div class="hand" id="htp" style="--c:#7a3cc8"></div>
         <span class="say" id="saytp" data-bn="একই রকম তিনটা মানে ট্রেইল!">Three of a kind is a trail!</span>
       </div>
+      <ul class="feat"><li data-bn="ক্লাসিক, মুফলিস, AK47, জোকার, লো জোকার, ৯৯৯">Classic, Muflis, AK47, Joker, Low Joker, 999</li><li data-bn="প্রতি টেবিলে পাঁচটি চেয়ার">Five chairs at every table</li><li data-bn="বন্ধুদের জন্য প্রাইভেট টেবিল">Private tables for friends</li><li data-bn="শুধু মজার কয়েন, ক্যাশ-আউট নেই">Fun coins only, no cash-out</li><li data-bn="ইংরেজি + বাংলা">English + Bangla</li></ul>
       <a class="btn get" href="https://play.google.com/store/apps/details?id=com.akashkushum.mamateenpatti" data-bn="Play থেকে নিন">Get it on Play</a>
       <div class="small"><a href="mamateenpatti/privacy_policy.html" data-bn="প্রাইভেসি ও টার্মস">Privacy &amp; terms</a></div>
     </article>
   </div>
 
+  <div class="watch">
+    <h3 data-bn="দেখুন: মামা লুডু অনলাইন">Watch: Mama Ludu Online</h3>
+    <p class="wsub" data-bn="২৫ সেকেন্ডে পুরো খেলা। ট্যাপ করলে ভিডিও চলবে।">The whole game in 25 seconds. Tap to play.</p>
+    <div class="wrow">
+      <a class="wv" href="https://www.youtube.com/shorts/WpUpTPSCnFg" target="_blank" rel="noopener" data-yt="WpUpTPSCnFg"><img src="img/watch_ludu_en.webp" alt="Mama Ludu Online video, English" width="180" height="320" loading="lazy"><span class="pl" aria-hidden="true">&#9654;</span><b>English</b></a>
+      <a class="wv" href="https://www.youtube.com/shorts/vSA5-De2Tj0" target="_blank" rel="noopener" data-yt="vSA5-De2Tj0"><img src="img/watch_ludu_bn.webp" alt="মামা লুডু অনলাইন ভিডিও, বাংলা" width="180" height="320" loading="lazy"><span class="pl" aria-hidden="true">&#9654;</span><b>বাংলা</b></a>
+    </div>
+  </div>
   <div class="also">
     <img src="img/chakma.webp" alt="Learn Chakma With Me icon" width="74" height="74">
     <div><h4>Learn Chakma With Me</h4><p data-bn="এখানেই তৈরি: চাকমা লিপি আর শব্দ শিখুন, একটা একটা সহজ লেসনে।">Also grown here: learn the Chakma script and words, one friendly lesson at a time.</p></div>
