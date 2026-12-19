@@ -94,6 +94,7 @@ h2{font:700 clamp(36px,5vw,64px)/1 var(--disp);margin:8px 0 14px;letter-spacing:
 .game{position:relative;border:3px solid var(--ink);border-radius:var(--r);background:#fff;box-shadow:0 8px 0 var(--ink);padding:28px 24px 22px;display:grid;
   grid-template-columns:110px 1fr;gap:6px 20px;align-content:start;transition:transform .25s var(--pop),box-shadow .25s;overflow:hidden}
 .game:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 14px 0 var(--ink)}
+.game,.also{cursor:pointer}.game .toy{cursor:default}
 .game:nth-child(even):hover{transform:translateY(-6px) rotate(.6deg)}
 .game.picked{animation:picked 1.2s var(--pop);outline:6px solid var(--sun);outline-offset:4px}
 @keyframes picked{0%{transform:scale(1)}20%{transform:scale(1.05) rotate(-2deg)}40%{transform:scale(1.03) rotate(2deg)}60%{transform:scale(1.04) rotate(-1deg)}100%{transform:none}}
@@ -1236,6 +1237,14 @@ body.night .pmenu a:hover{color:var(--ink)}
     if (still || seen){ op.remove(); op = null; document.body.classList.add('ready'); return; }
     op.addEventListener('click', go); setTimeout(go, 1000);
   })();
+  // The whole game card opens its Play page; links, buttons and the little toy keep their own clicks.
+  document.querySelectorAll('.game, .also').forEach(function(c){
+    var play = c.querySelector('a[href*="play.google.com/store/apps/details"]'); if (!play) return;
+    c.addEventListener('click', function(e){
+      if (e.target.closest('a, button, .toy') || String(getSelection())) return;
+      location.href = play.href;
+    });
+  });
 })();
 </script>
 </body>
