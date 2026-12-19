@@ -105,7 +105,6 @@ h2{font:700 clamp(36px,5vw,64px)/1 var(--disp);margin:8px 0 14px;letter-spacing:
 .chip{display:inline-block;font:700 13px var(--disp);letter-spacing:.5px;padding:5px 12px;border-radius:999px;border:2px solid var(--ink);background:#ffe7a3;align-self:start;justify-self:start}
 .chip::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:7px;animation:pulse 1.2s infinite}
 @keyframes pulse{50%{opacity:.2}}
-.game p.d{grid-column:1/-1;margin:12px 0 4px;color:var(--ink2);font-weight:700}
 .toy{grid-column:1/-1;background:color-mix(in srgb,var(--c) 8%,#fff);border:0;border-radius:20px;padding:16px;display:flex;align-items:center;gap:14px 16px;min-height:120px;flex-wrap:wrap}
 .toy .go{font:700 17px var(--disp);background:var(--c);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:9px 20px;box-shadow:0 4px 0 var(--ink);cursor:pointer}
 .toy .go:active{transform:translateY(4px);box-shadow:none}
@@ -528,8 +527,6 @@ nav .get{font:700 15px var(--disp);text-decoration:none;color:var(--ink);backgro
 .sw img,.gar,.medal,.fbn,.hero h1 .w,.band div,.rick,.rkb,.wh,.tw img,.studio .stk img,.studio .sun,.chip::before{animation:none!important}
 .hilsa,.lant{display:none}
 
-.feat{grid-column:1/-1;list-style:none;margin:10px 0 4px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.feat li{font:700 12.5px var(--disp);padding:4px 10px;border-radius:999px;border:2px solid var(--ink);background:#fff7dc;color:var(--ink)}
 .watch{margin:34px auto 0;max-width:760px;text-align:center}
 .watch h3{font:700 26px var(--disp);margin:0 0 4px}
 .watch .wsub{margin:0 0 14px;color:var(--ink2);font-weight:700}
@@ -542,12 +539,16 @@ nav .get{font:700 15px var(--disp);text-decoration:none;color:var(--ink);backgro
 
 .game{display:flex;flex-direction:column;align-content:normal}
 .game .gh{display:grid;grid-template-columns:110px 1fr;gap:6px 20px;align-content:start}
-.game p.d{margin:12px 0 4px}
 .game .toy{margin-top:6px}
-.game .feat{margin:10px 0 4px}
 .game .gf{margin-top:auto;padding-top:12px}
 .game .gbtns{display:flex;flex-wrap:wrap;gap:10px}
 .game .gf .get,.game .gf .trailer{margin-top:0;font-size:16px;padding:10px 18px}
+.game .banner{display:block;width:100%;height:auto;margin:14px 0 2px;border:3px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);background:#1d2450}
+.game .gf .get{font-size:18px;padding:12px 22px}
+.game .get::after{content:'→';display:inline-block;margin-left:8px;animation:nudge 1.1s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.game .get::after{animation:none}}
+@media (max-width:440px){.game .gf .get,.game .gf .trailer{font-size:15px;padding:10px 14px}.game .get::after{margin-left:6px}.game .gbtns{gap:8px}}
 .game .gf .small{margin-top:10px}
 .btn.trailer{background:#fff}
 body.night .btn.trailer{background:#2a3470;color:#fff;border-color:#050920;box-shadow:0 6px 0 #050920}
@@ -631,43 +632,40 @@ body.night .pmenu a:hover{color:var(--ink)}
       <div class="gh"><img class="icon" src="img/29.webp" alt="Mama 29 icon" width="110" height="110">
       <h3>Mama 29 <span class="bn">টুয়েন্টি নাইন</span></h3>
       <a class="chip live" href="https://play.google.com/store/apps/details?id=com.akashkushum.mama29" data-bn="এখন Google Play-তে">Out now on Google Play</a></div>
-      <p class="d" data-bn="হোস্টেলের প্রতিটি রাতের কার্ড গেম। বড় ডাক দিন, রং ঠিক করুন, আর মনে রাখুন: গোলাম টেক্কাকেও হারায়। অনলাইনে খেলুন, বন্ধুদের জন্য প্রাইভেট রুম খুলুন, আর Google দিয়ে সাইন ইন করে কয়েন নিরাপদ রাখুন।">The card game of every hostel night. Bid high, call trumps, and remember: the Jack beats the Ace. Play online, open a private room for friends, and sign in with Google to keep your coins safe.</p>
+      <img class="banner" src="img/feat_29_en.webp" data-src-bn="img/feat_29_bn.webp" alt="Mama 29" width="1024" height="500" loading="lazy">
       <div class="toy">
         <button class="go" type="button" data-toy="29" data-bn="ডিল">Deal</button>
         <div class="hand fan" id="h29" style="--c:#1e8f3a"></div>
         <span class="say" id="say29" data-bn="গোলাম = ৩, নয় = ২, টেক্কা আর দশ = ১ পয়েন্ট।">J = 3, 9 = 2, A and 10 = 1 point.</span>
       </div>
       <p class="cheer" id="cheer29" aria-live="polite" data-bn=""></p>
-      <ul class="feat"><li data-bn="অনলাইনে বিড আর ট্রাম্প">Online bidding and trumps</li><li data-bn="বন্ধুদের জন্য প্রাইভেট রুম">Private rooms for friends</li><li data-bn="মজার ক্লিপ, টমেটো আর চাকা">Fun clips, tomatoes and the wheel</li><li data-bn="Google দিয়ে সাইন ইন">Sign in with Google</li><li data-bn="ইংরেজি + বাংলা">English + Bangla</li></ul>
-      <div class="gf"><div class="gbtns"><a class="btn get" id="get29" href="https://play.google.com/store/apps/details?id=com.akashkushum.mama29" data-bn="Play থেকে নিন">Get it on Play</a><a class="btn trailer" href="https://www.youtube.com/shorts/ljsaAlm8PBs" data-href-bn="https://www.youtube.com/shorts/30WhLA2kApc" target="_blank" rel="noopener" data-bn="&#9654; ট্রেলারের জন্য এখানে ক্লিক করুন">&#9654; Click here for the trailer</a></div><div class="small"><a href="mama29/privacy_policy.html" data-bn="প্রাইভেসি ও টার্মস">Privacy &amp; terms</a></div></div>
+      <div class="gf"><div class="gbtns"><a class="btn get" id="get29" href="https://play.google.com/store/apps/details?id=com.akashkushum.mama29" data-bn="Play থেকে নিন">Get it on Play</a><a class="btn trailer" href="https://www.youtube.com/shorts/ljsaAlm8PBs" data-href-bn="https://www.youtube.com/shorts/30WhLA2kApc" target="_blank" rel="noopener" data-bn="&#9654; ট্রেলার">&#9654; Trailer</a></div><div class="small"><a href="mama29/privacy_policy.html" data-bn="প্রাইভেসি ও টার্মস">Privacy &amp; terms</a></div></div>
     </article>
 
     <article class="game" id="g-ludu" style="--c:var(--red)">
       <div class="gh"><img class="icon" src="img/ludu.webp" alt="Mama Ludu icon" width="110" height="110">
       <h3>Mama Ludu <span class="bn">মামা লুডু</span></h3>
       <a class="chip live" href="https://play.google.com/store/apps/details?id=com.akashkushum.mamaludu" data-bn="এখন Google Play-তে">Out now on Google Play</a></div>
-      <p class="d" data-bn="বাংলা ধাঁচের চিরচেনা লুডু। অনলাইনে খেলুন, কাজিনদের জন্য প্রাইভেট রুম খুলুন, গুটি কাটুন আর কয়েন জিতুন। Google দিয়ে সাইন ইন করলে সব জমা থাকে।">Classic Ludu the Bangla way. Play online, open a private room for your cousins, cut tokens and win coins. Sign in with Google and your progress stays with you.</p>
+      <img class="banner" src="img/feat_ludu_en.webp" data-src-bn="img/feat_ludu_bn.webp" alt="Mama Ludu" width="1024" height="500" loading="lazy">
       <div class="toy">
         <button class="go" type="button" data-toy="ludu" data-bn="রোল!">Roll!</button>
         <div class="mini" id="ludu-die">⚀</div>
         <div class="track" id="ludu-track"><b></b><b></b><b class="star">★</b><b></b><b></b><b></b><b></b><b></b><span class="tk">★</span></div>
         <span class="say" id="ludu-say" data-bn="ছক্কা পড়লে আরেকবার রোল।">Six gets you another roll.</span>
       </div>
-      <ul class="feat"><li data-bn="অনলাইনে ২ বা ৪ জন">2 or 4 players online</li><li data-bn="কোড দিয়ে প্রাইভেট রুম">Private rooms with a code</li><li data-bn="কম্পিউটারের সাথে খেলুন">Play the computer</li><li data-bn="পাওয়ার-আপ: শিল্ড, ডাবল ডাইস, নম্বর বাছাই">Power-ups: shield, double dice, pick a number</li><li data-bn="সাপ্তাহিক লিগ আর পুরস্কার">Weekly league and prizes</li><li data-bn="বন্ধু আর চ্যাট">Friends and chat</li><li data-bn="ইংরেজি + বাংলা">English + Bangla</li></ul>
-      <div class="gf"><div class="gbtns"><a class="btn get" href="https://play.google.com/store/apps/details?id=com.akashkushum.mamaludu" data-bn="Play থেকে নিন">Get it on Play</a><a class="btn trailer" href="https://www.youtube.com/shorts/WpUpTPSCnFg" data-href-bn="https://www.youtube.com/shorts/vSA5-De2Tj0" target="_blank" rel="noopener" data-bn="&#9654; ট্রেলারের জন্য এখানে ক্লিক করুন">&#9654; Click here for the trailer</a></div><div class="small"><a href="mamaludu/privacy_policy.html" data-bn="প্রাইভেসি ও টার্মস">Privacy &amp; terms</a></div></div>
+      <div class="gf"><div class="gbtns"><a class="btn get" href="https://play.google.com/store/apps/details?id=com.akashkushum.mamaludu" data-bn="Play থেকে নিন">Get it on Play</a><a class="btn trailer" href="https://www.youtube.com/shorts/WpUpTPSCnFg" data-href-bn="https://www.youtube.com/shorts/vSA5-De2Tj0" target="_blank" rel="noopener" data-bn="&#9654; ট্রেলার">&#9654; Trailer</a></div><div class="small"><a href="mamaludu/privacy_policy.html" data-bn="প্রাইভেসি ও টার্মস">Privacy &amp; terms</a></div></div>
     </article>
 
     <article class="game" id="g-carrom" style="--c:#15a37c">
       <div class="gh"><img class="icon" src="img/carrom.webp" alt="Mama Carrom icon" width="110" height="110">
       <h3>Mama Carrom <span class="bn">মামা ক্যারম</span></h3>
       <a class="chip live" href="https://play.google.com/store/apps/details?id=com.akashkushum.mamacarrom" data-bn="এখন Google Play-তে">Out now on Google Play</a></div>
-      <p class="d" data-bn="কাঠের বোর্ড, পাউডার আর সেই খট্ শব্দ। স্ট্রাইকার মারুন, রানি পকেটে ফেলুন, তারপর কভার করুন।">The wooden board, the powder, the satisfying clack. Flick, pocket the queen, then cover her.</p>
+      <img class="banner" src="img/feat_carrom_en.webp" data-src-bn="img/feat_carrom_bn.webp" alt="Mama Carrom" width="1024" height="500" loading="lazy">
       <div class="toy">
         <button class="go" type="button" data-toy="carrom" data-bn="ফ্লিক!">Flick!</button>
         <div class="board" id="carrom-board"><span class="cn"></span><span class="cn q"></span><span class="st"></span></div>
         <span class="say" id="carrom-say">Pocketed: 0</span>
       </div>
-      <ul class="feat"><li data-bn="বন্ধুদের জন্য প্রাইভেট রুম">Private rooms for friends</li><li data-bn="গেস্ট, Google বা ই-মেইলে সাইন ইন">Guest, Google or e-mail sign-in</li><li data-bn="১৫ দিনের সিজন">15-day seasons</li><li data-bn="অ্যাচিভমেন্ট আর ডেইলি স্ট্রিক">Achievements and daily streak</li><li data-bn="ইংরেজি + বাংলা">English + Bangla</li></ul>
       <div class="gf"><div class="gbtns"><a class="btn get" href="https://play.google.com/store/apps/details?id=com.akashkushum.mamacarrom" data-bn="Play থেকে নিন">Get it on Play</a></div><div class="small"><a href="mamacarrom/privacy_policy.html" data-bn="প্রাইভেসি ও টার্মস">Privacy &amp; terms</a></div></div>
     </article>
 
@@ -675,13 +673,12 @@ body.night .pmenu a:hover{color:var(--ink)}
       <div class="gh"><img class="icon" src="img/teenpatti.webp" alt="Mama Teen Patti icon" width="110" height="110">
       <h3>Mama Teen Patti <span class="bn">তিন পাত্তি</span></h3>
       <a class="chip live" href="https://play.google.com/store/apps/details?id=com.akashkushum.mamateenpatti" data-bn="এখন Google Play-তে">Out now on Google Play</a></div>
-      <p class="d" data-bn="তিনটি তাস, বুকে ধুকপুক। ব্লাইন্ড খেলুন, হাত দেখুন, প্রাইভেট টেবিলে বন্ধুদের ধোঁকা দিন। শুধুই মজার কয়েনে।">Three cards, big nerves. Play blind, see your hand, and bluff your friends at the private table. For fun coins only.</p>
+      <img class="banner" src="img/feat_tp_en.webp" data-src-bn="img/feat_tp_bn.webp" alt="Mama Teen Patti" width="1024" height="500" loading="lazy">
       <div class="toy">
         <button class="go" type="button" data-toy="tp" data-bn="ডিল">Deal</button>
         <div class="hand" id="htp" style="--c:#7a3cc8"></div>
         <span class="say" id="saytp" data-bn="একই রকম তিনটা মানে ট্রেইল!">Three of a kind is a trail!</span>
       </div>
-      <ul class="feat"><li data-bn="ক্লাসিক, মুফলিস, AK47, জোকার, লো জোকার, ৯৯৯">Classic, Muflis, AK47, Joker, Low Joker, 999</li><li data-bn="প্রতি টেবিলে পাঁচটি চেয়ার">Five chairs at every table</li><li data-bn="বন্ধুদের জন্য প্রাইভেট টেবিল">Private tables for friends</li><li data-bn="শুধু মজার কয়েন, ক্যাশ-আউট নেই">Fun coins only, no cash-out</li><li data-bn="ইংরেজি + বাংলা">English + Bangla</li></ul>
       <div class="gf"><div class="gbtns"><a class="btn get" href="https://play.google.com/store/apps/details?id=com.akashkushum.mamateenpatti" data-bn="Play থেকে নিন">Get it on Play</a></div><div class="small"><a href="mamateenpatti/privacy_policy.html" data-bn="প্রাইভেসি ও টার্মস">Privacy &amp; terms</a></div></div>
     </article>
   </div>
@@ -797,12 +794,14 @@ body.night .pmenu a:hover{color:var(--ink)}
   var langBtn = document.getElementById('lang'), lang = 'en';
   document.querySelectorAll('[data-bn]').forEach(function(el){ el.dataset.en = el.innerHTML; });
   document.querySelectorAll('[data-href-bn]').forEach(function(el){ el.dataset.hrefEn = el.getAttribute('href'); });
+  document.querySelectorAll('[data-src-bn]').forEach(function(el){ el.dataset.srcEn = el.getAttribute('src'); });
   function L(en, b){ return lang === 'bn' ? b : en; }
   function num(n){ return lang === 'bn' ? String(n).replace(/[0-9]/g, function(d){ return '০১২৩৪৫৬৭৮৯'[d]; }) : String(n); }
   function setLang(l, save){
     lang = l; document.documentElement.lang = l;
     document.querySelectorAll('[data-bn]').forEach(function(el){ el.innerHTML = l === 'bn' ? el.dataset.bn : el.dataset.en; });
     document.querySelectorAll('[data-href-bn]').forEach(function(el){ el.href = l === 'bn' ? el.dataset.hrefBn : el.dataset.hrefEn; });
+    document.querySelectorAll('[data-src-bn]').forEach(function(el){ el.src = l === 'bn' ? el.dataset.srcBn : el.dataset.srcEn; });
     langBtn.textContent = l === 'bn' ? 'EN' : 'বাং';
     langBtn.setAttribute('aria-label', l === 'bn' ? 'Switch to English' : 'বাংলায় দেখুন');
     var cs = document.getElementById('carrom-say'); if (cs) cs.textContent = L('Pocketed: ', 'পকেটে: ') + num(typeof pocketed === 'number' ? pocketed : 0);
@@ -1170,7 +1169,7 @@ body.night .pmenu a:hover{color:var(--ink)}
       say2('cheer29', sum >= 6 ? ['A hand like this deserves a real table.', 'এমন হাত পেলে খেলতে বসতেই হয়!'] :
         sum >= 3 ? ['This is only the first hand. The real game is waiting.', 'এ তো কেবল প্রথম হাত। আসল খেলা এখনো বাকি।'] :
         ['Great players win with ordinary cards too. Your turn.', 'সাধারণ তাসেও খেলা জেতা যায়। এবার আপনার পালা।']);
-      say2('get29', ['Continue in Play Store →', 'Play Store-এ খেলা চালিয়ে যান →']);
+      say2('get29', ['Continue in Play Store', 'Play Store-এ খেলা চালিয়ে যান']);
     });
   }
   var ORDER = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
