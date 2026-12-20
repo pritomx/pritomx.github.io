@@ -114,8 +114,6 @@ h2{font:700 clamp(36px,5vw,64px)/1 var(--disp);margin:8px 0 14px;letter-spacing:
 .toy .go:active{transform:translateY(4px);box-shadow:none}
 .toy .say{font-weight:800;font-size:15px;color:var(--ink2);min-height:1.4em;flex:1 1 140px}
 .chip.live{background:#a8f0b8;text-decoration:none;color:var(--ink)}
-.game .cheer{grid-column:1/-1;margin:16px 0 0;font:700 21px/1.3 var(--disp)}
-.game .cheer:empty{display:none}
 .game .get{grid-column:1/-1;justify-self:start;font-size:16px;padding:10px 18px;margin-top:12px}
 .small{grid-column:1/-1;font-size:13px;color:var(--ink2);font-weight:700;margin-top:8px}
 .small a{color:var(--ink2)}
@@ -566,6 +564,35 @@ body.night .btn.trailer{background:#2a3470;color:#fff;border-color:#050920;box-s
 body.night .pmenu{background:rgba(22,30,78,.98);border-color:#050920;box-shadow:0 6px 0 #050920}
 body.night .pmenu a{color:#fff}
 body.night .pmenu a:hover{color:var(--ink)}
+.em{display:inline-block;width:1.3em;height:1.3em;vertical-align:-.3em;object-fit:contain}
+h2 .em{width:1.05em;height:1.05em;vertical-align:-.12em}
+.game .trailer i{width:0;height:0;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent currentColor;margin-left:4px}
+/* compact cards: all four fit on one screen */
+.table{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.game{padding:14px;border-radius:22px;box-shadow:0 6px 0 var(--ink)}
+.game::before{height:7px}.game::after{width:44px;height:44px}
+.game .gh{grid-template-columns:50px 1fr;gap:0 10px;align-items:center}
+.game .icon{width:50px;height:50px;border-radius:14px;box-shadow:0 3px 0 var(--ink);grid-row:auto}
+.game h3{display:block;font-size:19px;margin:0}.game h3 .bn{display:block;font-size:14px}
+.game .banner{margin:10px 0 0;border-width:2px;border-radius:12px;box-shadow:0 3px 0 var(--ink)}
+.game .toy{zoom:.6;min-height:0;margin-top:16px;padding:14px;justify-content:center}
+.game .toy .say{font-size:23px;flex-basis:100%;text-align:center}
+.game .gf{padding-top:12px}.game .gbtns{gap:8px;flex-wrap:nowrap}
+.game .gf .get{flex:1;justify-content:center;font-size:15px;padding:9px 12px;white-space:nowrap}
+.game .gf .trailer{flex:none;width:42px;height:42px;padding:0;display:grid;place-items:center}
+@media (max-width:1000px){.table{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){
+  .table{gap:12px}
+  .game{padding:10px 9px;border-radius:18px;box-shadow:0 5px 0 var(--ink)}
+  .game::after{display:none}
+  .game .gh{grid-template-columns:36px 1fr;gap:0 7px}
+  .game .icon{width:36px;height:36px;border-radius:10px;border-width:2px;box-shadow:0 2px 0 var(--ink)}
+  .game h3{font-size:14px}.game h3 .bn{font-size:11px}
+  .game .banner{margin-top:8px;border-radius:9px}
+  .game .toy{zoom:.42;margin-top:10px}.game .toy .say{font-size:28px}
+  .game .gf{padding-top:9px}.game .gf .get{font-size:12px;padding:8px 6px}.game .get::after{display:none}
+  .game .gf .trailer{width:32px;height:32px;border-width:2px}.game .trailer i{border-width:6px 0 6px 10px;margin-left:3px}
+}
 </style>
 </head>
 <body>
@@ -623,7 +650,7 @@ body.night .pmenu a:hover{color:var(--ink)}
   <div class="stk sw boat" aria-hidden="true"><img class="d" src="img/u5_boat_d.webp" alt=""><img class="n" src="img/u5_boat_n.webp" alt=""></div><div class="stk sw dhol" aria-hidden="true"><img class="d" src="img/u5_dhol_d.webp" alt=""><img class="n" src="img/u5_dhol_n.webp" alt=""></div>
   <div class="kb kb-b" aria-hidden="true"><img class="d" src="img/u4_lotus_d.webp" alt=""><img class="n" src="img/u4_lotus_n.webp" alt=""></div>
   <div class="stk balloon sw" aria-hidden="true"><img class=" d" src="img/u3_balloon_d.webp" alt=""><img class=" n" src="img/u3_balloon_n.webp" alt=""></div>
-  <h2 data-bn="গেম বাছুন 👇">Pick a game 👇</h2>
+  <h2 data-bn="গেম বাছুন <img class=&quot;em&quot; src=&quot;img/em_point.webp&quot; alt=&quot;&quot;>">Pick a game <img class="em" src="img/em_point.webp" alt=""></h2>
 
   <div class="table">
     <div class="stk sw cat" aria-hidden="true"><img class="d" src="img/u5_cat_d.webp" alt=""><img class="n" src="img/u5_cat_n.webp" alt=""></div>
@@ -636,8 +663,7 @@ body.night .pmenu a:hover{color:var(--ink)}
         <div class="hand fan" id="h29" style="--c:#1e8f3a"></div>
         <span class="say" id="say29"></span>
       </div>
-      <p class="cheer" id="cheer29" aria-live="polite" data-bn=""></p>
-      <div class="gf"><div class="gbtns"><a class="btn get" id="get29" href="https://play.google.com/store/apps/details?id=com.akashkushum.mama29" data-bn="Play থেকে নিন">Get it on Play</a><a class="btn trailer" href="https://www.youtube.com/shorts/ljsaAlm8PBs" data-href-bn="https://www.youtube.com/shorts/30WhLA2kApc" target="_blank" rel="noopener" data-bn="&#9654; ট্রেলার">&#9654; Trailer</a></div></div>
+      <div class="gf"><div class="gbtns"><a class="btn get" id="get29" href="https://play.google.com/store/apps/details?id=com.akashkushum.mama29" data-bn="Play থেকে নিন">Get it on Play</a><a class="btn trailer" href="https://www.youtube.com/shorts/ljsaAlm8PBs" data-href-bn="https://www.youtube.com/shorts/30WhLA2kApc" target="_blank" rel="noopener" aria-label="Trailer" title="Trailer"><i></i></a></div></div>
     </article>
 
     <article class="game" id="g-ludu" style="--c:var(--red)">
@@ -650,7 +676,7 @@ body.night .pmenu a:hover{color:var(--ink)}
         <div class="track" id="ludu-track"><b></b><b></b><b class="star">★</b><b></b><b></b><b></b><b></b><b></b><span class="tk">★</span></div>
         <span class="say" id="ludu-say"></span>
       </div>
-      <div class="gf"><div class="gbtns"><a class="btn get" href="https://play.google.com/store/apps/details?id=com.akashkushum.mamaludu" data-bn="Play থেকে নিন">Get it on Play</a><a class="btn trailer" href="https://www.youtube.com/shorts/WpUpTPSCnFg" data-href-bn="https://www.youtube.com/shorts/vSA5-De2Tj0" target="_blank" rel="noopener" data-bn="&#9654; ট্রেলার">&#9654; Trailer</a></div></div>
+      <div class="gf"><div class="gbtns"><a class="btn get" href="https://play.google.com/store/apps/details?id=com.akashkushum.mamaludu" data-bn="Play থেকে নিন">Get it on Play</a><a class="btn trailer" href="https://www.youtube.com/shorts/WpUpTPSCnFg" data-href-bn="https://www.youtube.com/shorts/vSA5-De2Tj0" target="_blank" rel="noopener" aria-label="Trailer" title="Trailer"><i></i></a></div></div>
     </article>
 
     <article class="game" id="g-carrom" style="--c:#15a37c">
@@ -721,7 +747,7 @@ body.night .pmenu a:hover{color:var(--ink)}
   <div class="stk fly sw" aria-hidden="true"><img class=" d" src="img/u3_fly_d.webp" alt=""><img class=" n" src="img/u3_fly_n.webp" alt=""></div>
   <div class="stk skyp sw" aria-hidden="true"><img class=" d" src="img/u3_sky_d.webp" alt=""><img class=" n" src="img/u3_sky_n.webp" alt=""></div>
   <div class="hello">
-    <h2 data-bn="হাই বলুন! 👋">Say hi! 👋</h2>
+    <h2 data-bn="হাই বলুন! <img class=&quot;em&quot; src=&quot;img/em_wave.webp&quot; alt=&quot;&quot;>">Say hi! <img class="em" src="img/em_wave.webp" alt=""></h2>
     <div class="links">
       <a class="btn" href="mailto:support@akashkushum.com" data-mail="support"><img class="ico d" src="img/u_mail_d.webp" alt=""><img class="ico n" src="img/u_mail_n.webp" alt="">support@akashkushum.com</a>
       <a class="btn ghost" href="https://play.google.com/store/apps/dev?id=7177646858487969160"><img class="ico d" src="img/u_pad_d.webp" alt=""><img class="ico n" src="img/u_pad_n.webp" alt="">Google Play</a>
@@ -735,8 +761,8 @@ body.night .pmenu a:hover{color:var(--ink)}
   <p class="egg" id="egg">psst… ↑ ↑ ↓ ↓ ← → ← → B A</p>
 </footer>
 
-<button class="secrets" id="secrets" type="button" aria-controls="spanel">🔑 Secrets 0/9</button>
-<div class="spanel" id="spanel" role="dialog" aria-label="Secrets found"><h4>🔑 Secrets found</h4><ul id="slist"></ul><p>Saved on this device. Hints are in grey.</p></div>
+<button class="secrets" id="secrets" type="button" aria-controls="spanel"><img class="em" src="img/em_key.webp" alt=""> Secrets 0/9</button>
+<div class="spanel" id="spanel" role="dialog" aria-label="Secrets found"><h4><img class="em" src="img/em_key.webp" alt=""> Secrets found</h4><ul id="slist"></ul><p>Saved on this device. Hints are in grey.</p></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -777,6 +803,7 @@ body.night .pmenu a:hover{color:var(--ink)}
   document.querySelectorAll('[data-href-bn]').forEach(function(el){ el.dataset.hrefEn = el.getAttribute('href'); });
   document.querySelectorAll('[data-src-bn]').forEach(function(el){ el.dataset.srcEn = el.getAttribute('src'); });
   function L(en, b){ return lang === 'bn' ? b : en; }
+  function em(n){ return '<img class="em" src="' + (n.indexOf('/') < 0 ? 'img/em_' + n + '.webp' : n) + '" alt="">'; }
   function num(n){ return lang === 'bn' ? String(n).replace(/[0-9]/g, function(d){ return '০১২৩৪৫৬৭৮৯'[d]; }) : String(n); }
   function setLang(l, save){
     lang = l; document.documentElement.lang = l;
@@ -881,10 +908,10 @@ body.night .pmenu a:hover{color:var(--ink)}
   function count(){ return SECRETS.filter(function(x){ return got[x[0]]; }).length; }
   function drawSecrets(){
     var n = count();
-    pill.textContent = '🔑 Secrets ' + n + '/' + SECRETS.length;
+    pill.innerHTML = em('key') + ' Secrets ' + n + '/' + SECRETS.length;
     if (n) pill.classList.add('on');
     document.getElementById('slist').innerHTML = SECRETS.map(function(x){
-      return got[x[0]] ? '<li>✅ ' + x[1] + '</li>' : '<li class="no">🔒 ' + x[2] + '</li>'; }).join('');
+      return got[x[0]] ? '<li>' + em('tick') + ' ' + x[1] + '</li>' : '<li class="no">' + em('lock') + ' ' + x[2] + '</li>'; }).join('');
   }
   function toast(html, ms){
     toastEl.innerHTML = html; toastEl.classList.add('show');
@@ -895,8 +922,8 @@ body.night .pmenu a:hover{color:var(--ink)}
     got[id] = 1; try { localStorage.setItem('ak_secrets', JSON.stringify(got)); } catch (_) {}
     var x = SECRETS.filter(function(s){ return s[0] === id; })[0], n = count();
     pill.classList.remove('on'); void pill.offsetWidth; drawSecrets();
-    if (n === SECRETS.length){ toast('🏆 All ' + n + ' secrets! You are officially Mama’s favourite.', 5000); rain(90); }
-    else { toast('🔑 Secret found! ' + x[1] + ' <small>(' + n + '/' + SECRETS.length + ')</small>'); burst(innerWidth / 2, 110, 20); }
+    if (n === SECRETS.length){ toast(em('trophy') + ' All ' + n + ' secrets! You are officially Mama’s favourite.', 5000); rain(90); }
+    else { toast(em('key') + ' Secret found! ' + x[1] + ' <small>(' + n + '/' + SECRETS.length + ')</small>'); burst(innerWidth / 2, 110, 20); }
   }
   pill.addEventListener('click', function(){ panel.classList.toggle('open'); });
   document.addEventListener('click', function(e){ if (!panel.contains(e.target) && e.target !== pill) panel.classList.remove('open'); });
@@ -907,10 +934,10 @@ body.night .pmenu a:hover{color:var(--ink)}
 
   // ---- the four games orbiting the logo; each one says something when tapped ----
   var THINGS = [
-    ['g_ludu', 'ছক্কা!', 'Six! Roll again 🎲', 'Mama Ludu'],
-    ['g_carrom', 'রানি পকেটে!', 'Queen pocketed, now cover it! 🎯', 'Mama Carrom'],
-    ['g_29', 'টুয়েন্টি নাইন', 'Jack is 3 points, nine is 2 ♠️', 'Mama 29'],
-    ['g_tp', 'তিন পাত্তি', 'A trail beats everything 🃏', 'Mama Teen Patti']
+    ['g_ludu', 'ছক্কা!', 'Six! Roll again', 'Mama Ludu', 'die'],
+    ['g_carrom', 'রানি পকেটে!', 'Queen pocketed, now cover it!', 'Mama Carrom', 'img/carrom_queen.webp'],
+    ['g_29', 'টুয়েন্টি নাইন', 'Jack is 3 points, nine is 2', 'Mama 29', 'spade'],
+    ['g_tp', 'তিন পাত্তি', 'A trail beats everything', 'Mama Teen Patti', 'cards']
   ];
   var fwrap = document.getElementById('fwrap'), bubble = document.getElementById('bubble'), orbs = [], spin = 0, boost = 0, slow = false, seen = {}, bubT, bubOrb = null;
   THINGS.forEach(function(t, i){
@@ -924,7 +951,7 @@ body.night .pmenu a:hover{color:var(--ink)}
       e.stopPropagation();
       b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin');
       setTimeout(function(){ b.classList.remove('spin'); }, 650);
-      bubble.innerHTML = '<b>' + t[1] + '</b><small>' + t[2] + '</small>';
+      bubble.innerHTML = '<b>' + t[1] + '</b><small>' + t[2] + ' ' + em(t[4]) + '</small>';
       bubOrb = o; bubble.classList.add('show');
       clearTimeout(bubT); bubT = setTimeout(function(){ bubble.classList.remove('show'); bubOrb = null; }, 2400);
       seen[t[0]] = 1;
@@ -967,8 +994,8 @@ body.night .pmenu a:hover{color:var(--ink)}
     if (++pokes < 5) return;
     pokes = 0;
     var night = setNight(!document.body.classList.contains('night'), true);
-    if (night){ toast('🌙 রাতের আড্ডা · late-night adda mode. Move around: the jonaki follow you.', 3200); found('night'); }
-    else toast('☀️ Good morning! Cha?');
+    if (night){ toast(em('moon') + ' রাতের আড্ডা · late-night adda mode. Move around: the jonaki follow you.', 3200); found('night'); }
+    else toast(em('sun') + ' Good morning! Cha?');
   });
   sun.addEventListener('animationend', function(){ sun.classList.remove('poke'); });
   for (var k2 = 0; k2 < 14; k2++){
@@ -1002,7 +1029,7 @@ body.night .pmenu a:hover{color:var(--ink)}
   addEventListener('keydown', function(e){
     if (e.key.length !== 1) return;
     typed = (typed + e.key.toLowerCase()).slice(-8);
-    if (/cha$/.test(typed)){ toast('☕ চা খাবেন? Here, have one. Extra sugar, like Mama makes it.'); found('cha'); }
+    if (/cha$/.test(typed)){ toast(em('cha') + ' চা খাবেন? Here, have one. Extra sugar, like Mama makes it.'); found('cha'); }
     if (/ludu$/.test(typed)) rain(25);
   });
 
@@ -1010,7 +1037,7 @@ body.night .pmenu a:hover{color:var(--ink)}
   (function(){
     var d = new Date(), md = new URLSearchParams(location.search).get('day') || ((d.getMonth() + 1) + '-' + d.getDate());
     var FEST = { '12-16':['শুভ বিজয় দিবস', 'Happy Victory Day!', 1], '3-26':['শুভ স্বাধীনতা দিবস', 'Happy Independence Day!', 1],
-                 '4-14':['শুভ নববর্ষ', 'Happy Pohela Boishakh! 🌸', 1], '2-21':['অমর একুশে', 'Remembering the Language Martyrs 🌺', 0] };
+                 '4-14':['শুভ নববর্ষ', 'Happy Pohela Boishakh! ' + em('shapla'), 1], '2-21':['অমর একুশে', 'Remembering the Language Martyrs ' + em('flower'), 0] };
     var f = FEST[md]; if (!f) return;
     var el = document.createElement('div'); el.className = 'fest'; el.innerHTML = '<b>' + f[0] + '</b>' + f[1];
     heroEl.appendChild(el);
@@ -1039,7 +1066,7 @@ body.night .pmenu a:hover{color:var(--ink)}
   });
 
   // ---- for anyone who opens the console ----
-  console.log('%c🌸 আকাশকুসুম', 'font:700 28px sans-serif;color:#ff4f5e');
+  console.log('%cআকাশকুসুম', 'font:700 28px sans-serif;color:#ff4f5e');
   console.log('Hello, curious one! Made by hand in Dhaka. Psst: there are 9 secrets on this page. Try typing "ludu" too.');
 
   // the flower says boop
@@ -1082,7 +1109,7 @@ body.night .pmenu a:hover{color:var(--ink)}
       if (left === 0){
         busy = false;
         sixes = n === 6 ? sixes + 1 : 0; lastSix = n === 6;
-        lsay.textContent = sixes >= 3 ? L('THREE SIXES! In real Ludu that cancels your turn 😂', 'তিন ছক্কা! আসল লুডুতে এতে চাল বাতিল 😂') : n === 6 ? L('SIX! Roll again 🎉', 'ছক্কা! আবার রোল করুন 🎉') : (pos === 2 ? L('Safe on the star ⭐', 'তারায় নিরাপদ ⭐') : L('Moved ' + n + '. Roll on!', num(n) + ' ঘর এগোল। রোল চলুক!'));
+        lsay.innerHTML = sixes >= 3 ? L('THREE SIXES! In real Ludu that cancels your turn ' + em('laugh'), 'তিন ছক্কা! আসল লুডুতে এতে চাল বাতিল ' + em('laugh')) : n === 6 ? L('SIX! Roll again ' + em('party'), 'ছক্কা! আবার রোল করুন ' + em('party')) : (pos === 2 ? L('Safe on the star ' + em('img/ui_star.webp'), 'তারায় নিরাপদ ' + em('img/ui_star.webp')) : L('Moved ' + n + '. Roll on!', num(n) + ' ঘর এগোল। রোল চলুক!'));
         if (sixes >= 3){ sixes = 0; lastSix = false; found('sixes'); }
         if (n === 6) burst(e.clientX, e.clientY);
         return;
@@ -1105,7 +1132,7 @@ body.night .pmenu a:hover{color:var(--ink)}
     setTimeout(function(){
       pocketed++;
       var q = c.classList.contains('q');
-      csay.textContent = (q ? L('The QUEEN! 👑 ', 'রানি! 👑 ') : L('Clack! ', 'খট্! ')) + L('Pocketed: ', 'পকেটে: ') + num(pocketed);
+      csay.innerHTML = (q ? L('The QUEEN! ' + em('img/carrom_queen.webp') + ' ', 'রানি! ' + em('img/carrom_queen.webp') + ' ') : L('Clack! ', 'খট্! ')) + L('Pocketed: ', 'পকেটে: ') + num(pocketed);
       if (q){ burst(e.clientX, e.clientY); found('queen'); }
       c.style.transition = 'none'; c.style.transform = ''; void c.offsetWidth; c.style.transition = ''; c.style.opacity = 1;
       delete st.dataset.busy;
@@ -1139,18 +1166,12 @@ body.night .pmenu a:hover{color:var(--ink)}
     for (var i = deck.length - 1; i > 0; i--){ var j = rnd(i + 1), t = deck[i]; deck[i] = deck[j]; deck[j] = t; }
     return deck.slice(0, n);
   }
-  function say2(id, t){ var el = document.getElementById(id); el.dataset.en = t[0]; el.dataset.bn = t[1]; el.textContent = L(t[0], t[1]); }
   function twentynine(e){
     var cards = draw(['J','9','A','10','K','Q','8','7'], 4), pts = { J:3, '9':2, A:1, '10':1 }, sum = 0;
     cards.forEach(function(c){ sum += pts[c.r] || 0; });
     deal(h29, cards, function(){
-      document.getElementById('say29').textContent = L(sum + ' point' + (sum === 1 ? '' : 's'), num(sum) + ' পয়েন্ট') + (sum >= 6 ? L('. Bid big! 🔥', '। বড় ডাক দিন! 🔥') : sum >= 3 ? L('. Not bad!', '। মন্দ না!') : L('. Pass, maybe? 😅', '। পাস দেবেন নাকি? 😅'));
+      document.getElementById('say29').innerHTML = L(sum + ' point' + (sum === 1 ? '' : 's'), num(sum) + ' পয়েন্ট') + (sum >= 6 ? L('. Bid big! ' + em('fire'), '। বড় ডাক দিন! ' + em('fire')) : sum >= 3 ? L('. Not bad!', '। মন্দ না!') : L('. Pass, maybe? ' + em('sweat'), '। পাস দেবেন নাকি? ' + em('sweat')));
       if (sum >= 6) burst(e.clientX, e.clientY);
-      // after a hand: a warm line, and the button leads on to the real game
-      say2('cheer29', sum >= 6 ? ['A hand like this deserves a real table.', 'এমন হাত পেলে খেলতে বসতেই হয়!'] :
-        sum >= 3 ? ['This is only the first hand. The real game is waiting.', 'এ তো কেবল প্রথম হাত। আসল খেলা এখনো বাকি।'] :
-        ['Great players win with ordinary cards too. Your turn.', 'সাধারণ তাসেও খেলা জেতা যায়। এবার আপনার পালা।']);
-      say2('get29', ['Continue in Play Store', 'Play Store-এ খেলা চালিয়ে যান']);
     });
   }
   var ORDER = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
@@ -1158,10 +1179,10 @@ body.night .pmenu a:hover{color:var(--ink)}
     var cards = draw(ORDER, 3), v = cards.map(function(c){ return ORDER.indexOf(c.r); }).sort(function(a,b){ return a-b; });
     var flush = cards[0].s === cards[1].s && cards[1].s === cards[2].s;
     var run = (v[1] === v[0] + 1 && v[2] === v[1] + 1) || (v[0] === 0 && v[1] === 1 && v[2] === 12);
-    var name = v[0] === v[2] ? L('TRAIL! Three of a kind 🎉', 'ট্রেইল! একই তিনটা 🎉') : run && flush ? L('Pure sequence! 🔥', 'খাঁটি সিকোয়েন্স! 🔥') : run ? L('Sequence!', 'সিকোয়েন্স!') : flush ? L('Colour!', 'কালার!') :
-               (v[0] === v[1] || v[1] === v[2]) ? L('A pair. Keep calm.', 'একটা জোড়া। মাথা ঠান্ডা।') : L('High card… time to bluff 😏', 'হাই কার্ড… এবার ধোঁকা দিন 😏');
+    var name = v[0] === v[2] ? L('TRAIL! Three of a kind ' + em('party'), 'ট্রেইল! একই তিনটা ' + em('party')) : run && flush ? L('Pure sequence! ' + em('fire'), 'খাঁটি সিকোয়েন্স! ' + em('fire')) : run ? L('Sequence!', 'সিকোয়েন্স!') : flush ? L('Colour!', 'কালার!') :
+               (v[0] === v[1] || v[1] === v[2]) ? L('A pair. Keep calm.', 'একটা জোড়া। মাথা ঠান্ডা।') : L('High card… time to bluff ' + em('smirk'), 'হাই কার্ড… এবার ধোঁকা দিন ' + em('smirk'));
     deal(htp, cards, function(){
-      document.getElementById('saytp').textContent = name;
+      document.getElementById('saytp').innerHTML = name;
       if (v[0] === v[2] || run){ burst(e.clientX, e.clientY, 22); found('seq'); }
     });
   }
