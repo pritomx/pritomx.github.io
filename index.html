@@ -4,16 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AkashKushum Studio · let's play together</title>
-<meta name="description" content="AkashKushum Studio: a tiny game studio from Dhaka, Bangladesh, making the games of adda: Ludu, Carrom, 29 and Teen Patti. All four are free on Google Play, with online play, private rooms and Bangla.">
+<meta name="description" content="AkashKushum Studio: a tiny game studio from Dhaka, Bangladesh, making the games of adda: Ludu, Carrom, 29 and Teen Patti, with online play and private rooms, and Learn Chakma With Me, a game that teaches Chakma. All are free on Google Play, in English and Bangla.">
 <link rel="canonical" href="https://akashkushum.com/">
 <meta property="og:title" content="AkashKushum Studio · let's play together">
-<meta property="og:description" content="Ludu, Carrom, 29 and Teen Patti, made with love (and a lot of cha) in Dhaka.">
+<meta property="og:description" content="Ludu, Carrom, 29, Teen Patti and Learn Chakma, made with love (and a lot of cha) in Dhaka.">
 <meta property="og:image" content="https://akashkushum.com/img/skyflower.webp">
 <meta name="theme-color" content="#7cc8ff">
 <link rel="icon" href="img/logo_d.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Chakma&display=swap">
 <style>
 :root{
   --ink:#1b2559; --ink2:#4a5590; --sky1:#6ec3ff; --sky2:#d9f1ff; --cream:#fff8ec;
@@ -53,10 +54,10 @@ nav a.l:hover{background:var(--sun)}
 .hero h1 .w:nth-child(2){animation-delay:.12s}.hero h1 .w:nth-child(3){animation-delay:.24s}
 .gicons{display:flex;flex-wrap:wrap;gap:16px;margin:4px 0 30px}
 .gicons a{display:block;width:84px;height:84px;border-radius:24px;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink);overflow:hidden;background:#fff;animation:gbob 2.6s ease-in-out infinite}
-.gicons a:nth-child(2){animation-delay:-.65s}.gicons a:nth-child(3){animation-delay:-1.3s}.gicons a:nth-child(4){animation-delay:-1.95s}
+.gicons a:nth-child(2){animation-delay:-.65s}.gicons a:nth-child(3){animation-delay:-1.3s}.gicons a:nth-child(4){animation-delay:-1.95s}.gicons a:nth-child(5){animation-delay:-2.3s}
 .gicons img{display:block;width:100%;height:100%;transition:transform .25s var(--pop)}.gicons a:hover img{transform:scale(1.12) rotate(-5deg)}
 @keyframes gbob{50%{transform:translateY(-9px)}}
-@media (max-width:520px){.gicons{gap:12px}.gicons a{width:64px;height:64px;border-radius:18px}}
+@media (max-width:520px){.gicons{gap:8px;flex-wrap:nowrap}.gicons a{width:min(60px,17vw);height:min(60px,17vw);border-radius:18px}}
 .band img{width:48px;height:48px;border-radius:14px;border:3px solid #fff;vertical-align:middle;margin-right:24px}
 .game{scroll-margin-top:96px}.game:target{animation:picked 1.2s var(--pop)}.toy .say:empty{visibility:hidden}
 .hero h1 .hl{color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke;text-shadow:5px 6px 0 var(--ink)}
@@ -97,7 +98,7 @@ h2{font:700 clamp(36px,5vw,64px)/1 var(--disp);margin:8px 0 14px;letter-spacing:
 .game{position:relative;border:3px solid var(--ink);border-radius:var(--r);background:#fff;box-shadow:0 8px 0 var(--ink);padding:28px 24px 22px;display:grid;
   grid-template-columns:110px 1fr;gap:6px 20px;align-content:start;transition:transform .25s var(--pop),box-shadow .25s;overflow:hidden}
 .game:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 14px 0 var(--ink)}
-.game,.also{cursor:pointer}.game .toy{cursor:default}
+.game{cursor:pointer}.game .toy{cursor:default}
 .game:nth-child(even):hover{transform:translateY(-6px) rotate(.6deg)}
 .game.picked{animation:picked 1.2s var(--pop);outline:6px solid var(--sun);outline-offset:4px}
 @keyframes picked{0%{transform:scale(1)}20%{transform:scale(1.05) rotate(-2deg)}40%{transform:scale(1.03) rotate(2deg)}60%{transform:scale(1.04) rotate(-1deg)}100%{transform:none}}
@@ -113,6 +114,9 @@ h2{font:700 clamp(36px,5vw,64px)/1 var(--disp);margin:8px 0 14px;letter-spacing:
 .toy .go:active{transform:translateY(4px);box-shadow:none}
 .toy .say{font-weight:800;font-size:15px;color:var(--ink2);min-height:1.4em;flex:1 1 140px}
 .chip.live{background:#a8f0b8;text-decoration:none;color:var(--ink)}
+.ckl{width:88px;height:88px;border-radius:24px;border:3px solid var(--ink);background:#fff;color:#c8265c;display:grid;place-items:center;font:400 44px/1 "Noto Sans Chakma",sans-serif}
+.ckl.hop{animation:picked .7s var(--pop)}
+.toy .soon{flex-basis:100%;text-align:center;margin:0;font-weight:700;font-size:15px;color:var(--ink2)}
 .game .get{grid-column:1/-1;justify-self:start;font-size:16px;padding:10px 18px;margin-top:12px}
 .small{grid-column:1/-1;font-size:13px;color:var(--ink2);font-weight:700;margin-top:8px}
 .small a{color:var(--ink2)}
@@ -150,11 +154,6 @@ h2{font:700 clamp(36px,5vw,64px)/1 var(--disp);margin:8px 0 14px;letter-spacing:
 .fan .pc.up:nth-child(2){transform:rotate(-4deg) rotateY(180deg)}.fan .pc.up:nth-child(3){transform:rotate(4deg) rotateY(180deg)}
 
 /* also */
-.also{display:flex;align-items:center;gap:20px;margin-top:34px;background:#fff;border:3px solid var(--ink);border-radius:var(--r);padding:18px 22px;box-shadow:0 6px 0 var(--ink);max-width:760px}
-.also img{width:74px;height:74px;border-radius:18px;border:3px solid var(--ink)}
-.also h4{font:700 22px var(--disp);margin:0}
-.also p{margin:2px 0 0;color:var(--ink2);font-weight:700;font-size:16px}
-.also .btn{margin-left:auto;font-size:16px;padding:10px 18px;white-space:nowrap}
 
 /* studio */
 .studio{background:var(--ink);color:#fff;border-radius:48px 48px 0 0;position:relative;overflow:hidden}
@@ -221,8 +220,8 @@ body.night{--cream:#10173d;color:#eef0ff}
 body.night nav{background:rgba(22,30,78,.9);color:#fff}
 body.night nav a.l:hover{color:var(--ink)}
 body.night h2{color:#fff}
-body.night .sub,body.night .game p.d,body.night .also p,body.night .small,body.night .small a,body.night .toy .say,body.night .game h3 .bn{color:#aab3e6}
-body.night .game,body.night .also{background:#1c2552;border-color:#050920;box-shadow:0 8px 0 #050920}
+body.night .sub,body.night .game p.d,body.night .toy .soon,body.night .small,body.night .small a,body.night .toy .say,body.night .game h3 .bn{color:#aab3e6}
+body.night .game{background:#1c2552;border-color:#050920;box-shadow:0 8px 0 #050920}
 body.night .toy{background:color-mix(in srgb,var(--c) 20%,#1c2552)}
 body.night .track b{background:#2b356e;border-color:rgba(255,255,255,.12)}
 body.night .track b.star{background:#3a4480}
@@ -513,7 +512,6 @@ body.night .ptr.hd img{filter:drop-shadow(0 0 5px rgba(190,210,255,.9))}
   .game h3{font-size:25px}
   .track b{width:28px;height:28px}.track .tk{width:24px;height:24px;font-size:12px}
   .stats{grid-template-columns:1fr}
-  .also{flex-wrap:wrap}.also .btn{margin-left:0}
   nav .brand span{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -612,9 +610,11 @@ h2 .em{width:1.05em;height:1.05em;vertical-align:-.12em}
   .toy .mini{zoom:.55}.toy .track{zoom:.4}#h29{zoom:.5}#htp{zoom:.6}.toy .board{zoom:.5}
   .game .gf .get{font-size:12px;padding:8px 6px}.game .get::after{display:none}
   .game .gf .trailer{width:32px;height:32px;border-width:2px}.game .trailer i{border-width:6px 0 6px 10px;margin-left:3px}
-  .also{flex-wrap:nowrap;gap:12px;padding:12px 14px;margin-top:22px}.also img{width:52px;height:52px;border-radius:14px}
-  .also h4{font-size:16px;line-height:1.2}.also .btn{margin-left:auto;font-size:13px;padding:8px 12px}
 }
+/* a fifth card fills its row */
+.game.wide{grid-column:1/-1}
+@media (min-width:1000px){.game.wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:520px){.ckl{width:60px;height:60px;font-size:30px;border-radius:16px}.toy .soon{font-size:11.5px}}
 .vmodal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(5,9,32,.8)}
 .vmodal.open{display:flex}
 .vbox{position:relative;height:min(86vh,calc((100vw - 24px)*16/9));aspect-ratio:9/16;max-width:calc(100vw - 24px);background:#000;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
@@ -630,7 +630,7 @@ h2 .em{width:1.05em;height:1.05em;vertical-align:-.12em}
   <a class="l" href="#games" aria-label="Games"><img class="ico ni d" src="img/u3_pawn_d.webp" alt=""><img class="ico ni n" src="img/u3_pawn_n.webp" alt=""><span data-bn="গেমস">Games</span></a>
   <a class="l hide" href="#studio" aria-label="Studio"><img class="ico ni d" src="img/u3_house_d.webp" alt=""><img class="ico ni n" src="img/u3_house_n.webp" alt=""><span data-bn="স্টুডিও">Studio</span></a>
   <a class="l" href="#hello" aria-label="Say hi"><img class="ico ni d" src="img/u3_chat_d.webp" alt=""><img class="ico ni n" src="img/u3_chat_n.webp" alt=""><span data-bn="হাই বলুন">Say hi</span></a>
-  <div class="plays"><button class="get" id="playbtn" type="button" aria-haspopup="true" aria-expanded="false" data-bn="খেলুন ▾">Play &#9662;</button><div class="pmenu" id="pmenu" role="menu" hidden><a href="https://play.google.com/store/apps/details?id=com.akashkushum.mama29" role="menuitem"><img src="img/29.webp" alt="" width="34" height="34"><span>Mama 29</span></a><a href="https://play.google.com/store/apps/details?id=com.akashkushum.mamaludu" role="menuitem"><img src="img/ludu.webp" alt="" width="34" height="34"><span>Mama Ludu</span></a><a href="https://play.google.com/store/apps/details?id=com.akashkushum.mamacarrom" role="menuitem"><img src="img/carrom.webp" alt="" width="34" height="34"><span>Mama Carrom</span></a><a href="https://play.google.com/store/apps/details?id=com.akashkushum.mamateenpatti" role="menuitem"><img src="img/teenpatti.webp" alt="" width="34" height="34"><span>Mama Teen Patti</span></a></div></div>
+  <div class="plays"><button class="get" id="playbtn" type="button" aria-haspopup="true" aria-expanded="false" data-bn="খেলুন ▾">Play &#9662;</button><div class="pmenu" id="pmenu" role="menu" hidden><a href="https://play.google.com/store/apps/details?id=com.akashkushum.mama29" role="menuitem"><img src="img/29.webp" alt="" width="34" height="34"><span>Mama 29</span></a><a href="https://play.google.com/store/apps/details?id=com.akashkushum.mamaludu" role="menuitem"><img src="img/ludu.webp" alt="" width="34" height="34"><span>Mama Ludu</span></a><a href="https://play.google.com/store/apps/details?id=com.akashkushum.mamacarrom" role="menuitem"><img src="img/carrom.webp" alt="" width="34" height="34"><span>Mama Carrom</span></a><a href="https://play.google.com/store/apps/details?id=com.akashkushum.mamateenpatti" role="menuitem"><img src="img/teenpatti.webp" alt="" width="34" height="34"><span>Mama Teen Patti</span></a><a href="https://play.google.com/store/apps/details?id=com.AutomataStudios.LearnChakmaWithMe" role="menuitem"><img src="img/chakma.webp" alt="" width="34" height="34"><span>Learn Chakma</span></a></div></div>
   <button class="fbn" id="fb" type="button" aria-label="Feedback" title="ফিডব্যাক / Feedback"><img class="d" src="img/u5_fb_d.webp" alt=""><img class="n" src="img/u5_fb_n.webp" alt=""></button>
   <button class="lang" id="lang" type="button" aria-label="বাংলা / English">বাং</button>
   <button class="mode" id="mode" type="button" aria-label="Switch to night"><img src="img/ui_moon.webp" alt=""></button>
@@ -655,7 +655,7 @@ h2 .em{width:1.05em;height:1.05em;vertical-align:-.12em}
 
   <div class="copy">
     <h1 class="pop p3" data-bn="<span class=&quot;w&quot;>চলো,</span> <span class=&quot;w&quot;>একসাথে</span> <span class=&quot;w hl&quot;>খেলি।</span>"><span class="w">Come,</span> <span class="w">let's play</span> <span class="w hl">together.</span></h1>
-    <div class="gicons pop p4" role="navigation" aria-label="Our games"><a href="#g-29" aria-label="Mama 29"><img src="img/29.webp" alt="" width="84" height="84"></a><a href="#g-ludu" aria-label="Mama Ludu"><img src="img/ludu.webp" alt="" width="84" height="84"></a><a href="#g-carrom" aria-label="Mama Carrom"><img src="img/carrom.webp" alt="" width="84" height="84"></a><a href="#g-tp" aria-label="Mama Teen Patti"><img src="img/teenpatti.webp" alt="" width="84" height="84"></a></div>
+    <div class="gicons pop p4" role="navigation" aria-label="Our games"><a href="#g-29" aria-label="Mama 29"><img src="img/29.webp" alt="" width="84" height="84"></a><a href="#g-ludu" aria-label="Mama Ludu"><img src="img/ludu.webp" alt="" width="84" height="84"></a><a href="#g-carrom" aria-label="Mama Carrom"><img src="img/carrom.webp" alt="" width="84" height="84"></a><a href="#g-tp" aria-label="Mama Teen Patti"><img src="img/teenpatti.webp" alt="" width="84" height="84"></a><a href="#g-chakma" aria-label="Learn Chakma With Me"><img src="img/chakma.webp" alt="" width="84" height="84"></a></div>
     <div class="ctas pop p5">
       <button class="btn ghost" id="roll" type="button"><img class="ico die d" src="img/u_dice_d.webp" alt=""><img class="ico die n" src="img/u_dice_n.webp" alt=""><span data-bn="একটা গেম বেছে দিন">Roll for a game</span></button>
     </div>
@@ -729,12 +729,19 @@ h2 .em{width:1.05em;height:1.05em;vertical-align:-.12em}
       </div>
       <div class="gf"><div class="gbtns"><a class="btn get" href="https://play.google.com/store/apps/details?id=com.akashkushum.mamateenpatti" data-bn="Play থেকে নিন">Get it on Play</a><a class="btn trailer" href="https://www.youtube.com/shorts/hsoRwjJDglQ" target="_blank" rel="noopener" aria-label="Trailer" title="Trailer"><i></i></a></div></div>
     </article>
-  </div>
 
-  <div class="also">
-    <img src="img/chakma.webp" alt="Learn Chakma With Me icon" width="74" height="74">
-    <div><h4>Learn Chakma With Me</h4></div>
-    <a class="btn" href="https://play.google.com/store/apps/details?id=com.AutomataStudios.LearnChakmaWithMe" data-bn="Play থেকে নিন">Get it on Play</a>
+    <article class="game wide" id="g-chakma" style="--c:#e8487a">
+      <div class="gh"><img class="icon" src="img/chakma.webp" alt="Learn Chakma With Me icon" width="110" height="110">
+      <h3>Learn Chakma With Me <span class="bn">চাকমা শিখুন আমার সাথে</span></h3></div>
+      <img class="banner" src="img/feat_chakma_en.webp" data-src-bn="img/feat_chakma_bn.webp" alt="Learn Chakma With Me" width="1024" height="500" loading="lazy">
+      <div class="toy">
+        <button class="go" type="button" data-toy="chakma" data-bn="নতুন অক্ষর">New letter</button>
+        <div class="ckl" id="ckl" lang="ccp">𑄇</div>
+        <span class="say" id="saychakma"></span>
+        <p class="soon" data-bn="ছবির নতুন রূপ আর লগইন শীঘ্রই আসছে।">The new look in the picture is coming soon.</p>
+      </div>
+      <div class="gf"><div class="gbtns"><a class="btn get" href="https://play.google.com/store/apps/details?id=com.AutomataStudios.LearnChakmaWithMe" data-bn="Play থেকে নিন">Get it on Play</a></div></div>
+    </article>
   </div>
 </section>
 
@@ -783,8 +790,8 @@ h2 .em{width:1.05em;height:1.05em;vertical-align:-.12em}
     </div>
   </div>
   <div class="legal"><span data-bn="© ২০২৬ আকাশকুসুম স্টুডিও · ঢাকা · ১৩+">© 2026 AkashKushum Studio · Dhaka · 13+</span></div>
-  <div class="legal del"><span data-bn="প্রাইভেসি">Privacy</span> <a href="mamaludu/privacy_policy.html" data-bn="লুডু">Ludu</a> <a href="mamacarrom/privacy_policy.html" data-bn="ক্যারম">Carrom</a> <a href="mama29/privacy_policy.html" data-bn="টুয়েন্টি নাইন">29</a> <a href="mamateenpatti/privacy_policy.html" data-bn="তিন পাত্তি">Teen Patti</a></div>
-  <div class="legal del"><span data-bn="অ্যাকাউন্ট ডিলিট">Delete account</span> <a href="chokka-delete/" data-bn="লুডু">Ludu</a> <a href="mamacarrom/delete.html" data-bn="ক্যারম">Carrom</a> <a href="mama29/delete.html" data-bn="টুয়েন্টি নাইন">29</a> <a href="mamateenpatti/delete.html" data-bn="তিন পাত্তি">Teen Patti</a></div>
+  <div class="legal del"><span data-bn="প্রাইভেসি">Privacy</span> <a href="mamaludu/privacy_policy.html" data-bn="লুডু">Ludu</a> <a href="mamacarrom/privacy_policy.html" data-bn="ক্যারম">Carrom</a> <a href="mama29/privacy_policy.html" data-bn="টুয়েন্টি নাইন">29</a> <a href="mamateenpatti/privacy_policy.html" data-bn="তিন পাত্তি">Teen Patti</a> <a href="learnchakma/privacy_policy.html" data-bn="চাকমা শিখুন">Learn Chakma</a></div>
+  <div class="legal del"><span data-bn="অ্যাকাউন্ট ডিলিট">Delete account</span> <a href="chokka-delete/" data-bn="লুডু">Ludu</a> <a href="mamacarrom/delete.html" data-bn="ক্যারম">Carrom</a> <a href="mama29/delete.html" data-bn="টুয়েন্টি নাইন">29</a> <a href="mamateenpatti/delete.html" data-bn="তিন পাত্তি">Teen Patti</a> <a href="learnchakma/delete.html" data-bn="চাকমা শিখুন">Learn Chakma</a></div>
   <p class="egg" id="egg">psst… ↑ ↑ ↓ ↓ ← → ← → B A</p>
 </footer>
 
@@ -1124,7 +1131,7 @@ h2 .em{width:1.05em;height:1.05em;vertical-align:-.12em}
   tick();
 
   // roll for a game
-  var roll = document.getElementById('roll'), games = ['g-ludu','g-carrom','g-29','g-tp'];
+  var roll = document.getElementById('roll'), games = ['g-ludu','g-carrom','g-29','g-tp','g-chakma'];
   roll.addEventListener('click', function(e){
     if (roll.classList.contains('rolling')) return;
     roll.classList.add('rolling'); burst(e.clientX, e.clientY);
@@ -1226,7 +1233,15 @@ h2 .em{width:1.05em;height:1.05em;vertical-align:-.12em}
       if (v[0] === v[2] || run){ burst(e.clientX, e.clientY, 22); found('seq'); }
     });
   }
-  var toys = { ludu:ludu, carrom:carrom, '29':twentynine, tp:teenpatti };
+  // Learn Chakma: a letter and how it is said
+  var CK = [['𑄇','kā','কা'],['𑄈','khā','খা'],['𑄉','gā','গা'],['𑄊','ghā','ঘা'],['𑄋','ṅā','ঙা'],['𑄌','cā','চা'],['𑄍','chā','ছা'],['𑄎','jā','জা'],['𑄏','jhā','ঝা']], ckAt = 0;
+  function chakma(){
+    ckAt = (ckAt + 1 + rnd(CK.length - 1)) % CK.length;
+    var c = CK[ckAt], tile = document.getElementById('ckl');
+    tile.textContent = c[0]; tile.classList.remove('hop'); void tile.offsetWidth; tile.classList.add('hop');
+    document.getElementById('saychakma').textContent = L('This letter is “' + c[1] + '”.', 'এই অক্ষরটা “' + c[2] + '”।');
+  }
+  var toys = { ludu:ludu, carrom:carrom, '29':twentynine, tp:teenpatti, chakma:chakma };
   document.querySelectorAll('[data-toy]').forEach(function(b){ b.addEventListener('click', function(e){ toys[b.dataset.toy](e); }); });
 
   // cha counter
@@ -1279,7 +1294,7 @@ h2 .em{width:1.05em;height:1.05em;vertical-align:-.12em}
     op.addEventListener('click', go); setTimeout(go, 1000);
   })();
   // The whole game card opens its Play page; links, buttons and the little toy keep their own clicks.
-  document.querySelectorAll('.game, .also').forEach(function(c){
+  document.querySelectorAll('.game').forEach(function(c){
     var play = c.querySelector('a[href*="play.google.com/store/apps/details"]'); if (!play) return;
     c.addEventListener('click', function(e){
       if (e.target.closest('a, button, .toy') || String(getSelection())) return;

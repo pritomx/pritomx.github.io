@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Learn Chakma With Me — Privacy Policy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* pulled from the mascot + wordmark art */
+    --sky:#5ec9e0;
+    --sky-deep:#2fa9c7;
+    --sky-ink:#0f5169;
+    --sun:#f6a825;
+    --sun-deep:#e8901a;
+    --sunflower-brown:#7a4a26;
+    --red:#e0433a;
+    --red-deep:#b62f28;
+    --ink:#25201c;
+    --cream:#fff8ec;
+    --paper:#fffdf9;
+    --muted:#6b6157;
+    --hair: rgba(224,67,58,0.18);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--cream);}
+
+  body{
+    font-family:'Nunito', sans-serif;
+    color:var(--ink);
+    line-height:1.75;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,.brand{ font-family:'Baloo 2', sans-serif; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(900px 380px at 15% -15%, rgba(255,255,255,0.25), transparent 60%),
+      radial-gradient(700px 340px at 100% 0%, rgba(255,255,255,0.18), transparent 55%),
+      linear-gradient(160deg, var(--sky) 0%, var(--sky-deep) 55%, var(--sky-ink) 130%);
+    padding:56px 24px 130px;
+    text-align:center;
+    overflow:hidden;
+  }
+
+  .hero::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:90px;
+    background:var(--cream);
+    border-radius:50% 50% 0 0 / 100% 100% 0 0;
+    transform:scaleX(1.4);
+  }
+
+  .hero-inner{ position:relative; z-index:2; max-width:720px; margin:0 auto; }
+
+  .crest{
+    width:168px; height:168px;
+    margin:0 auto 26px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:
+      0 0 0 5px rgba(255,255,255,0.9),
+      0 14px 26px rgba(15,81,105,0.4);
+    overflow:hidden;
+  }
+  .crest img{ width:100%; height:100%; object-fit:cover; object-position:center; border-radius:50%; }
+
+  .title-banner{
+    max-width:100%;
+    width:400px;
+    height:auto;
+    margin:0 auto 22px;
+    display:block;
+    filter: drop-shadow(0 4px 10px rgba(15,81,105,0.25));
+  }
+
+  .hero .tagline{
+    color:#083445;
+    background:rgba(255,255,255,0.55);
+    display:inline-block;
+    padding:6px 18px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:0.82em;
+    letter-spacing:0.03em;
+    margin:14px 0 22px;
+  }
+
+  .petals{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    margin:10px 0 22px;
+  }
+  .petals .dot{ width:9px; height:9px; border-radius:50%; }
+  .petals .dot.sun{ background:var(--sun); }
+  .petals .dot.red{ background:var(--red); }
+  .petals .line{ width:56px; height:2px; background:rgba(255,255,255,0.55); border-radius:2px; }
+
+  .effective-pill{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--red);
+    color:#fff5ec;
+    padding:9px 22px;
+    border-radius:999px;
+    font-size:0.78em;
+    letter-spacing:0.04em;
+    font-weight:700;
+    box-shadow:0 10px 20px rgba(182,47,40,0.35);
+  }
+
+  /* ---------- CONTENT ---------- */
+  .wrap{ max-width:760px; margin:0 auto; padding:0 20px; }
+
+  .card{
+    background:var(--paper);
+    margin-top:-70px;
+    position:relative; z-index:3;
+    border-radius:26px;
+    box-shadow:
+      0 30px 60px -24px rgba(122,74,38,0.22),
+      0 2px 8px rgba(122,74,38,0.06);
+    border:2px solid #fff;
+    padding:52px 54px 60px;
+  }
+
+  .intro{ color:var(--muted); font-size:1.03em; }
+
+  section{ margin-top:42px; }
+  section:first-of-type{ margin-top:6px; }
+
+  h2{
+    font-weight:700;
+    font-size:1.4em;
+    color:var(--sky-ink);
+    margin:0 0 14px;
+    display:flex; align-items:center; gap:12px;
+  }
+  h2 .badge{
+    font-family:'Baloo 2', sans-serif;
+    font-size:0.55em;
+    color:#fff;
+    background:linear-gradient(135deg, var(--sun), var(--sun-deep));
+    width:2.1em; height:2.1em;
+    border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    font-weight:700;
+    box-shadow:0 6px 12px rgba(232,144,26,0.35);
+    transform:rotate(-6deg);
+  }
+
+  p{ margin:12px 0; color:#3a332c; }
+
+  ul{ padding-left:0; margin:14px 0; list-style:none; }
+  li{ position:relative; padding-left:28px; margin-bottom:10px; color:#3a332c; }
+  li::before{
+    content:"";
+    position:absolute; left:0; top:0.5em;
+    width:11px; height:11px;
+    background: radial-gradient(circle at 35% 30%, var(--sun), var(--sun-deep));
+    border-radius:50%;
+  }
+
+  a{
+    color:var(--red-deep);
+    text-decoration:none;
+    border-bottom:2px solid rgba(224,67,58,0.25);
+    font-weight:600;
+    transition:border-color .2s, color .2s;
+  }
+  a:hover{ color:var(--sky-ink); border-color:var(--sky-deep); }
+
+  .callout{
+    margin-top:16px;
+    background:linear-gradient(135deg, #fff3e0, #fffaf1);
+    border:1.5px solid rgba(246,168,37,0.35);
+    border-left:5px solid var(--sun);
+    border-radius:12px;
+    padding:18px 22px;
+    font-size:0.96em;
+    color:#5a4425;
+  }
+  .callout strong{ color:var(--sky-ink); }
+
+  .contact-card{
+    margin-top:18px;
+    background: linear-gradient(135deg, var(--sky-ink), var(--sky-deep));
+    border-radius:18px;
+    padding:28px 30px;
+    color:#fff;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:20px; flex-wrap:wrap;
+    position:relative;
+    overflow:hidden;
+  }
+  .contact-card::before{
+    content:"";
+    position:absolute; right:-30px; top:-30px;
+    width:120px; height:120px; border-radius:50%;
+    background:radial-gradient(circle, var(--sun) 0%, transparent 70%);
+    opacity:0.5;
+  }
+  .contact-card p{ margin:0; color:rgba(255,255,255,0.85); font-size:0.95em; position:relative; }
+  .contact-card .email{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:1.15em;
+    color:var(--sun);
+    border:none;
+    position:relative;
+  }
+
+  .info-table{
+    margin-top:16px;
+    background:var(--paper);
+    border:1.5px solid rgba(47,169,199,0.18);
+    border-radius:16px;
+    overflow:hidden;
+  }
+  .info-row{
+    display:flex;
+    gap:16px;
+    padding:16px 22px;
+    border-bottom:1px solid rgba(47,169,199,0.12);
+    flex-wrap:wrap;
+  }
+  .info-row:last-child{ border-bottom:none; }
+  .info-row:nth-child(odd){ background:#f7fcfd; }
+  .info-label{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:600;
+    color:var(--sky-ink);
+    min-width:140px;
+    font-size:0.95em;
+  }
+  .info-value{
+    color:#3a332c;
+    font-size:0.95em;
+    flex:1;
+  }
+  .info-value a{
+    border-bottom:2px solid rgba(224,67,58,0.25);
+    color:var(--red-deep);
+    font-weight:600;
+  }
+  .info-value a:hover{ color:var(--sky-ink); border-color:var(--sky-deep); }
+
+  footer{
+    text-align:center;
+    padding:50px 20px 60px;
+    color:var(--muted);
+  }
+  footer .fseal{ width:44px; height:44px; margin:0 auto 12px; opacity:0.9; }
+  .wordmark{ margin:0 0 22px; color:#fff; font-weight:800; font-size:2.5em; line-height:1.1; text-wrap:balance; text-shadow:0 3px 10px rgba(15,81,105,0.45); }
+  ol{ padding-left:24px; margin:14px 0; }
+  ol li{ padding-left:6px; }
+  ol li::before{ display:none; }
+
+  footer .fname{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:1.15em;
+    color:var(--sky-ink);
+    margin-bottom:4px;
+  }
+  footer small{ font-size:0.78em; letter-spacing:0.03em; }
+
+  @media (max-width: 560px){
+    .card{ padding:36px 24px 46px; }
+    .hero{ padding:44px 18px 110px; }
+    .title-banner{ width:270px; }
+    .crest{ width:104px; height:104px; }
+    .contact-card{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="crest">
+      <img src="icon.png" alt="The girl from Learn Chakma With Me holding a Chakma letter">
+    </div>
+    <h1 class="wordmark">Learn Chakma With Me</h1>
+    <span class="tagline">Privacy Policy</span>
+    <br>
+    <span class="effective-pill">Effective · December 24, 2026</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="card">
+
+    <p class="intro"><em>Learn Chakma With Me</em> is a free game made by AkashKushum Studio (earlier called Automata Studios). This page explains what the game collects, why, and how you can delete it.</p>
+
+    <div class="callout"><strong>In short:</strong> you can play as a guest without an account. The game shows ads made for children, never personal ones. If you make an account, we keep your e-mail address and your learning progress so that you find them again on another phone. You can delete both at any time.</div>
+
+    <section>
+      <h2><span class="badge">1</span>Playing as a guest</h2>
+      <p>As a guest you need no account, and we do not ask for your name, e-mail address or phone number. Your progress is kept on your phone. If backup is switched on in your Android settings, Android may also include it in your own Google backup.</p>
+    </section>
+
+    <section>
+      <h2><span class="badge">2</span>Signing in</h2>
+      <p>Accounts exist from version 2.0 of the game and are optional. If you sign in, this is stored:</p>
+      <ul>
+        <li><strong>Your e-mail address</strong>, so that we know which progress is yours.</li>
+        <li><strong>Your password</strong>, if you sign in by e-mail. It is handled by Google Firebase; we never see it.</li>
+        <li><strong>Your name and profile picture from Google</strong>, if you use "Continue with Google". Google passes them on with the sign-in. The game does not show or use them.</li>
+        <li><strong>Your learning progress</strong>: stars, finished lessons, letters you have practised, daily streak, game records, your village, and settings such as the language.</li>
+        <li><strong>The text you last typed on the Chakma keyboard</strong> in the game. Please do not write private things there.</li>
+      </ul>
+      <p>We use this only to sign you in and to give you your progress back. If you ask for a new password, Google Firebase sends the e-mail for us.</p>
+    </section>
+
+    <section>
+      <h2><span class="badge">3</span>Where it is stored</h2>
+      <p>Accounts and progress are stored with <strong>Google Firebase</strong>: sign-in data in the United States, progress in Singapore. The connection is encrypted. No other player can read your data; besides Google, only AkashKushum Studio can access it.</p>
+      <p>To keep the service safe, Firebase also records IP addresses and technical details of the connection for a short time (days to a few weeks). See <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privacy and Security in Firebase</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
+    </section>
+
+    <section>
+      <h2><span class="badge">4</span>What we do not do</h2>
+      <ul>
+        <li>We do not sell your data.</li>
+        <li>We do not show personal ads, and the game contains no separate analytics service.</li>
+        <li>We do not ask for your location, contacts, photos, camera or microphone.</li>
+      </ul>
+      <p>The game is made with Unity. The Unity engine may send Unity basic technical information about the device, such as the phone model and Android version; see <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" target="_blank" rel="noopener">Unity's privacy policy for players</a>.</p>
+    </section>
+
+    <section>
+      <h2><span class="badge">5</span>Ads</h2>
+      <p>The game is free and shows ads from <strong>Google AdMob</strong>: videos that a player can choose to watch for stars or hearts, and sometimes a short full-screen ad between two rounds. Nobody has to watch an ad to learn.</p>
+      <p>Because children play the game, version 2.0 and later ask AdMob to treat every request as coming from a child and to send only ads rated "G". These ads are not personalised, and the game does not use the advertising ID of your phone.</p>
+      <p>To show, count and protect the ads, AdMob still receives your IP address (which can show your general location), technical details such as the phone model, app and phone identifiers other than the advertising ID, how the ads are used (shown, watched, tapped), and crash and performance data of the ad software. The connection is encrypted. We do not give AdMob your e-mail address or your learning progress. More: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from partner sites &amp; apps</a>.</p>
+      <p><strong>Versions before 2.0</strong> have no accounts. Their ads may be personalised and may use the advertising ID. You can reset or delete that ID in your Android settings, under Google → Ads. If an error happens, those versions may also send log data (IP address, device name, Android version, time of use) through third-party services.</p>
+    </section>
+
+    <section>
+      <h2><span class="badge">6</span>Deleting your data</h2>
+      <ul>
+        <li><strong>Account and progress:</strong> in the game, open Settings and tap "Delete my account" twice.</li>
+        <li><strong>Only the progress:</strong> open Settings and tap "Erase all progress" twice. Your account stays.</li>
+        <li><strong>Without the game:</strong> follow the steps on the <a href="delete.html">account deletion page</a>.</li>
+      </ul>
+      <p>We keep an account until you delete it. After that, Google removes the sign-in data from its live and backup systems within 180 days.</p>
+    </section>
+
+    <section>
+      <h2><span class="badge">7</span>Children's privacy</h2>
+      <p>The game can be played without an account, so nobody has to give us personal information to learn Chakma. The sign-in screen asks children to get help from a grown-up. An account for a child under 13 should be made by a parent or guardian, with the parent's own e-mail address.</p>
+      <p>If you are a parent or guardian and believe that your child gave us personal information without your permission, write to us and we will delete it.</p>
+    </section>
+
+    <section>
+      <h2><span class="badge">8</span>Links</h2>
+      <p>The game links to our website, our other games on Google Play and our pages on Facebook and Instagram. Those places have their own privacy policies.</p>
+    </section>
+
+    <section>
+      <h2><span class="badge">9</span>Changes to this policy</h2>
+      <p>If the game changes, we update this page and the date at the top.</p>
+    </section>
+
+    <section>
+      <h2><span class="badge">10</span>Contact</h2>
+      <div class="contact-card">
+        <p>Questions about this policy or your data?<br>We'd be glad to hear from you.</p>
+        <a class="email" href="mailto:support@akashkushum.com?subject=Learn%20Chakma%20With%20Me%20privacy">support@akashkushum.com</a>
+      </div>
+
+      <div class="info-table">
+        <div class="info-row">
+          <span class="info-label">Developer</span>
+          <span class="info-value">Shahariar Chowdhory, AkashKushum Studio</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Email</span>
+          <span class="info-value"><a href="mailto:support@akashkushum.com">support@akashkushum.com</a></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Google Play</span>
+          <span class="info-value"><a href="https://play.google.com/store/apps/dev?id=7177646858487969160" target="_blank" rel="noopener">View Developer Page →</a></span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<footer>
+  <img class="fseal" src="icon.png" alt="" style="border-radius:50%">
+  <div class="fname">Learn Chakma With Me</div>
+  <small>&copy; AkashKushum Studio · All rights reserved</small>
+</footer>
+
+</body>
+</html>
